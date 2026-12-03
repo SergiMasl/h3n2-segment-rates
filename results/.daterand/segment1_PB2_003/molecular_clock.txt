@@ -1,0 +1,5 @@
+Root-Tip-Regression:
+ --rate:	-6.183e-06 +/- 3.38e-05 (one std-dev)
+ --chi^2:	59116.90
+ --r^2:  	0.00
+
