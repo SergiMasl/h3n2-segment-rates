@@ -140,6 +140,23 @@ dat <- dat |>
   filter(Length >= min_len, Length <= max_len)
 note("5. full-length for its segment", dat)
 
+## ---- Filter 6b: explicit QC exclusions -------------------------------------
+## Strains removed after sequence-level QC (scripts/03b_qc_outliers.R).
+## Neither Organism_Name nor Genotype reliably gives subtype, so wrong-subtype
+## and chimeric records pass every metadata filter and can only be caught by
+## looking at the sequences. One name per line; '#' comments allowed.
+
+EXCLUDE_FILE <- "data/exclude_strains.txt"
+if (file.exists(EXCLUDE_FILE)) {
+  raw_excl <- trimws(readLines(EXCLUDE_FILE))
+  raw_excl <- raw_excl[nzchar(raw_excl) & !startsWith(raw_excl, "#")]
+  if (length(raw_excl)) {
+    excl <- norm_strain(raw_excl)
+    dat  <- dat |> filter(!(strain %in% excl))
+    note(sprintf("6b. after %d QC exclusions", length(excl)), dat)
+  }
+}
+
 ## ---- Normalise strain names ------------------------------------------------
 ## The same isolate can appear with differing whitespace, case and punctuation
 ## across its eight records. Normalise before grouping. Imperfect
