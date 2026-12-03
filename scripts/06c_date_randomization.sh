@@ -82,7 +82,7 @@ run_clock () {               # $1 tree  $2 dates  $3 outdir  $4 seq length
     rate=$(grep -o -- '--rate:[[:space:]]*[0-9.eE+-]*' "$log" | head -1 \
            | sed 's/.*:[[:space:]]*//')
     se=$(grep -o -- '+/-[[:space:]]*[0-9.eE+-]*' "$log" | head -1 \
-         | sed 's/.*-[[:space:]]*//')
+         | sed 's|^+/-[[:space:]]*||')
     r2=$(grep -o -- '--r\^2:[[:space:]]*[0-9.eE+-]*' "$log" | head -1 \
          | sed 's/.*:[[:space:]]*//')
     echo "${rate:-NA},${se:-NA},${r2:-NA}"
