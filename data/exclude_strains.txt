@@ -1,0 +1,15 @@
+# Strains excluded after sequence-level QC (scripts/03b_qc_outliers.R).
+# Ratios are median p-distance to the other 51 sequences, relative to the
+# segment median. The highest retained sequence sits at 2.2x.
+#
+# A/HUMAN/CHL/PUC_MVL_0120_25/2025 - annotated H3N2 but is H1N1pdm09. The HA
+#   translates to the H1 HA1 N-terminus DTLCIGYHANNS; HA and NA sit at
+#   p-distance ~0.48 (13.2x, 16.1x) and all six internal segments at 3.7-9.4x.
+#
+# A/KUNMING/1-VA10/2005 - H3-like HA and NA (1.7x, unflagged) on internal
+#   segments 4.2-7.4x divergent. Reassortant or mixed submission; either way
+#   six of its eight segments do not share the seasonal H3N2 history this
+#   design assumes.
+
+A/HUMAN/CHL/PUC_MVL_0120_25/2025
+A/KUNMING/1-VA10/2005
