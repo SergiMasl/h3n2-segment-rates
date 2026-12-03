@@ -1,0 +1,87 @@
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	-TreeAnc: set-up
+
+0.15	TreeTime.reroot: with method or node: least-squares
+
+0.15	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+0.27	###TreeTime.run: INITIAL ROUND
+
+1.06	TreeTime.reroot: with method or node: least-squares
+
+1.06	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+1.10	###TreeTime.run: rerunning timetree after rerooting
+
+1.97	###TreeTime.run: ITERATION 1 out of 2 iterations
+
+1.97	DEPRECATION WARNING. TreeTime.resolve_polytomies: You are resolving
+    	polytomies using the old 'greedy' mode. This is not well suited for large
+    	polytomies. Stochastic resolution will become the default in future
+    	versions. To switch now, rerun with the flag `--stochastic-resolve`. To
+    	keep using the greedy method in the future, run with `--greedy-resolve`
+
+2.98	###TreeTime.run: ITERATION 2 out of 2 iterations
+
+5.76	###TreeTime.run: FINAL ROUND - confidence estimation via marginal
+    	reconstruction
+
+Inferred sequence evolution model (saved as results/treetime/segment7_M/sequence_evolution_model.txt):
+Substitution rate (mu): 1.0
+
+Equilibrium frequencies (pi_i):
+  A: 0.2906
+  C: 0.2067
+  G: 0.2544
+  T: 0.2382
+  -: 0.0099
+
+Symmetrized rates from j->i (W_ij):
+	A	C	G	T	-
+  A	0	0.558	3.4365	0.3349	0.9554
+  C	0.558	0	0.1908	3.1844	0.9772
+  G	3.4365	0.1908	0	0.2071	0.9627
+  T	0.3349	3.1844	0.2071	0	0.9669
+  -	0.9554	0.9772	0.9627	0.9669	0
+
+Actual rates from j->i (Q_ij):
+	A	C	G	T	-
+  A	0	0.1622	0.9988	0.0973	0.2777
+  C	0.1153	0	0.0395	0.6583	0.202
+  G	0.8744	0.0486	0	0.0527	0.2449
+  T	0.0798	0.7587	0.0493	0	0.2304
+  -	0.0095	0.0097	0.0096	0.0096	0
+
+
+--- molecular clock model (saved as results/treetime/segment7_M/molecular_clock.txt):
+
+Root-Tip-Regression:
+ --rate:	1.083e-03 +/- 1.89e-04 (one std-dev)
+ --chi^2:	65.84
+ --r^2:  	0.91
+
+--- saved tree as 
+	 results/treetime/segment7_M/timetree.pdf
+
+--- root-to-tip plot saved to  
+	results/treetime/segment7_M/root_to_tip_regression.pdf
+
+--- alignment including ancestral nodes saved as  
+	 results/treetime/segment7_M/ancestral_sequences.fasta
+
+--- saved divergence times in 
+	 results/treetime/segment7_M/dates.tsv
+
+--- tree saved in nexus format as  
+	 results/treetime/segment7_M/timetree.nexus
+
+--- tree saved in auspice json format as  
+	 results/treetime/segment7_M/auspice_tree.json
+
+--- divergence tree saved in nexus format as  
+	 results/treetime/segment7_M/divergence_tree.nexus
+

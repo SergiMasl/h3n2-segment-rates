@@ -1,0 +1,2833 @@
+{
+"meta": {
+"title": "Auspice visualization of TreeTime (v0.12.1) analysis",
+"build_url": "https://github.com/neherlab/treetime",
+"last_updated": "2026-12-03",
+"treetime_version": "0.12.1",
+"genome_annotations": {
+"nuc": {
+"start": 1,
+"end": 1474,
+"type": "source",
+"strand": "+:"
+}
+},
+"panels": [
+"tree",
+"entropy"
+],
+"colorings": [
+{
+"title": "Date",
+"type": "continuous",
+"key": "num_date"
+},
+{
+"title": "Genotype",
+"type": "categorical",
+"key": "gt"
+},
+{
+"title": "Excluded",
+"type": "categorical",
+"key": "bad_branch"
+},
+{
+"title": "Branch Support",
+"type": "continuous",
+"key": "confidence"
+}
+],
+"display_defaults": {
+"color_by": "bad_branch"
+},
+"filters": [
+"bad_branch"
+]
+},
+"tree": {
+"name": "NODE_0000001",
+"node_attrs": {
+"num_date": {
+"value": 1995.7012461437262,
+"confidence": [
+1994.231993203904,
+1997.3556318817534
+]
+},
+"div": 0.001,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": []
+}
+},
+"children": [
+{
+"name": "100/100",
+"node_attrs": {
+"num_date": {
+"value": 2000.4129036108093,
+"confidence": [
+1999.6192498840485,
+2000.990093069606
+]
+},
+"div": 0.009947456153872939,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A430G",
+"T490C",
+"G610T",
+"C691A",
+"C1020T",
+"T1037C",
+"T1165C",
+"G1195A",
+"C1222A",
+"T1231C",
+"T1258C",
+"C1319G",
+"T1335G"
+]
+}
+},
+"children": [
+{
+"name": "A_NETHERLANDS_118_2001|2001-03-14",
+"node_attrs": {
+"num_date": {
+"value": 2001.1986,
+"confidence": [
+2001.1986,
+2001.1986
+]
+},
+"div": 0.011317314954254995,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C1460A",
+"T1461C"
+]
+}
+}
+},
+{
+"name": "90/98",
+"node_attrs": {
+"num_date": {
+"value": 2001.3966073221613,
+"confidence": [
+2000.7668144236263,
+2001.832049701105
+]
+},
+"div": 0.011995566690362693,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.95
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G511A",
+"A540G",
+"G697A"
+]
+}
+},
+"children": [
+{
+"name": "A_GEORGIA_NHRC0001_2002|2002-02-02",
+"node_attrs": {
+"num_date": {
+"value": 2002.089,
+"confidence": [
+2002.089,
+2002.089
+]
+},
+"div": 0.014048461716875942,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T487C",
+"T580C",
+"A843G"
+]
+}
+}
+},
+{
+"name": "A_MEXICO_DIF2662_2003|2003-12-15",
+"node_attrs": {
+"num_date": {
+"value": 2003.9548,
+"confidence": [
+2003.9548,
+2003.9548
+]
+},
+"div": 0.016098486916921003,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T137C",
+"G464A",
+"G620A",
+"C931T",
+"C1181T",
+"C1213T"
+]
+}
+}
+}
+]
+}
+]
+},
+{
+"name": "99.8/100",
+"node_attrs": {
+"num_date": {
+"value": 1997.97360625596,
+"confidence": [
+1996.9873437232118,
+1999.0532858343008
+]
+},
+"div": 0.006476028299703729,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A46G",
+"G136A",
+"A175G",
+"C760T",
+"T819C",
+"A1039G",
+"T1144A",
+"T1414C"
+]
+}
+},
+"children": [
+{
+"name": "85.6/95",
+"node_attrs": {
+"num_date": {
+"value": 1998.916881975617,
+"confidence": [
+1998.204662139685,
+1999.5514873684058
+]
+},
+"div": 0.00784110880596613,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.865
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A824C",
+"A1459C"
+]
+}
+},
+"children": [
+{
+"name": "A_NETHERLANDS_3_2000|2000-01-06",
+"node_attrs": {
+"num_date": {
+"value": 2000.015,
+"confidence": [
+2000.015,
+2000.015
+]
+},
+"div": 0.009896120525263685,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G409A",
+"T478G",
+"C1186T"
+]
+}
+}
+},
+{
+"name": "76.7/96",
+"node_attrs": {
+"num_date": {
+"value": 1999.4346876960385,
+"confidence": [
+1998.7856560041391,
+1999.8835861205785
+]
+},
+"div": 0.008522996720495774,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C825T"
+]
+}
+},
+"children": [
+{
+"name": "A_MALAYSIA_18128_2001|2001-02-15",
+"node_attrs": {
+"num_date": {
+"value": 2001.1247,
+"confidence": [
+2001.1247,
+2001.1247
+]
+},
+"div": 0.012645228067188055,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A310T",
+"G613T",
+"T670A",
+"G757A",
+"A835G",
+"T1193C"
+]
+}
+}
+},
+{
+"name": "A_MISSOURI_NHRC0001_2000|2000-02-07",
+"node_attrs": {
+"num_date": {
+"value": 2000.1025,
+"confidence": [
+2000.1025,
+2000.1025
+]
+},
+"div": 0.009891992135072204,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G454A",
+"T877C"
+]
+}
+}
+}
+]
+}
+]
+},
+{
+"name": "98.6/99",
+"node_attrs": {
+"num_date": {
+"value": 2001.3076136686198,
+"confidence": [
+2000.4937897859857,
+2002.0937659399742
+]
+},
+"div": 0.01609564186392536,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G71T",
+"C86T",
+"T88C",
+"G107A",
+"G144T",
+"G453T",
+"T530C",
+"A535G",
+"G672T",
+"G709A",
+"T943C",
+"G944A",
+"A1180C",
+"G1315A"
+]
+}
+},
+"children": [
+{
+"name": "A_MALAYSIA_23606_2002|2002-11-18",
+"node_attrs": {
+"num_date": {
+"value": 2002.8808,
+"confidence": [
+2002.8808,
+2002.8808
+]
+},
+"div": 0.018838486517827612,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T61C",
+"C738T",
+"T1045A",
+"T1165A"
+]
+}
+}
+},
+{
+"name": "30.5/55",
+"node_attrs": {
+"num_date": {
+"value": 2003.0043085346642,
+"confidence": [
+2002.4890782558048,
+2003.5359132159183
+]
+},
+"div": 0.02158536806552599,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C104T",
+"C344A",
+"G514A",
+"G620A",
+"T865C",
+"G1054A",
+"C1186T",
+"C1319G"
+]
+}
+},
+"children": [
+{
+"name": "87/92",
+"node_attrs": {
+"num_date": {
+"value": 2004.2441445182908,
+"confidence": [
+2003.6954565049575,
+2004.717652223382
+]
+},
+"div": 0.022951257891725516,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.865
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A686G",
+"C931A"
+]
+}
+},
+"children": [
+{
+"name": "A_MEXICO_INDRE29_2006|2006-01-16",
+"node_attrs": {
+"num_date": {
+"value": 2006.0425,
+"confidence": [
+2006.0425,
+2006.0425
+]
+},
+"div": 0.025688910072777658,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A171G",
+"T871C",
+"G1211A",
+"C1372T"
+]
+}
+}
+},
+{
+"name": "A_NEW_YORK_1039_2006|2006-03-12",
+"node_attrs": {
+"num_date": {
+"value": 2006.1932,
+"confidence": [
+2006.1932,
+2006.1932
+]
+},
+"div": 0.025008947419711196,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A298G",
+"G541A",
+"G1309A"
+]
+}
+}
+},
+{
+"name": "77.9/90",
+"node_attrs": {
+"num_date": {
+"value": 2004.637413568352,
+"confidence": [
+2004.1913059825515,
+2004.899364707425
+]
+},
+"div": 0.023633719327147973,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T1200C"
+]
+}
+},
+"children": [
+{
+"name": "A_MEXICO_DIF2112_2005|2005-01-11",
+"node_attrs": {
+"num_date": {
+"value": 2005.0288,
+"confidence": [
+2005.0288,
+2005.0288
+]
+},
+"div": 0.025687685600772954,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G391C",
+"G757A",
+"A1096G"
+]
+}
+}
+},
+{
+"name": "A_MEXICO_INDRE499_2008|2008-01-02",
+"node_attrs": {
+"num_date": {
+"value": 2008.0041,
+"confidence": [
+2008.0041,
+2008.0041
+]
+},
+"div": 0.024316050178276104,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T322C"
+]
+}
+}
+}
+]
+}
+]
+},
+{
+"name": "100/100",
+"node_attrs": {
+"num_date": {
+"value": 2003.2908837583732,
+"confidence": [
+2002.8599833402304,
+2003.6705125078722
+]
+},
+"div": 0.022267798673557243,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A302G"
+]
+}
+},
+"children": [
+{
+"name": "A_HANOI_HN3069_2004|2004-01-18",
+"node_attrs": {
+"num_date": {
+"value": 2004.0478,
+"confidence": [
+2004.0478,
+2004.0478
+]
+},
+"div": 0.024321599329397214,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G476A",
+"C497T",
+"C1012T"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_NHRC0003_2003|2003-09-30",
+"node_attrs": {
+"num_date": {
+"value": 2003.7466,
+"confidence": [
+2003.7466,
+2003.7466
+]
+},
+"div": 0.022951955686444408,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G247A"
+]
+}
+}
+},
+{
+"name": "94.9/98",
+"node_attrs": {
+"num_date": {
+"value": 2004.0747833954943,
+"confidence": [
+2003.6259764276592,
+2004.4858026009374
+]
+},
+"div": 0.025001714140946946,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.982
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A256G",
+"T415C",
+"G812A",
+"C1180A"
+]
+}
+},
+"children": [
+{
+"name": "A_CALIFORNIA_NHRC0010_2005|2005-02-08",
+"node_attrs": {
+"num_date": {
+"value": 2005.1055,
+"confidence": [
+2005.1055,
+2005.1055
+]
+},
+"div": 0.027056182796169705,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C64T",
+"C85T",
+"T96C",
+"A1453-"
+]
+}
+}
+},
+{
+"name": "A_NEW_YORK_392_2004|2004-12-21",
+"node_attrs": {
+"num_date": {
+"value": 2004.9713,
+"confidence": [
+2004.9713,
+2004.9713
+]
+},
+"div": 0.028418896984560158,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T104C",
+"T112C",
+"T400C",
+"G511A",
+"A985G"
+]
+}
+}
+}
+]
+},
+{
+"name": "78.4/90",
+"node_attrs": {
+"num_date": {
+"value": 2005.7680317262757,
+"confidence": [
+2005.2639913016374,
+2006.3639718354389
+]
+},
+"div": 0.029816825151721304,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A474G",
+"A523T",
+"G605A",
+"A686G",
+"T953C",
+"C979T",
+"C1036T",
+"T1134C",
+"C1140T",
+"A1144G",
+"T1186G"
+]
+}
+},
+"children": [
+{
+"name": "A_BRISBANE_E1_2007|2007-02-12",
+"node_attrs": {
+"num_date": {
+"value": 2007.1164,
+"confidence": [
+2007.1164,
+2007.1164
+]
+},
+"div": 0.031182121187871455,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T960C",
+"A1135G"
+]
+}
+}
+},
+{
+"name": "A_MEXICO_JAL25206_2009|2009-05-22",
+"node_attrs": {
+"num_date": {
+"value": 2009.3877,
+"confidence": [
+2009.3877,
+2009.3877
+]
+},
+"div": 0.032553820096277934,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C352T",
+"A688C",
+"A1028G",
+"C1414A"
+]
+}
+}
+},
+{
+"name": "77.9/92",
+"node_attrs": {
+"num_date": {
+"value": 2005.9970618371267,
+"confidence": [
+2005.5256081866273,
+2006.4785378941647
+]
+},
+"div": 0.03049923020702016,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A668G"
+]
+}
+},
+"children": [
+{
+"name": "A_KHANHHOA_KH363_2008|2008-09-23",
+"node_attrs": {
+"num_date": {
+"value": 2008.7281,
+"confidence": [
+2008.7281,
+2008.7281
+]
+},
+"div": 0.03392606064093217,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A16T",
+"T301C",
+"A766G",
+"G797A",
+"A1345G"
+]
+}
+}
+},
+{
+"name": "97.3/99",
+"node_attrs": {
+"num_date": {
+"value": 2006.1863651800973,
+"confidence": [
+2005.7373712401559,
+2006.582295340829
+]
+},
+"div": 0.03118163508729742,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G464A"
+]
+}
+},
+"children": [
+{
+"name": "A_QINGHAI_178_2010|2010-03-15",
+"node_attrs": {
+"num_date": {
+"value": 2010.2014,
+"confidence": [
+2010.2014,
+2010.2014
+]
+},
+"div": 0.042191534670728434,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A4G",
+"T31C",
+"T61C",
+"C240T",
+"G404A",
+"G433A",
+"T616C",
+"G844A",
+"A946G",
+"A982G",
+"G1039T",
+"A1049G",
+"A1229G",
+"A1315T",
+"C1333A",
+"T1378G"
+]
+}
+}
+},
+{
+"name": "98.9/100",
+"node_attrs": {
+"num_date": {
+"value": 2006.9426102358932,
+"confidence": [
+2006.7373766013172,
+2007.0065992891848
+]
+},
+"div": 0.03597185629636422,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.999
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A313G",
+"G454A",
+"C916A",
+"T964C",
+"A1054G",
+"A1069G",
+"T1440C"
+]
+}
+},
+"children": [
+{
+"name": "A_MEXICO_INDRE2362_2007|2007-01-05",
+"node_attrs": {
+"num_date": {
+"value": 2007.0123,
+"confidence": [
+2007.0123,
+2007.0123
+]
+},
+"div": 0.03665454593138273,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C788T"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_C2009.496_2009|2009-06-30",
+"node_attrs": {
+"num_date": {
+"value": 2009.4945,
+"confidence": [
+2009.4945,
+2009.4945
+]
+},
+"div": 0.035971856296364235,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"-1452A"
+]
+}
+}
+}
+]
+},
+{
+"name": "98.7/100",
+"node_attrs": {
+"num_date": {
+"value": 2008.5616678496474,
+"confidence": [
+2007.6099375113129,
+2009.5446480216426
+]
+},
+"div": 0.03460394227224351,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.993
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C862T",
+"G1125A",
+"A1131C",
+"A1306T",
+"A1415C"
+]
+}
+},
+"children": [
+{
+"name": "73.6/91",
+"node_attrs": {
+"num_date": {
+"value": 2009.9333135791771,
+"confidence": [
+2009.4000512117482,
+2010.2186851001677
+]
+},
+"div": 0.03528638266955837,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C1138T"
+]
+}
+},
+"children": [
+{
+"name": "A_BAGE_LACENRS-294_2011|2011-06-16",
+"node_attrs": {
+"num_date": {
+"value": 2011.4562,
+"confidence": [
+2011.4562,
+2011.4562
+]
+},
+"div": 0.03802027923386612,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G19A",
+"A442G",
+"G654A",
+"G697A"
+]
+}
+}
+},
+{
+"name": "A_MEXICO_VER58_2012|2012-01-17",
+"node_attrs": {
+"num_date": {
+"value": 2012.0451,
+"confidence": [
+2012.0451,
+2012.0451
+]
+},
+"div": 0.03870454239651756,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A544G",
+"T736C",
+"G748A",
+"T781C",
+"G1072A"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_C2010.241_2010|2010-03-29",
+"node_attrs": {
+"num_date": {
+"value": 2010.2397,
+"confidence": [
+2010.2397,
+2010.2397
+]
+},
+"div": 0.035969346789621194,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G1039A",
+"-1452A"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_C2011.825_2011|2011-10-28",
+"node_attrs": {
+"num_date": {
+"value": 2011.8233,
+"confidence": [
+2011.8233,
+2011.8233
+]
+},
+"div": 0.03871840855792932,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G295T",
+"C364G",
+"A770G",
+"C1012T",
+"C1279A"
+]
+}
+}
+}
+]
+},
+{
+"name": "93.3/98",
+"node_attrs": {
+"num_date": {
+"value": 2010.415518832753,
+"confidence": [
+2009.6332504204838,
+2011.2331467525814
+]
+},
+"div": 0.040080972463628635,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T267C",
+"G292A",
+"A303G",
+"C496T",
+"C691T",
+"G757A",
+"G1120A",
+"A1229G"
+]
+}
+},
+"children": [
+{
+"name": "98.3/100",
+"node_attrs": {
+"num_date": {
+"value": 2012.419867967825,
+"confidence": [
+2011.6332720293356,
+2013.124935814451
+]
+},
+"div": 0.04488010500142592,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.999
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C451T",
+"A489T",
+"C497T",
+"A777T",
+"T964C",
+"A968G",
+"C1288T"
+]
+}
+},
+"children": [
+{
+"name": "A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11",
+"node_attrs": {
+"num_date": {
+"value": 2014.5247,
+"confidence": [
+2014.5247,
+2014.5247
+]
+},
+"div": 0.04830121204342158,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A138G",
+"T343C",
+"T526C",
+"A1011C",
+"G1411T"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_G2-26.1_2014|2014-03-06",
+"node_attrs": {
+"num_date": {
+"value": 2014.1767,
+"confidence": [
+2014.1767,
+2014.1767
+]
+},
+"div": 0.05036280438869616,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A147G",
+"C238A",
+"A469G",
+"T517C",
+"A942G",
+"T1042C",
+"T1060C",
+"A1114G"
+]
+}
+}
+}
+]
+},
+{
+"name": "NODE_0000000",
+"node_attrs": {
+"num_date": {
+"value": 2011.513259901711,
+"confidence": [
+2010.9521077722486,
+2012.0265737497148
+]
+},
+"div": 0.042814958410123574,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.982
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T325C",
+"A514G",
+"G853A",
+"A923C"
+]
+}
+},
+"children": [
+{
+"name": "A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03",
+"node_attrs": {
+"num_date": {
+"value": 2013.5027,
+"confidence": [
+2013.5027,
+2013.5027
+]
+},
+"div": 0.048990827188109876,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"-160A",
+"-161A",
+"-162A",
+"T349A",
+"G837A",
+"G839A",
+"C928T",
+"C931T",
+"A946G",
+"G1017T",
+"A1210G",
+"T1235A"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_S2012.181_2012|2012-03-06",
+"node_attrs": {
+"num_date": {
+"value": 2012.179,
+"confidence": [
+2012.179,
+2012.179
+]
+},
+"div": 0.04418147689113969,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G829A",
+"T1038G"
+]
+}
+}
+},
+{
+"name": "98.6/100",
+"node_attrs": {
+"num_date": {
+"value": 2014.7073101986562,
+"confidence": [
+2013.8897917102645,
+2015.3033399177336
+]
+},
+"div": 0.048291057688527136,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T283C",
+"T322C",
+"T328C",
+"T820C",
+"G1055A",
+"C1126T",
+"G1234A",
+"C1423A"
+]
+}
+},
+"children": [
+{
+"name": "A_MUWRP-UGANDA_566_2015|2015-08-03",
+"node_attrs": {
+"num_date": {
+"value": 2015.5877,
+"confidence": [
+2015.5877,
+2015.5877
+]
+},
+"div": 0.04965683183462294,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G106A",
+"G452A",
+"A1453-"
+]
+}
+}
+},
+{
+"name": "A_MUWRP-UGANDA_579_2016|2016-08-31",
+"node_attrs": {
+"num_date": {
+"value": 2016.6653,
+"confidence": [
+2016.6653,
+2016.6653
+]
+},
+"div": 0.05308316444476073,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T104C",
+"G181A",
+"A499T",
+"T667C",
+"C886T",
+"C1372A",
+"T1384C"
+]
+}
+}
+}
+]
+},
+{
+"name": "94.8/99",
+"node_attrs": {
+"num_date": {
+"value": 2012.3666922053399,
+"confidence": [
+2011.7111508345322,
+2013.1403133835965
+]
+},
+"div": 0.04486531081639659,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.95
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C227T",
+"T526C",
+"A688T"
+]
+}
+},
+"children": [
+{
+"name": "A_PELOTAS_LACENRS-1787_2015|2015-07-16",
+"node_attrs": {
+"num_date": {
+"value": 2015.5384,
+"confidence": [
+2015.5384,
+2015.5384
+]
+},
+"div": 0.05587427247174182,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C85T",
+"C103T",
+"A408G",
+"G452A",
+"C497T",
+"A544G",
+"T781G",
+"A913G",
+"A968C",
+"A1120G",
+"T1200C",
+"A1214T",
+"G1234A",
+"T1252C",
+"C1279A",
+"G1303A"
+]
+}
+}
+},
+{
+"name": "A_SINGAPORE_G2-8.1_2013|2013-12-09",
+"node_attrs": {
+"num_date": {
+"value": 2013.9384,
+"confidence": [
+2013.9384,
+2013.9384
+]
+},
+"div": 0.045547995322570804,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T970C"
+]
+}
+}
+},
+{
+"name": "100/100",
+"node_attrs": {
+"num_date": {
+"value": 2014.6008249447254,
+"confidence": [
+2013.9521374806313,
+2015.3974520987267
+]
+},
+"div": 0.051730902420087405,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T104C",
+"G759A",
+"T764A",
+"C825A",
+"C916A",
+"T922C",
+"G1040A",
+"A1114G",
+"A1163G",
+"C1428A",
+"A1453-"
+]
+}
+},
+"children": [
+{
+"name": "A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22",
+"node_attrs": {
+"num_date": {
+"value": 2016.3074,
+"confidence": [
+2016.3074,
+2016.3074
+]
+},
+"div": 0.053097990051967095,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C1084A",
+"C1182A"
+]
+}
+}
+},
+{
+"name": "86.1/89",
+"node_attrs": {
+"num_date": {
+"value": 2015.1756410307692,
+"confidence": [
+2014.50632597318,
+2015.8598553788954
+]
+},
+"div": 0.053781817015810945,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.95
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C235T",
+"C788T",
+"C1181T"
+]
+}
+},
+"children": [
+{
+"name": "A_NEW_YORK_CITY_PV00109_2017|2017-02-18",
+"node_attrs": {
+"num_date": {
+"value": 2017.1329,
+"confidence": [
+2017.1329,
+2017.1329
+]
+},
+"div": 0.0620367911985586,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C104T",
+"C157T",
+"C238T",
+"C262T",
+"G502A",
+"T638A",
+"T691C",
+"T830G",
+"C895A",
+"A1069G",
+"C1131A",
+"T1447C",
+"-1453A"
+]
+}
+}
+},
+{
+"name": "A_USA_PV03117_2019|2019-02-19",
+"node_attrs": {
+"num_date": {
+"value": 2019.1356,
+"confidence": [
+2019.1356,
+2019.1356
+]
+},
+"div": 0.06411303096928483,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A193T",
+"A249G",
+"C397T",
+"C443A",
+"T471C",
+"T488C",
+"A507G",
+"G511A",
+"C637T",
+"T877C",
+"A1011C",
+"T1027C",
+"T1036C",
+"G1055A",
+"T1093A"
+]
+}
+}
+}
+]
+},
+{
+"name": "51/77",
+"node_attrs": {
+"num_date": {
+"value": 2015.3423631941303,
+"confidence": [
+2014.6387391269998,
+2016.20947903642
+]
+},
+"div": 0.053097260016763896,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.865
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C166T",
+"A1011G"
+]
+}
+},
+"children": [
+{
+"name": "93.2/98",
+"node_attrs": {
+"num_date": {
+"value": 2016.9189139870132,
+"confidence": [
+2016.3041956728637,
+2017.38528400274
+]
+},
+"div": 0.05583263624807363,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.982
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A553G",
+"G614A",
+"T862C",
+"C1181T"
+]
+}
+},
+"children": [
+{
+"name": "A_SANTIAGO_PUC-MVL_188_2017|2017-06-27",
+"node_attrs": {
+"num_date": {
+"value": 2017.4863,
+"confidence": [
+2017.4863,
+2017.4863
+]
+},
+"div": 0.05651557173249618,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G1061A",
+"-1452A",
+"-1453A"
+]
+}
+}
+},
+{
+"name": "90.3/94",
+"node_attrs": {
+"num_date": {
+"value": 2017.7301267873925,
+"confidence": [
+2017.2965295669214,
+2018.005517196293
+]
+},
+"div": 0.05788476562240623,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.95
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T15G",
+"G610T",
+"C931T"
+]
+}
+},
+"children": [
+{
+"name": "A_SANTIAGO_PUC-MVL_012_2018|2018-02-27",
+"node_attrs": {
+"num_date": {
+"value": 2018.1575,
+"confidence": [
+2018.1575,
+2018.1575
+]
+},
+"div": 0.0592515692066296,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A614G",
+"C997T"
+]
+}
+}
+},
+{
+"name": "A_USA_PV01188_2018|2018-02-12",
+"node_attrs": {
+"num_date": {
+"value": 2018.1164,
+"confidence": [
+2018.1164,
+2018.1164
+]
+},
+"div": 0.05856774617120737,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T721C"
+]
+}
+}
+}
+]
+}
+]
+},
+{
+"name": "97.2/100",
+"node_attrs": {
+"num_date": {
+"value": 2016.7963503779238,
+"confidence": [
+2016.0296272042413,
+2017.7585108405408
+]
+},
+"div": 0.05652003741972273,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.993
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C67A",
+"C402T",
+"A685C",
+"G932A",
+"G1055A"
+]
+}
+},
+"children": [
+{
+"name": "A_KENYA_W143_2021|2021-10-14",
+"node_attrs": {
+"num_date": {
+"value": 2021.7849,
+"confidence": [
+2021.7849,
+2021.7849
+]
+},
+"div": 0.06891049964782134,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A94G",
+"C157T",
+"A163G",
+"A202G",
+"G250A",
+"G303A",
+"T400C",
+"C424A",
+"A499G",
+"G502A",
+"T763C",
+"A916G",
+"A985G",
+"T991C",
+"A1054G",
+"G1072A",
+"A1345G",
+"T1431C",
+"-1453A"
+]
+}
+}
+},
+{
+"name": "73.5/93",
+"node_attrs": {
+"num_date": {
+"value": 2017.3078625936773,
+"confidence": [
+2016.5356510683714,
+2018.129628970964
+]
+},
+"div": 0.05720309626181615,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T1042C"
+]
+}
+},
+"children": [
+{
+"name": "97.3/100",
+"node_attrs": {
+"num_date": {
+"value": 2019.1180796806789,
+"confidence": [
+2018.438766169265,
+2019.6184423138557
+]
+},
+"div": 0.06062549225664931,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.993
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T490C",
+"G706A",
+"G812A",
+"C1333T",
+"C1369A"
+]
+}
+},
+"children": [
+{
+"name": "A_IZMIR_7_2020|2020-02-03",
+"node_attrs": {
+"num_date": {
+"value": 2020.0915,
+"confidence": [
+2020.0915,
+2020.0915
+]
+},
+"div": 0.0626845386277866,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C448A",
+"T880A",
+"G1198A"
+]
+}
+}
+},
+{
+"name": "A_USA_PV06128_2020|2020-01-20",
+"node_attrs": {
+"num_date": {
+"value": 2020.0533,
+"confidence": [
+2020.0533,
+2020.0533
+]
+},
+"div": 0.06267658219953474,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T751C",
+"G856A",
+"T1147C"
+]
+}
+}
+}
+]
+},
+{
+"name": "76/91",
+"node_attrs": {
+"num_date": {
+"value": 2017.7828039018932,
+"confidence": [
+2016.9518118063008,
+2018.5184655852504
+]
+},
+"div": 0.05788628349986377,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T970G"
+]
+}
+},
+"children": [
+{
+"name": "A_NICARAGUA_11177.04AV1_2019|2019-10-07",
+"node_attrs": {
+"num_date": {
+"value": 2019.7658,
+"confidence": [
+2019.7658,
+2019.7658
+]
+},
+"div": 0.06268195766825047,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A146G",
+"C397T",
+"A730G",
+"A772G",
+"T778C",
+"T1193C",
+"A1210G"
+]
+}
+}
+},
+{
+"name": "98.4/100",
+"node_attrs": {
+"num_date": {
+"value": 2019.8969240510758,
+"confidence": [
+2019.1292623784918,
+2020.7081981963177
+]
+},
+"div": 0.06268454452371812,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.999
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G481A",
+"G697A",
+"A982T",
+"G1062A",
+"C1342T",
+"G1412A",
+"A1419G"
+]
+}
+},
+"children": [
+{
+"name": "A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19",
+"node_attrs": {
+"num_date": {
+"value": 2021.8836,
+"confidence": [
+2021.8836,
+2021.8836
+]
+},
+"div": 0.0654231237382952,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"G686A",
+"A790T",
+"T877C",
+"G957A"
+]
+}
+}
+},
+{
+"name": "91/97",
+"node_attrs": {
+"num_date": {
+"value": 2020.6921231034878,
+"confidence": [
+2020.0072742754805,
+2021.3383269837377
+]
+},
+"div": 0.0647358136644191,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.95
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C451T",
+"T1033C",
+"T1228C"
+]
+}
+},
+"children": [
+{
+"name": "94.7/99",
+"node_attrs": {
+"num_date": {
+"value": 2021.6285051248794,
+"confidence": [
+2021.1044676670797,
+2022.0030660272482
+]
+},
+"div": 0.06747145317499384,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.982
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T152C",
+"G1011A",
+"T1027C",
+"G1234A"
+]
+}
+},
+"children": [
+{
+"name": "A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15",
+"node_attrs": {
+"num_date": {
+"value": 2022.4534,
+"confidence": [
+2022.4534,
+2022.4534
+]
+},
+"div": 0.06952217446590007,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A107G",
+"C158T",
+"G340A"
+]
+}
+}
+},
+{
+"name": "A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11",
+"node_attrs": {
+"num_date": {
+"value": 2022.2753,
+"confidence": [
+2022.2753,
+2022.2753
+]
+},
+"div": 0.06952152329880056,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T143C",
+"-148C",
+"-149C",
+"-150C",
+"T1200C",
+"A1459G"
+]
+}
+}
+}
+]
+},
+{
+"name": "91.9/97",
+"node_attrs": {
+"num_date": {
+"value": 2021.8246604605745,
+"confidence": [
+2021.0927047289258,
+2022.5479091636323
+]
+},
+"div": 0.06678736719057922,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.95
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C367A",
+"G474A",
+"T1431C"
+]
+}
+},
+"children": [
+{
+"name": "A_UPPSALA_MG25_2023|2023-12-18",
+"node_attrs": {
+"num_date": {
+"value": 2023.963,
+"confidence": [
+2023.963,
+2023.963
+]
+},
+"div": 0.07295874604303408,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T96C",
+"A268G",
+"A1016G",
+"G1072T",
+"T1090C",
+"A1150G",
+"G1224A",
+"C1276T",
+"A1315G",
+"-1453A"
+]
+}
+}
+},
+{
+"name": "78.5/76",
+"node_attrs": {
+"num_date": {
+"value": 2023.0317570154452,
+"confidence": [
+2022.4264993765123,
+2023.6103908168557
+]
+},
+"div": 0.06815418220975668,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.865
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A76G",
+"G1360A"
+]
+}
+},
+"children": [
+{
+"name": "A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20",
+"node_attrs": {
+"num_date": {
+"value": 2024.3019,
+"confidence": [
+2024.3019,
+2024.3019
+]
+},
+"div": 0.0715769093677166,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"A68G",
+"C694A",
+"A742G",
+"G1224A",
+"G1408A"
+]
+}
+}
+},
+{
+"name": "A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18",
+"node_attrs": {
+"num_date": {
+"value": 2024.2117,
+"confidence": [
+2024.2117,
+2024.2117
+]
+},
+"div": 0.06952099448816947,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C208T",
+"T1193C",
+"-1452A",
+"-1453A"
+]
+}
+}
+},
+{
+"name": "77.5/53",
+"node_attrs": {
+"num_date": {
+"value": 2023.6637613959726,
+"confidence": [
+2023.0283820585432,
+2023.9685
+]
+},
+"div": 0.06883748440998348,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 0.632
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C815A"
+]
+}
+},
+"children": [
+{
+"name": "A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20",
+"node_attrs": {
+"num_date": {
+"value": 2023.9685,
+"confidence": [
+2023.9685,
+2023.9685
+]
+},
+"div": 0.0688374844099835,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": []
+}
+}
+},
+{
+"name": "99.1/100",
+"node_attrs": {
+"num_date": {
+"value": 2025.1107086784289,
+"confidence": [
+2024.60662316533,
+2025.5099449667948
+]
+},
+"div": 0.07432060719911339,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C52T",
+"T112C",
+"G535A",
+"A1062G",
+"A1097G",
+"A1178G",
+"G1224A",
+"G1408A",
+"-1452A",
+"-1453A"
+]
+}
+},
+"children": [
+{
+"name": "A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30",
+"node_attrs": {
+"num_date": {
+"value": 2025.9137,
+"confidence": [
+2025.9137,
+2025.9137
+]
+},
+"div": 0.07637224178465933,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"T796A",
+"A946G",
+"A1428G"
+]
+}
+}
+},
+{
+"name": "A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10",
+"node_attrs": {
+"num_date": {
+"value": 2025.9411,
+"confidence": [
+2025.9411,
+2025.9411
+]
+},
+"div": 0.07705401348968871,
+"bad_branch": {
+"value": "No"
+},
+"confidence": {
+"value": 1.0
+}
+},
+"branch_attrs": {
+"mutations": {
+"nuc": [
+"C114T",
+"G652A",
+"A835G",
+"G1303A"
+]
+}
+}
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+]
+}
+}

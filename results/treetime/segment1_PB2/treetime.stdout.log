@@ -1,0 +1,87 @@
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	-TreeAnc: set-up
+
+0.20	TreeTime.reroot: with method or node: least-squares
+
+0.20	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+0.33	###TreeTime.run: INITIAL ROUND
+
+1.11	TreeTime.reroot: with method or node: least-squares
+
+1.11	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+1.14	###TreeTime.run: rerunning timetree after rerooting
+
+2.02	###TreeTime.run: ITERATION 1 out of 2 iterations
+
+2.02	DEPRECATION WARNING. TreeTime.resolve_polytomies: You are resolving
+    	polytomies using the old 'greedy' mode. This is not well suited for large
+    	polytomies. Stochastic resolution will become the default in future
+    	versions. To switch now, rerun with the flag `--stochastic-resolve`. To
+    	keep using the greedy method in the future, run with `--greedy-resolve`
+
+2.83	###TreeTime.run: CONVERGED
+
+5.12	###TreeTime.run: FINAL ROUND - confidence estimation via marginal
+    	reconstruction
+
+Inferred sequence evolution model (saved as results/treetime/segment1_PB2/sequence_evolution_model.txt):
+Substitution rate (mu): 1.0
+
+Equilibrium frequencies (pi_i):
+  A: 0.3514
+  C: 0.1792
+  G: 0.2278
+  T: 0.2316
+  -: 0.01
+
+Symmetrized rates from j->i (W_ij):
+	A	C	G	T	-
+  A	0	0.5214	3.1625	0.2051	1.8734
+  C	0.5214	0	0.06	3.9487	2.799
+  G	3.1625	0.06	0	0.2996	1.0952
+  T	0.2051	3.9487	0.2996	0	2.6929
+  -	1.8734	2.799	1.0952	2.6929	0
+
+Actual rates from j->i (Q_ij):
+	A	C	G	T	-
+  A	0	0.1832	1.1113	0.0721	0.6583
+  C	0.0934	0	0.0108	0.7076	0.5015
+  G	0.7203	0.0137	0	0.0682	0.2495
+  T	0.0475	0.9146	0.0694	0	0.6237
+  -	0.0188	0.0281	0.011	0.027	0
+
+
+--- molecular clock model (saved as results/treetime/segment1_PB2/molecular_clock.txt):
+
+Root-Tip-Regression:
+ --rate:	2.075e-03 +/- 1.48e-04 (one std-dev)
+ --chi^2:	612.77
+ --r^2:  	0.98
+
+--- saved tree as 
+	 results/treetime/segment1_PB2/timetree.pdf
+
+--- root-to-tip plot saved to  
+	results/treetime/segment1_PB2/root_to_tip_regression.pdf
+
+--- alignment including ancestral nodes saved as  
+	 results/treetime/segment1_PB2/ancestral_sequences.fasta
+
+--- saved divergence times in 
+	 results/treetime/segment1_PB2/dates.tsv
+
+--- tree saved in nexus format as  
+	 results/treetime/segment1_PB2/timetree.nexus
+
+--- tree saved in auspice json format as  
+	 results/treetime/segment1_PB2/auspice_tree.json
+
+--- divergence tree saved in nexus format as  
+	 results/treetime/segment1_PB2/divergence_tree.nexus
+

@@ -1,0 +1,4 @@
+Sample	ndiff	n_resolved	seq_mode	seq_LH	pos_mode	pos_LH	coal_mode	coal_LH
+0	0	0	joint	-5131.170758487841	joint	-5046.622186245466	None	0
+1	0	0	joint	-5173.600359221724	joint	-5046.593656842808	None	0.0
+2	0	0	joint	-5173.600359221724	marginal	-3238.4478587806707	0.0	0
