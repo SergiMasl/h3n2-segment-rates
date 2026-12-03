@@ -1,0 +1,17 @@
+MrBayes  : Version:   3.2.10
+model    : lset nst=6 rates=invgamma;
+chains   : 2 runs x 4 chains
+stop     : ASDSF < 0.01, cap 10000000 generations
+
+PREPARING NEXUS
+  segment1_PB2.nex
+  segment2_PB1.nex
+  segment3_PA.nex
+  segment4_HA.nex
+  segment5_NP.nex
+  segment6_NA.nex
+  segment7_M.nex
+  segment8_NS.nex
+
+RUNNING  (this is the slow stage)
+  segment1_PB2     11:11  

@@ -1,0 +1,309 @@
+
+
+                            MrBayes 3.2.10 x86_64
+
+                      (Bayesian Analysis of Phylogeny)
+
+              Distributed under the GNU General Public License
+
+
+               Type "help" or "help <command>" for information
+                     on the commands that are available.
+
+                   Type "about" for authorship and general
+                       information about the program.
+
+
+
+   Executing file "segment1_PB2.nex"
+   UNIX line termination
+   Longest line length = 2445
+   Parsing file
+   Expecting NEXUS formatted file
+   Reading data block
+      Allocated taxon set
+      Allocated matrix
+      Defining new matrix with 52 taxa and 2388 characters
+      Data is Dna
+      Missing data coded as ?
+      Gaps coded as -
+      Data matrix is not interleaved
+      Taxon  1 -> A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03
+      Taxon  2 -> A_BAGE_LACENRS_294_2011_2011_06_16
+      Taxon  3 -> A_BRISBANE_E1_2007_2007_02_12
+      Taxon  4 -> A_CALIFORNIA_NHRC0010_2005_2005_02_08
+      Taxon  5 -> A_GEORGIA_NHRC0001_2002_2002_02_02
+      Taxon  6 -> A_HANOI_HN3069_2004_2004_01_18
+      Taxon  7 -> A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20
+      Taxon  8 -> A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15
+      Taxon  9 -> A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20
+      Taxon 10 -> A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18
+      Taxon 11 -> A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30
+      Taxon 12 -> A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19
+      Taxon 13 -> A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11
+      Taxon 14 -> A_IZMIR_7_2020_2020_02_03
+      Taxon 15 -> A_KENYA_W143_2021_2021_10_14
+      Taxon 16 -> A_KHANHHOA_KH363_2008_2008_09_23
+      Taxon 17 -> A_MALAYSIA_18128_2001_2001_02_15
+      Taxon 18 -> A_MALAYSIA_23606_2002_2002_11_18
+      Taxon 19 -> A_MEXICO_DIF2112_2005_2005_01_11
+      Taxon 20 -> A_MEXICO_DIF2662_2003_2003_12_15
+      Taxon 21 -> A_MEXICO_INDRE2362_2007_2007_01_05
+      Taxon 22 -> A_MEXICO_INDRE29_2006_2006_01_16
+      Taxon 23 -> A_MEXICO_INDRE499_2008_2008_01_02
+      Taxon 24 -> A_MEXICO_JAL25206_2009_2009_05_22
+      Taxon 25 -> A_MEXICO_VER58_2012_2012_01_17
+      Taxon 26 -> A_MISSOURI_NHRC0001_2000_2000_02_07
+      Taxon 27 -> A_MUWRP_UGANDA_566_2015_2015_08_03
+      Taxon 28 -> A_MUWRP_UGANDA_579_2016_2016_08_31
+      Taxon 29 -> A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10
+      Taxon 30 -> A_NETHERLANDS_118_2001_2001_03_14
+      Taxon 31 -> A_NETHERLANDS_3_2000_2000_01_06
+      Taxon 32 -> A_NEW_YORK_CITY_PV00109_2017_2017_02_18
+      Taxon 33 -> A_NEW_YORK_1039_2006_2006_03_12
+      Taxon 34 -> A_NEW_YORK_392_2004_2004_12_21
+      Taxon 35 -> A_NICARAGUA_11177_04AV1_2019_2019_10_07
+      Taxon 36 -> A_PELOTAS_LACENRS_1787_2015_2015_07_16
+      Taxon 37 -> A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22
+      Taxon 38 -> A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11
+      Taxon 39 -> A_QINGHAI_178_2010_2010_03_15
+      Taxon 40 -> A_SANTIAGO_PUC_MVL_012_2018_2018_02_27
+      Taxon 41 -> A_SANTIAGO_PUC_MVL_188_2017_2017_06_27
+      Taxon 42 -> A_SINGAPORE_C2009_496_2009_2009_06_30
+      Taxon 43 -> A_SINGAPORE_C2010_241_2010_2010_03_29
+      Taxon 44 -> A_SINGAPORE_C2011_825_2011_2011_10_28
+      Taxon 45 -> A_SINGAPORE_G2_26_1_2014_2014_03_06
+      Taxon 46 -> A_SINGAPORE_G2_8_1_2013_2013_12_09
+      Taxon 47 -> A_SINGAPORE_NHRC0003_2003_2003_09_30
+      Taxon 48 -> A_SINGAPORE_S2012_181_2012_2012_03_06
+      Taxon 49 -> A_UPPSALA_MG25_2023_2023_12_18
+      Taxon 50 -> A_USA_PV01188_2018_2018_02_12
+      Taxon 51 -> A_USA_PV03117_2019_2019_02_19
+      Taxon 52 -> A_USA_PV06128_2020_2020_01_20
+      Successfully read matrix
+      Setting default partition (does not divide up characters)
+      Setting model defaults
+      Seed (for generating default start values) = 1796314294
+      Setting output file names to "segment1_PB2.nex.run<i>.<p|t>"
+   Exiting data block
+   Reading mrbayes block
+      Setting autoclose to yes
+      Setting nowarnings to yes
+      Setting seed to 20261203
+      Setting swapseed to 20261203
+      Setting Nst to 6
+      Setting Rates to Invgamma
+      Successfully set likelihood model parameters
+      Setting Statefreqpr to Dirichlet(1.00,1.00,1.00,1.00)
+      Successfully set prior model parameters
+      Setting number of generations to 10000000
+      Setting sample frequency to 1000
+      Setting print frequency to 10000
+      Setting diagnosing frequency to 5000
+      Setting number of runs to 2
+      Setting number of chains to 4
+      Using stopping rule.
+      Setting burnin fraction to 0.25
+      Setting chain output file names to "segment1_PB2.run<i>.<p/t>"
+      Successfully set chain parameters
+      Running Markov chain
+      MCMC stamp = 6089925664
+      Seed = 1499794590
+      Swapseed = 20261203
+      Model settings:
+
+         Data not partitioned --
+            Datatype  = DNA
+            Nucmodel  = 4by4
+            Nst       = 6
+                        Substitution rates, expressed as proportions
+                        of the rate sum, have a Dirichlet prior
+                        (1.00,1.00,1.00,1.00,1.00,1.00)
+            Covarion  = No
+            # States  = 4
+                        State frequencies have a Dirichlet prior
+                        (1.00,1.00,1.00,1.00)
+            Rates     = Invgamma
+                        The distribution is approximated using 4 categories.
+                        Shape parameter is exponentially
+                        distributed with parameter (1.00).
+                        Proportion of invariable sites is uniformly dist-
+                        ributed on the interval (0.00,1.00).
+
+      Active parameters: 
+
+         Parameters
+         ---------------------
+         Revmat              1
+         Statefreq           2
+         Shape               3
+         Pinvar              4
+         Ratemultiplier      5
+         Topology            6
+         Brlens              7
+         ---------------------
+
+         1 --  Parameter  = Revmat
+               Type       = Rates of reversible rate matrix
+               Prior      = Dirichlet(1.00,1.00,1.00,1.00,1.00,1.00)
+
+         2 --  Parameter  = Pi
+               Type       = Stationary state frequencies
+               Prior      = Dirichlet
+
+         3 --  Parameter  = Alpha
+               Type       = Shape of scaled gamma distribution of site rates
+               Prior      = Exponential(1.00)
+
+         4 --  Parameter  = Pinvar
+               Type       = Proportion of invariable sites
+               Prior      = Uniform(0.00,1.00)
+
+         5 --  Parameter  = Ratemultiplier
+               Type       = Partition-specific rate multiplier
+               Prior      = Fixed(1.0)
+
+         6 --  Parameter  = Tau
+               Type       = Topology
+               Prior      = All topologies equally probable a priori
+               Subparam.  = V
+
+         7 --  Parameter  = V
+               Type       = Branch lengths
+               Prior      = Unconstrained:GammaDir(1.0,0.1000,1.0,1.0)
+
+
+
+      The MCMC sampler will use the following moves:
+         With prob.  Chain will use move
+            0.94 %   Dirichlet(Revmat)
+            0.94 %   Slider(Revmat)
+            0.94 %   Dirichlet(Pi)
+            0.94 %   Slider(Pi)
+            1.89 %   Multiplier(Alpha)
+            1.89 %   Slider(Pinvar)
+            9.43 %   ExtSPR(Tau,V)
+            9.43 %   ExtTBR(Tau,V)
+            5.66 %   NNI(Tau,V)
+            5.66 %   ParsSPR(Tau,V)
+            5.66 %   ParsTBR(Tau,V)
+           37.74 %   Multiplier(V)
+           13.21 %   Nodeslider(V)
+            5.66 %   TLMultiplier(V)
+
+      Division 1 has 336 unique site patterns
+      Initializing conditional likelihoods
+
+      Running benchmarks to automatically select fastest BEAGLE resource... 
+      Using BEAGLE v3.1.2 resource 0 for division 1:
+         Rsrc Name : CPU
+         Impl Name : CPU-4State-Single
+         Flags: PROCESSOR_CPU PRECISION_SINGLE COMPUTATION_SYNCH EIGEN_REAL
+                SCALING_MANUAL SCALERS_RAW VECTOR_NONE THREADING_CPP         MODEL STATES: 4
+      Initializing invariable-site conditional likelihoods
+
+      Initial log likelihoods and log prior probs for run 1:
+         Chain 1 -- -14901.290744 -- 115.900041
+         Chain 2 -- -15176.849105 -- 115.900041
+         Chain 3 -- -14794.829517 -- 115.900041
+         Chain 4 -- -15191.121697 -- 115.900041
+
+      Initial log likelihoods and log prior probs for run 2:
+         Chain 1 -- -14889.516489 -- 115.900041
+         Chain 2 -- -15145.425633 -- 115.900041
+         Chain 3 -- -15745.719783 -- 115.900041
+         Chain 4 -- -15166.598555 -- 115.900041
+
+
+      Using a relative burnin of 25.0 % for diagnostics
+
+      Chain results (10000000 generations requested):
+
+          0 -- [-14901.291] (-15176.849) (-14794.830) (-15191.122) * [-14889.516] (-15145.426) (-15745.720) (-15166.599) 
+
+      Average standard deviation of split frequencies: 0.104205
+
+      10000 -- (-7114.193) (-7101.321) (-7129.701) [-7093.732] * (-7081.807) (-7100.587) [-7108.103] (-7113.291) -- 2:29:51
+
+      Average standard deviation of split frequencies: 0.054068
+
+
+      Average standard deviation of split frequencies: 0.045272
+
+      20000 -- (-7120.657) (-7128.556) (-7110.857) [-7110.806] * (-7110.111) [-7096.733] (-7111.413) (-7112.351) -- 2:29:42
+
+      Average standard deviation of split frequencies: 0.043166
+
+
+      Average standard deviation of split frequencies: 0.040177
+
+      30000 -- (-7125.965) (-7101.624) (-7121.260) [-7092.875] * (-7105.512) (-7120.876) [-7097.015] (-7119.798) -- 2:24:00
+
+      Average standard deviation of split frequencies: 0.037179
+
+
+      Average standard deviation of split frequencies: 0.037413
+
+      40000 -- (-7115.340) (-7105.473) [-7104.574] (-7126.543) * (-7115.320) (-7103.112) [-7097.577] (-7116.293) -- 2:29:24
+
+      Average standard deviation of split frequencies: 0.030324
+
+
+      Average standard deviation of split frequencies: 0.028563
+
+      50000 -- (-7100.302) (-7105.956) [-7094.841] (-7112.936) * (-7095.529) [-7096.703] (-7121.299) (-7113.964) -- 2:32:34
+
+      Average standard deviation of split frequencies: 0.025425
+
+
+      Average standard deviation of split frequencies: 0.026937
+
+      60000 -- (-7103.111) (-7097.186) (-7130.770) [-7099.144] * [-7096.576] (-7124.327) (-7116.075) (-7124.078) -- 2:31:51
+
+      Average standard deviation of split frequencies: 0.025861
+
+
+      Average standard deviation of split frequencies: 0.024058
+
+      70000 -- (-7105.681) [-7106.860] (-7103.238) (-7124.967) * [-7096.951] (-7122.662) (-7117.246) (-7105.460) -- 2:31:18
+
+      Average standard deviation of split frequencies: 0.024362
+
+
+      Average standard deviation of split frequencies: 0.026109
+
+      80000 -- (-7114.311) [-7099.229] (-7105.143) (-7101.380) * (-7106.548) (-7123.646) [-7086.090] (-7108.820) -- 2:30:52
+
+      Average standard deviation of split frequencies: 0.023858
+
+
+      Average standard deviation of split frequencies: 0.022516
+
+      90000 -- (-7118.279) (-7123.517) [-7095.142] (-7104.113) * (-7114.136) (-7098.578) (-7121.374) [-7102.560] -- 2:28:39
+
+      Average standard deviation of split frequencies: 0.022852
+
+
+      Average standard deviation of split frequencies: 0.022415
+
+      100000 -- [-7104.225] (-7090.838) (-7121.584) (-7101.889) * (-7114.758) [-7097.296] (-7116.523) (-7110.304) -- 2:28:30
+
+      Average standard deviation of split frequencies: 0.021745
+
+
+      Average standard deviation of split frequencies: 0.020453
+
+      110000 -- (-7103.413) (-7111.060) (-7112.680) [-7105.931] * (-7128.418) (-7118.784) [-7103.614] (-7115.125) -- 2:28:21
+
+      Average standard deviation of split frequencies: 0.021143
+
+
+      Average standard deviation of split frequencies: 0.022115
+
+      120000 -- (-7103.325) (-7108.340) [-7101.480] (-7111.833) * [-7093.977] (-7102.074) (-7110.707) (-7102.595) -- 2:28:12
+
+      Average standard deviation of split frequencies: 0.021775
+
+
+      Average standard deviation of split frequencies: 0.020945
+
