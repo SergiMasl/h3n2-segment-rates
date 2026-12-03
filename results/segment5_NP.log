@@ -4,19 +4,19 @@ Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
 Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
 
 Host:    Sergis-MacBook-Pro.local (SSE4.2, 16 GB RAM)
-Command: iqtree3 -s data/processed/segment5_NP_aligned.fasta -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 --prefix results/segment5_NP --quiet
+Command: iqtree3 -s data/processed/segment5_NP_aligned.fasta -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 --prefix results/segment5_NP --quiet --redo
 Seed:    20261203 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Thu Dec  3 09:13:55 2026
+Time:    Thu Dec  3 09:32:56 2026
 Kernel:  SSE2 - auto-detect threads (10 CPU cores detected)
 
 Reading alignment file data/processed/segment5_NP_aligned.fasta ... Fasta format detected
-Reading fasta file: done in 0.00176311 secs using 90.18% CPU
+Reading fasta file: done in 0.00174212 secs using 89.95% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.0023489 secs using 582% CPU
+Constructing alignment: done in 0.00229311 secs using 545.8% CPU
 Alignment has 52 sequences with 1567 columns, 307 distinct patterns
 236 parsimony-informative, 211 singleton sites, 1120 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 3.88622e-05 secs using 509.5% CPU
+Analyzing sequences: done in 3.69549e-05 secs using 462.7% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.72%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.91%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.06%    passed     99.96%
@@ -70,32 +70,32 @@ Analyzing sequences: done in 3.88622e-05 secs using 509.5% CPU
   51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     98.75%
   52  A_USA_PV06128_2020|2020-01-20                          0.06%    passed     98.54%
 ****  TOTAL                                                  0.52%  0 sequences failed composition chi2 test (p-value<5%; df=3)
-Checking for duplicate sequences: done in 0.000128984 secs using 391.5% CPU
+Checking for duplicate sequences: done in 0.000123024 secs using 513.7% CPU
 
 
 Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.001 seconds
 Measuring multi-threading efficiency up to 10 CPU cores
 Increase to 10 rounds for branch lengths
-425 trees examined
-Threads: 1 / Time: 10.012 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -8928
-Threads: 2 / Time: 7.301 sec / Speedup: 1.371 / Efficiency: 69% / LogL: -8928
-Threads: 3 / Time: 5.704 sec / Speedup: 1.755 / Efficiency: 59% / LogL: -8928
-Threads: 4 / Time: 6.764 sec / Speedup: 1.480 / Efficiency: 37% / LogL: -8928
-Determining AUTO threadcount: done in 29.782 secs using 233.7% CPU
+426 trees examined
+Threads: 1 / Time: 10.003 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -9300
+Threads: 2 / Time: 7.418 sec / Speedup: 1.349 / Efficiency: 67% / LogL: -9300
+Threads: 3 / Time: 5.935 sec / Speedup: 1.685 / Efficiency: 56% / LogL: -9300
+Threads: 4 / Time: 7.098 sec / Speedup: 1.409 / Efficiency: 35% / LogL: -9300
+Determining AUTO threadcount: done in 30.4549 secs using 235.6% CPU
 BEST NUMBER OF THREADS: 3
 
 Perform fast likelihood tree search using GTR+I+G model...
 Estimate model parameters (epsilon = 5.000)
 Perform nearest neighbor interchange...
 Estimate model parameters (epsilon = 1.000)
-1. Initial log-likelihood: -5986.993
-Optimal log-likelihood: -5986.978
-Rate parameters:  A-C: 1.33584  A-G: 5.50950  A-T: 0.55137  C-G: 0.07144  C-T: 6.32870  G-T: 1.00000
+1. Initial log-likelihood: -5986.991
+Optimal log-likelihood: -5986.979
+Rate parameters:  A-C: 1.34060  A-G: 5.48247  A-T: 0.54953  C-G: 0.07064  C-T: 6.34656  G-T: 1.00000
 Base frequencies:  A: 0.332  C: 0.192  G: 0.259  T: 0.217
 Proportion of invariable sites: 0.356
 Gamma shape alpha: 0.694
-Parameters optimization took 1 rounds (0.013 sec)
-Time for fast ML tree search: 0.119 seconds
+Parameters optimization took 1 rounds (0.008 sec)
+Time for fast ML tree search: 0.112 seconds
 
 NOTE: ModelFinder requires 6 MB RAM!
 ModelFinder will test up to 968 DNA models (sample size: 1567 epsilon: 0.100) ...
@@ -105,32 +105,32 @@ Bayesian Information Criterion:         K3Pu+F+I
 Best-fit model: K3Pu+F+I chosen according to BIC
 
 All model information printed to results/segment5_NP.model.gz
-CPU time for ModelFinder: 80.820 seconds (0h:1m:20s)
-Wall-clock time for ModelFinder: 33.457 seconds (0h:0m:33s)
+CPU time for ModelFinder: 82.844 seconds (0h:1m:22s)
+Wall-clock time for ModelFinder: 34.096 seconds (0h:0m:34s)
 Generating 1000 samples for ultrafast bootstrap (seed: 20261203)...
 
 NOTE: 1 MB RAM (0 GB) is required!
 Estimate model parameters (epsilon = 0.100)
-1. Initial log-likelihood: -5993.363
+1. Initial log-likelihood: -5993.362
 2. Current log-likelihood: -5993.147
 Optimal log-likelihood: -5993.139
-Rate parameters:  A-C: 1.00000  A-G: 4.99946  A-T: 0.28066  C-G: 0.28066  C-T: 4.99946  G-T: 1.00000
+Rate parameters:  A-C: 1.00000  A-G: 4.99943  A-T: 0.28065  C-G: 0.28065  C-T: 4.99943  G-T: 1.00000
 Base frequencies:  A: 0.332  C: 0.192  G: 0.259  T: 0.217
 Proportion of invariable sites: 0.627
 Parameters optimization took 2 rounds (0.007 sec)
 Wrote distance file to... 
 Computing ML distances based on estimated model parameters...
-Calculating distance matrix: done in 0.0010891 secs using 288% CPU
-Computing ML distances took 0.001156 sec (of wall-clock time) 0.003263 sec (of CPU time)
-Setting up auxiliary I and S matrices: done in 7.58171e-05 secs using 365.4% CPU
-Constructing RapidNJ tree: done in 0.000873089 secs using 348.8% CPU
-Computing RapidNJ tree took 0.000966 sec (of wall-clock time) 0.003462 sec (of CPU time)
+Calculating distance matrix: done in 0.0010829 secs using 285.8% CPU
+Computing ML distances took 0.001154 sec (of wall-clock time) 0.003243 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 6.48499e-05 secs using 296.1% CPU
+Constructing RapidNJ tree: done in 0.000908852 secs using 349.6% CPU
+Computing RapidNJ tree took 0.000991 sec (of wall-clock time) 0.003506 sec (of CPU time)
 Log-likelihood of RapidNJ tree: -5996.005
 --------------------------------------------------------------------
 |             INITIALIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Generating 98 parsimony trees... 0.154 second
-Computing log-likelihood of 98 initial trees ... 0.118 seconds
+Generating 98 parsimony trees... 0.152 second
+Computing log-likelihood of 98 initial trees ... 0.116 seconds
 Current best score: -5991.233
 
 Do NNI search on 20 best initial trees
@@ -141,64 +141,15 @@ BETTER TREE FOUND at iteration 6: -5990.800
 Iteration 10 / LogL: -5990.801 / Time: 0h:0m:34s
 Iteration 20 / LogL: -5993.023 / Time: 0h:0m:34s
 Finish initializing candidate tree set (14)
-Current best tree score: -5990.800 / CPU time: 0.806
+Current best tree score: -5990.800 / CPU time: 0.781
 Number of iterations: 20
 --------------------------------------------------------------------
 |               OPTIMIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Iteration 30 / LogL: -5990.818 / Time: 0h:0m:34s (0h:0m:3s left)
-Iteration 40 / LogL: -5990.817 / Time: 0h:0m:35s (0h:0m:2s left)
-Iteration 50 / LogL: -5998.765 / Time: 0h:0m:35s (0h:0m:2s left)
-Log-likelihood cutoff on original alignment: -6044.085
-Iteration 60 / LogL: -5993.031 / Time: 0h:0m:35s (0h:0m:1s left)
-Iteration 70 / LogL: -6019.399 / Time: 0h:0m:36s (0h:0m:1s left)
-Iteration 80 / LogL: -6000.980 / Time: 0h:0m:36s (0h:0m:1s left)
-Iteration 90 / LogL: -5994.987 / Time: 0h:0m:36s (0h:0m:0s left)
-Iteration 100 / LogL: -5990.817 / Time: 0h:0m:37s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -6038.699
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.997
-TREE SEARCH COMPLETED AFTER 107 ITERATIONS / Time: 0h:0m:37s
-
---------------------------------------------------------------------
-|                    FINALIZING TREE SEARCH                        |
---------------------------------------------------------------------
-Performs final model parameters optimization
-Estimate model parameters (epsilon = 0.010)
-1. Initial log-likelihood: -5990.800
-Optimal log-likelihood: -5990.800
-Rate parameters:  A-C: 1.00000  A-G: 4.99462  A-T: 0.27888  C-G: 0.27888  C-T: 4.99462  G-T: 1.00000
-Base frequencies:  A: 0.332  C: 0.192  G: 0.259  T: 0.217
-Proportion of invariable sites: 0.627
-Parameters optimization took 1 rounds (0.002 sec)
-BEST SCORE FOUND : -5990.800
-
-Testing tree branches by SH-like aLRT with 1000 replicates...
-0.237 sec.
-Creating bootstrap support values...
-Split supports printed to NEXUS file results/segment5_NP.splits.nex
-Total tree length: 0.614
-
-Total number of iterations: 107
-CPU time used for tree search: 12.250 sec (0h:0m:12s)
-Wall-clock time used for tree search: 4.054 sec (0h:0m:4s)
-Total CPU time used: 94.130 sec (0h:1m:34s)
-Total wall-clock time used: 37.864 sec (0h:0m:37s)
-
-Computing bootstrap consensus tree...
-Reading input file results/segment5_NP.splits.nex...
-52 taxa and 283 splits.
-Consensus tree written to results/segment5_NP.contree
-Reading input trees file results/segment5_NP.contree
-Log-likelihood of consensus tree: -5990.836
-
-Analysis results written to: 
-  IQ-TREE report:                results/segment5_NP.iqtree
-  Maximum-likelihood tree:       results/segment5_NP.treefile
-  Likelihood distances:          results/segment5_NP.mldist
-
-Ultrafast bootstrap approximation results written to:
-  Split support values:          results/segment5_NP.splits.nex
-  Consensus tree:                results/segment5_NP.contree
-  Screen log file:               results/segment5_NP.log
-
-Date and Time: Thu Dec  3 09:14:33 2026
+Iteration 30 / LogL: -5993.036 / Time: 0h:0m:35s (0h:0m:3s left)
+Iteration 40 / LogL: -5990.926 / Time: 0h:0m:35s (0h:0m:2s left)
+Iteration 50 / LogL: -5990.810 / Time: 0h:0m:35s (0h:0m:2s left)
+Log-likelihood cutoff on original alignment: -6040.659
+Iteration 60 / LogL: -5993.027 / Time: 0h:0m:36s (0h:0m:1s left)
+Iteration 70 / LogL: -5993.028 / Time: 0h:0m:36s (0h:0m:1s left)
+Iteration 80 / LogL: -5990.810 / Time: 0h:0m:37s (0h:0m:0s left)
