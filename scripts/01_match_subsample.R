@@ -176,8 +176,13 @@ if (file.exists(EXCLUDE_FILE)) {
   raw_excl <- raw_excl[nzchar(raw_excl) & !startsWith(raw_excl, "#")]
   if (length(raw_excl)) {
     excl <- norm_strain(raw_excl)
-    dat  <- dat |> filter(!(strain %in% excl))
-    note(sprintf("6b. after %d QC exclusions", length(excl)), dat)
+    hit  <- excl %in% dat$strain
+    if (any(!hit)) {
+      cat("  !! exclusion entries matching no strain:\n")
+      for (nm in excl[!hit]) cat("       ", nm, "\n", sep = "")
+    }
+    dat <- dat |> filter(!(strain %in% excl))
+    note(sprintf("6b. after %d QC exclusions", sum(hit)), dat)
   }
 }
 
