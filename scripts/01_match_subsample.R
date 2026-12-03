@@ -137,7 +137,7 @@ dat |> count(date_precision) |> arrange(desc(n)) |>
 
 dat <- dat |>
   left_join(SEGMENTS, by = "segment") |>
-  filter(Length >= min_len)
+  filter(Length >= min_len, Length <= max_len)
 note("5. full-length for its segment", dat)
 
 ## ---- Normalise strain names ------------------------------------------------
