@@ -78,4 +78,4 @@ compacttree = 0
 stacksize: 8176 kb
 generating a scoring matrix for nucleotide (dist=200) ... done
 All-to-all alignment.
-    0 / 52 (by thread   0) 
+    0 / 52 (by thread   0)    10 / 52 (by thread   3)    20 / 52 (by thread   1) 
