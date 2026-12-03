@@ -16,5 +16,5 @@ begin sets;
     K3Pu+F+G4: NS.fasta,
     HKY+F+G4: PA.fasta,
     TIM+F+G4: PB1.fasta,
-    TVM+F+G4: PB2.fasta;
+    K3Pu+F+G4: PB2.fasta;
 end;

@@ -6,633 +6,633 @@ Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
 Host:    Sergis-MacBook-Pro.local (SSE4.2, 16 GB RAM)
 Command: iqtree3 -p results/concat_input -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 --prefix results/concat_partitioned --quiet --redo
 Seed:    20261203 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Thu Dec  3 10:17:08 2026
+Time:    Thu Dec  3 10:26:58 2026
 Kernel:  SSE2 - auto-detect threads (10 CPU cores detected)
 
 Reading 8 alignment files...
 Reading alignment file results/concat_input/HA.fasta ... Fasta format detected
-Reading fasta file: done in 0.00178695 secs using 93.12% CPU
+Reading fasta file: done in 0.00198507 secs using 88.81% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00258994 secs using 450.4% CPU
-Alignment has 52 sequences with 1762 columns, 335 distinct patterns
-251 parsimony-informative, 134 singleton sites, 1377 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 2.69413e-05 secs using 400.9% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.90%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.05%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.17%    passed     95.39%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  1.31%    passed     99.01%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.00%    passed     98.34%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     1.53%    passed     96.04%
-   7  A_HANOI_HN3069_2004|2004-01-18                         1.53%    passed     98.53%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.00%    passed     89.03%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.00%    passed     98.30%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.00%    passed     94.88%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.00%    passed     94.30%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.06%    passed     93.57%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.00%    passed     98.75%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.00%    passed     98.30%
-  15  A_IZMIR_7_2020|2020-02-03                              2.38%    passed     99.42%
-  16  A_KENYA_W143_2021|2021-10-14                           0.00%    passed     96.79%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       1.76%    passed     98.97%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       1.70%    passed     97.87%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       1.70%    passed     99.88%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.00%    passed     98.83%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.00%    passed     98.76%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.11%    passed     97.95%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       0.62%    passed     99.29%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.00%    passed     98.41%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.00%    passed     95.50%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    1.59%    passed     98.50%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.00%    passed     98.32%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.00%    passed     98.41%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.00%    passed     93.54%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      1.53%    passed     96.04%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        1.76%    passed     96.48%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.00%    passed     99.62%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        1.70%    passed     95.84%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.00%    passed     97.30%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                1.42%    passed     98.53%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.00%    passed     99.63%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.00%    passed     98.41%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.00%    passed     99.26%
-  39  A_QINGHAI_178_2010|2010-03-15                          0.28%    passed     99.52%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.00%    passed     90.99%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.00%    passed     97.64%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.06%    passed     98.44%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.06%    passed     99.59%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.06%    passed     99.26%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.00%    passed     98.96%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.11%    passed     99.30%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   1.19%    passed     98.99%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.06%    passed     99.35%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.00%    passed     96.43%
-  50  A_USA_PV01188_2018|2018-02-12                          0.00%    passed     94.03%
-  51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     99.29%
-  52  A_USA_PV06128_2020|2020-01-20                          0.00%    passed     99.15%
-****  TOTAL                                                  0.44%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.0028801 secs using 457.8% CPU
+Alignment has 52 sequences with 1762 columns, 336 distinct patterns
+251 parsimony-informative, 133 singleton sites, 1378 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 5.50747e-05 secs using 533.8% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.00%    passed     99.90%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.00%    passed     99.04%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.17%    passed     95.36%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             1.31%    passed     98.99%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                1.53%    passed     95.99%
+   6  A_HANOI_HN3069_2004|2004-01-18                    1.53%    passed     98.51%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.00%    passed     89.05%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.00%    passed     98.29%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.00%    passed     94.90%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.00%    passed     94.32%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.06%    passed     93.59%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.00%    passed     98.76%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.00%    passed     98.29%
+  14  A_IZMIR_7_2020|2020-02-03                         2.38%    passed     99.43%
+  15  A_KENYA_W143_2021|2021-10-14                      0.00%    passed     96.84%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  1.76%    passed     98.97%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  1.70%    passed     97.84%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  1.70%    passed     99.87%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.00%    passed     98.83%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.00%    passed     98.73%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.11%    passed     97.93%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  0.62%    passed     99.28%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.00%    passed     98.41%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.00%    passed     95.45%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.00%    passed     99.46%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               1.59%    passed     98.47%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.00%    passed     98.35%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.00%    passed     98.41%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.00%    passed     93.54%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 1.53%    passed     95.99%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   1.76%    passed     96.43%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.00%    passed     99.64%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   1.70%    passed     95.85%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.00%    passed     97.26%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           1.42%    passed     98.55%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.00%    passed     99.64%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.00%    passed     98.44%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.00%    passed     99.26%
+  39  A_QINGHAI_178_2010|2010-03-15                     0.28%    passed     99.52%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.00%    passed     91.09%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.00%    passed     97.69%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.06%    passed     98.43%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.06%    passed     99.59%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.06%    passed     99.24%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.00%    passed     98.97%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.11%    passed     99.32%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              1.19%    passed     98.97%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.06%    passed     99.36%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.00%    passed     96.44%
+  50  A_USA_PV01188_2018|2018-02-12                     0.00%    passed     94.11%
+  51  A_USA_PV03117_2019|2019-02-19                     0.00%    passed     99.29%
+  52  A_USA_PV06128_2020|2020-01-20                     0.00%    passed     99.17%
+****  TOTAL                                             0.44%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/M.fasta ... Fasta format detected
-Reading fasta file: done in 0.000852823 secs using 374.4% CPU
+Reading fasta file: done in 0.00080204 secs using 491.1% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00140405 secs using 385% CPU
-Alignment has 52 sequences with 1027 columns, 137 distinct patterns
-72 parsimony-informative, 57 singleton sites, 898 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 2.81334e-05 secs using 764.2% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.94%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.76%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.00%    passed     99.88%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  2.73%    passed     99.96%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.00%    passed     98.77%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     2.63%    passed     94.57%
-   7  A_HANOI_HN3069_2004|2004-01-18                         0.00%    passed     99.78%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.00%    passed     99.11%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.00%    passed     98.61%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.00%    passed     99.88%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.00%    passed     98.65%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.10%    passed     99.29%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.00%    passed     99.33%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.00%    passed     98.94%
-  15  A_IZMIR_7_2020|2020-02-03                              3.70%    passed     99.11%
-  16  A_KENYA_W143_2021|2021-10-14                           0.00%    passed     98.41%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       2.73%    passed     99.93%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       2.73%    passed     95.69%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       2.63%    passed     99.44%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.00%    passed     99.82%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.00%    passed     95.96%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.00%    passed     99.88%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       1.27%    passed     98.90%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.00%    passed     99.85%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.00%    passed     99.96%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    2.63%    passed     96.83%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.00%    passed     99.85%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.00%    passed     99.95%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.10%    passed     99.38%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      2.73%    passed     97.20%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        2.63%    passed     95.02%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.00%    passed     99.98%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        2.53%    passed     98.55%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.00%    passed     99.99%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                2.43%    passed     99.98%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.00%    passed     99.94%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.00%    passed     99.91%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.00%    passed     98.20%
-  39  A_QINGHAI_178_2010|2010-03-15                          0.00%    passed     99.78%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.00%    passed     99.88%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.00%    passed     99.94%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.10%    passed     99.54%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.19%    passed     99.87%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.10%    passed     99.84%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.10%    passed     99.37%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.10%    passed     99.70%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   2.63%    passed     99.93%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.10%    passed     99.66%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.00%    passed     99.70%
-  50  A_USA_PV01188_2018|2018-02-12                          0.00%    passed     99.94%
-  51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     99.88%
-  52  A_USA_PV06128_2020|2020-01-20                          0.00%    passed     99.74%
-****  TOTAL                                                  0.67%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00144601 secs using 463.6% CPU
+Alignment has 52 sequences with 1027 columns, 140 distinct patterns
+74 parsimony-informative, 57 singleton sites, 896 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 3.00407e-05 secs using 615.8% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.00%    passed     99.94%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.00%    passed     99.75%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.00%    passed     99.89%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             2.73%    passed     99.96%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                2.63%    passed     94.62%
+   6  A_HANOI_HN3069_2004|2004-01-18                    0.00%    passed     99.79%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.00%    passed     99.11%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.00%    passed     98.60%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.00%    passed     99.88%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.00%    passed     98.64%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.10%    passed     99.28%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.00%    passed     99.33%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.00%    passed     98.93%
+  14  A_IZMIR_7_2020|2020-02-03                         3.70%    passed     99.13%
+  15  A_KENYA_W143_2021|2021-10-14                      0.00%    passed     98.41%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  2.73%    passed     99.92%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  2.73%    passed     95.68%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  2.63%    passed     99.46%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.00%    passed     99.82%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.00%    passed     96.02%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.00%    passed     99.88%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  1.27%    passed     98.91%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.00%    passed     99.84%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.00%    passed     99.96%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.00%    passed     99.77%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               2.63%    passed     96.84%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.00%    passed     99.86%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.00%    passed     99.95%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.10%    passed     99.37%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 2.73%    passed     97.25%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   2.63%    passed     95.07%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.00%    passed     99.98%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   2.53%    passed     98.56%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.00%    passed     99.99%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           2.43%    passed     99.98%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.00%    passed     99.94%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.00%    passed     99.90%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.00%    passed     98.21%
+  39  A_QINGHAI_178_2010|2010-03-15                     0.00%    passed     99.79%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.00%    passed     99.87%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.00%    passed     99.94%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.10%    passed     99.53%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.19%    passed     99.87%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.10%    passed     99.83%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.10%    passed     99.37%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.10%    passed     99.70%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              2.63%    passed     99.94%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.10%    passed     99.65%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.00%    passed     99.70%
+  50  A_USA_PV01188_2018|2018-02-12                     0.00%    passed     99.94%
+  51  A_USA_PV03117_2019|2019-02-19                     0.00%    passed     99.87%
+  52  A_USA_PV06128_2020|2020-01-20                     0.00%    passed     99.74%
+****  TOTAL                                             0.67%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/NA.fasta ... Fasta format detected
-Reading fasta file: done in 0.00109911 secs using 479.1% CPU
+Reading fasta file: done in 0.00112009 secs using 469.2% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00194693 secs using 487% CPU
-Alignment has 52 sequences with 1474 columns, 281 distinct patterns
-169 parsimony-informative, 133 singleton sites, 1172 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 1.5974e-05 secs using 613.5% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.27%    passed     99.78%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.47%    passed     99.74%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.47%    passed     99.86%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  1.63%    passed     99.71%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.47%    passed     99.06%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     2.51%    passed     95.26%
-   7  A_HANOI_HN3069_2004|2004-01-18                         1.90%    passed     99.79%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.54%    passed     98.98%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.54%    passed     98.91%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.54%    passed     98.98%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.41%    passed     98.78%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.47%    passed     99.47%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.54%    passed     98.87%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.34%    passed     97.11%
-  15  A_IZMIR_7_2020|2020-02-03                              2.71%    passed     98.93%
-  16  A_KENYA_W143_2021|2021-10-14                           0.47%    passed     99.86%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       2.44%    passed     99.44%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       2.58%    passed     97.48%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       2.51%    passed     99.21%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.47%    passed     99.73%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.47%    passed     99.52%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.54%    passed     99.70%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       1.42%    passed     99.21%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.47%    passed     99.75%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.54%    passed     99.64%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    2.58%    passed     97.45%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.54%    passed     99.11%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.47%    passed     98.98%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.41%    passed     96.99%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      2.58%    passed     96.89%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        2.58%    passed     96.83%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.47%    passed     97.77%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        2.65%    passed     99.76%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.47%    passed     98.98%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                2.24%    passed     99.36%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.47%    passed     98.51%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.54%    passed     99.97%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.47%    passed     97.19%
-  39  A_QINGHAI_178_2010|2010-03-15                          1.29%    passed     98.82%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.54%    passed     99.34%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.41%    passed     99.98%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.47%    passed     99.69%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.47%    passed     99.72%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.54%    passed     98.19%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.54%    passed     95.94%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.54%    passed     99.14%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   2.51%    passed     99.83%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.54%    passed     99.79%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.47%    passed     99.88%
-  50  A_USA_PV01188_2018|2018-02-12                          0.54%    passed     99.93%
-  51  A_USA_PV03117_2019|2019-02-19                          0.54%    passed     99.99%
-  52  A_USA_PV06128_2020|2020-01-20                          0.54%    passed     99.29%
-****  TOTAL                                                  1.00%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00195289 secs using 396.2% CPU
+Alignment has 52 sequences with 1474 columns, 280 distinct patterns
+169 parsimony-informative, 132 singleton sites, 1173 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 4.00543e-05 secs using 456.9% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.27%    passed     99.76%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.47%    passed     99.72%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.47%    passed     99.87%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             1.63%    passed     99.70%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                2.51%    passed     95.36%
+   6  A_HANOI_HN3069_2004|2004-01-18                    1.90%    passed     99.79%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.54%    passed     98.96%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.54%    passed     98.90%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.54%    passed     98.96%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.41%    passed     98.77%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.47%    passed     99.46%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.54%    passed     98.85%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.34%    passed     97.16%
+  14  A_IZMIR_7_2020|2020-02-03                         2.71%    passed     98.90%
+  15  A_KENYA_W143_2021|2021-10-14                      0.47%    passed     99.87%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  2.44%    passed     99.45%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  2.58%    passed     97.53%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  2.51%    passed     99.25%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.47%    passed     99.73%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.47%    passed     99.53%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.54%    passed     99.70%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  1.42%    passed     99.23%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.47%    passed     99.76%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.54%    passed     99.63%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.47%    passed     99.87%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               2.58%    passed     97.50%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.54%    passed     99.12%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.47%    passed     99.01%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.41%    passed     96.95%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 2.58%    passed     96.93%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   2.58%    passed     96.88%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.47%    passed     97.71%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   2.65%    passed     99.76%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.47%    passed     99.01%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           2.24%    passed     99.37%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.47%    passed     98.49%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.54%    passed     99.97%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.47%    passed     97.15%
+  39  A_QINGHAI_178_2010|2010-03-15                     1.29%    passed     98.85%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.54%    passed     99.32%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.41%    passed     99.97%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.47%    passed     99.70%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.47%    passed     99.71%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.54%    passed     98.13%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.54%    passed     95.91%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.54%    passed     99.14%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              2.51%    passed     99.83%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.54%    passed     99.79%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.47%    passed     99.88%
+  50  A_USA_PV01188_2018|2018-02-12                     0.54%    passed     99.92%
+  51  A_USA_PV03117_2019|2019-02-19                     0.54%    passed     99.99%
+  52  A_USA_PV06128_2020|2020-01-20                     0.54%    passed     99.29%
+****  TOTAL                                             1.00%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/NP.fasta ... Fasta format detected
-Reading fasta file: done in 0.00128412 secs using 519.8% CPU
+Reading fasta file: done in 0.00120187 secs using 501.6% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00213408 secs using 428.5% CPU
-Alignment has 52 sequences with 1567 columns, 246 distinct patterns
-165 parsimony-informative, 97 singleton sites, 1305 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 1.69277e-05 secs using 454.9% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.74%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.90%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.06%    passed     99.98%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  1.91%    passed     92.91%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.06%    passed     99.96%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     1.91%    passed     97.78%
-   7  A_HANOI_HN3069_2004|2004-01-18                         1.98%    passed     96.45%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.00%    passed     99.08%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.00%    passed     94.65%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.00%    passed     98.04%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.06%    passed     97.46%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.06%    passed     97.25%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.06%    passed     98.19%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.06%    passed     95.54%
-  15  A_IZMIR_7_2020|2020-02-03                              3.32%    passed     99.73%
-  16  A_KENYA_W143_2021|2021-10-14                           0.06%    passed     99.05%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       1.91%    passed     99.81%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       1.79%    passed     97.05%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       1.85%    passed     95.83%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.06%    passed     94.29%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.06%    passed     95.91%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.06%    passed     99.06%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       1.08%    passed     92.13%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.19%    passed     95.02%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.06%    passed     99.99%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    1.79%    passed     95.50%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.06%    passed     99.89%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.06%    passed     99.99%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.06%    passed     99.53%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      1.91%    passed     94.16%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        1.91%    passed     94.14%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.06%    passed     98.48%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        1.91%    passed     97.15%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.06%    passed     95.69%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                1.60%    passed     99.16%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.00%    passed     99.73%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.00%    passed     99.74%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.06%    passed     98.10%
-  39  A_QINGHAI_178_2010|2010-03-15                          0.13%    passed     99.88%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.00%    passed     98.08%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.00%    passed     95.53%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.13%    passed     99.11%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.13%    passed     99.96%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.13%    passed     99.68%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.06%    passed     98.19%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.06%    passed     99.75%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   1.85%    passed     97.24%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.06%    passed     99.86%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.06%    passed     97.65%
-  50  A_USA_PV01188_2018|2018-02-12                          0.00%    passed     95.30%
-  51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     98.72%
-  52  A_USA_PV06128_2020|2020-01-20                          0.06%    passed     98.39%
-****  TOTAL                                                  0.55%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00210094 secs using 504.9% CPU
+Alignment has 52 sequences with 1567 columns, 251 distinct patterns
+167 parsimony-informative, 102 singleton sites, 1298 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 3.00407e-05 secs using 466% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.00%    passed     99.73%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.00%    passed     99.90%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.06%    passed     99.98%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             1.91%    passed     92.96%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                1.91%    passed     97.78%
+   6  A_HANOI_HN3069_2004|2004-01-18                    1.98%    passed     96.47%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.00%    passed     99.09%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.00%    passed     94.62%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.00%    passed     98.04%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.06%    passed     97.46%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.06%    passed     97.24%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.06%    passed     98.16%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.06%    passed     95.52%
+  14  A_IZMIR_7_2020|2020-02-03                         3.32%    passed     99.74%
+  15  A_KENYA_W143_2021|2021-10-14                      0.06%    passed     99.04%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  1.91%    passed     99.81%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  1.79%    passed     97.08%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  1.85%    passed     95.86%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.06%    passed     94.28%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.06%    passed     95.92%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.06%    passed     99.04%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  1.08%    passed     92.12%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.19%    passed     95.00%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.06%    passed     99.99%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.06%    passed     99.74%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               1.79%    passed     95.54%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.06%    passed     99.89%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.06%    passed     99.99%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.06%    passed     99.53%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 1.91%    passed     94.19%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   1.91%    passed     94.17%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.06%    passed     98.46%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   1.91%    passed     97.15%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.06%    passed     95.74%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           1.60%    passed     99.14%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.00%    passed     99.74%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.00%    passed     99.73%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.06%    passed     98.13%
+  39  A_QINGHAI_178_2010|2010-03-15                     0.13%    passed     99.88%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.00%    passed     98.04%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.00%    passed     95.48%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.13%    passed     99.09%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.13%    passed     99.96%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.13%    passed     99.68%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.06%    passed     98.21%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.06%    passed     99.76%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              1.85%    passed     97.26%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.06%    passed     99.86%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.06%    passed     97.64%
+  50  A_USA_PV01188_2018|2018-02-12                     0.00%    passed     95.25%
+  51  A_USA_PV03117_2019|2019-02-19                     0.00%    passed     98.70%
+  52  A_USA_PV06128_2020|2020-01-20                     0.06%    passed     98.39%
+****  TOTAL                                             0.55%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/NS.fasta ... Fasta format detected
-Reading fasta file: done in 0.000994921 secs using 436.8% CPU
+Reading fasta file: done in 0.00071907 secs using 414.8% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00120687 secs using 459.9% CPU
-Alignment has 52 sequences with 891 columns, 151 distinct patterns
-73 parsimony-informative, 68 singleton sites, 750 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 3.00407e-05 secs using 462.7% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.11%    passed     99.89%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.11%    passed     99.97%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.11%    passed     99.96%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  1.80%    passed     99.07%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.11%    passed     99.66%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     3.48%    passed     95.24%
-   7  A_HANOI_HN3069_2004|2004-01-18                         3.14%    passed     98.91%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.11%    passed     99.47%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.11%    passed     98.72%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.11%    passed     99.47%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.11%    passed     99.50%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.22%    passed     99.98%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.11%    passed     98.69%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.11%    passed     99.19%
-  15  A_IZMIR_7_2020|2020-02-03                              4.49%    passed     99.60%
-  16  A_KENYA_W143_2021|2021-10-14                           0.11%    passed     99.33%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       2.47%    passed     98.73%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       3.48%    passed     99.74%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       3.14%    passed     99.83%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.11%    passed     99.97%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.11%    passed     94.75%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.11%    passed     99.63%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       0.67%    passed     99.54%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.11%    passed     99.98%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.11%    passed     99.90%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    3.48%    passed     99.68%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.11%    passed     99.43%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.11%    passed     98.82%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.11%    passed    100.00%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      3.59%    passed     95.98%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        3.14%    passed     97.61%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.11%    passed     99.54%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        2.92%    passed     99.98%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.11%    passed     99.97%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                2.92%    passed     99.98%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.11%    passed     99.63%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.11%    passed     99.73%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.11%    passed     99.90%
-  39  A_QINGHAI_178_2010|2010-03-15                          0.67%    passed     97.58%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.11%    passed     99.97%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.11%    passed     99.87%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.22%    passed     99.68%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.22%    passed     99.89%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.22%    passed     99.89%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.22%    passed     99.68%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.22%    passed     99.32%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   3.48%    passed     99.58%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.34%    passed     99.26%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.11%    passed     99.88%
-  50  A_USA_PV01188_2018|2018-02-12                          0.11%    passed    100.00%
-  51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     97.91%
-  52  A_USA_PV06128_2020|2020-01-20                          5.95%    passed     94.55%
-****  TOTAL                                                  1.03%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00119901 secs using 371.4% CPU
+Alignment has 52 sequences with 891 columns, 150 distinct patterns
+73 parsimony-informative, 67 singleton sites, 751 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 2.69413e-05 secs using 460.3% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.11%    passed     99.88%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.11%    passed     99.96%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.11%    passed     99.96%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             1.80%    passed     99.06%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                3.48%    passed     95.29%
+   6  A_HANOI_HN3069_2004|2004-01-18                    3.14%    passed     98.87%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.11%    passed     99.49%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.11%    passed     98.74%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.11%    passed     99.49%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.11%    passed     99.51%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.22%    passed     99.98%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.11%    passed     98.73%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.11%    passed     99.21%
+  14  A_IZMIR_7_2020|2020-02-03                         4.49%    passed     99.62%
+  15  A_KENYA_W143_2021|2021-10-14                      0.11%    passed     99.32%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  2.47%    passed     98.76%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  3.48%    passed     99.73%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  3.14%    passed     99.82%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.11%    passed     99.96%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.11%    passed     94.82%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.11%    passed     99.62%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  0.67%    passed     99.52%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.11%    passed     99.98%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.11%    passed     99.89%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.11%    passed     99.69%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               3.48%    passed     99.67%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.11%    passed     99.43%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.11%    passed     98.82%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.11%    passed    100.00%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 3.59%    passed     96.03%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   3.14%    passed     97.56%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.11%    passed     99.54%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   2.92%    passed     99.98%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.11%    passed     99.96%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           2.92%    passed     99.98%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.11%    passed     99.62%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.11%    passed     99.72%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.11%    passed     99.89%
+  39  A_QINGHAI_178_2010|2010-03-15                     0.67%    passed     97.57%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.11%    passed     99.96%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.11%    passed     99.87%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.22%    passed     99.68%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.22%    passed     99.89%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.22%    passed     99.89%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.22%    passed     99.68%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.22%    passed     99.31%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              3.48%    passed     99.56%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.34%    passed     99.24%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.11%    passed     99.89%
+  50  A_USA_PV01188_2018|2018-02-12                     0.11%    passed    100.00%
+  51  A_USA_PV03117_2019|2019-02-19                     0.00%    passed     97.85%
+  52  A_USA_PV06128_2020|2020-01-20                     5.95%    passed     94.65%
+****  TOTAL                                             1.03%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/PA.fasta ... Fasta format detected
-Reading fasta file: done in 0.00162697 secs using 457.1% CPU
+Reading fasta file: done in 0.00167584 secs using 375.2% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00311112 secs using 430.2% CPU
-Alignment has 52 sequences with 2237 columns, 331 distinct patterns
-198 parsimony-informative, 151 singleton sites, 1888 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 2.09808e-05 secs using 400.4% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.18%    passed     99.78%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.18%    passed     99.71%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.18%    passed     97.83%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  2.01%    passed     99.65%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.18%    passed     99.57%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     2.01%    passed     98.21%
-   7  A_HANOI_HN3069_2004|2004-01-18                         2.01%    passed     99.82%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.18%    passed     98.82%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.13%    passed     94.42%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.18%    passed     98.50%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.13%    passed     98.89%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.22%    passed     99.30%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.13%    passed     90.63%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.18%    passed     98.26%
-  15  A_IZMIR_7_2020|2020-02-03                              1.34%    passed     99.59%
-  16  A_KENYA_W143_2021|2021-10-14                           0.18%    passed     93.83%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       2.01%    passed     94.20%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       2.01%    passed     99.80%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       2.01%    passed     98.78%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.18%    passed     98.18%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.18%    passed     99.94%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.18%    passed     98.07%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       0.58%    passed     94.82%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.18%    passed     95.65%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.18%    passed     98.57%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    2.01%    passed     99.91%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.18%    passed     99.99%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.18%    passed     99.71%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.22%    passed     99.72%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      2.01%    passed     97.70%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        2.01%    passed     98.62%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.18%    passed     99.18%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        1.88%    passed     91.04%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.18%    passed     98.62%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                1.30%    passed     96.42%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.13%    passed     99.99%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.13%    passed     98.17%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.13%    passed     99.47%
-  39  A_QINGHAI_178_2010|2010-03-15                          3.89%    passed     88.85%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.18%    passed     96.44%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.04%    passed     92.68%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.22%    passed     98.23%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.18%    passed     99.71%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.18%    passed     99.73%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.22%    passed     99.30%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.22%    passed    100.00%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   2.01%    passed     99.85%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.18%    passed     99.89%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.18%    passed     91.30%
-  50  A_USA_PV01188_2018|2018-02-12                          0.18%    passed     95.14%
-  51  A_USA_PV03117_2019|2019-02-19                          0.13%    passed     99.49%
-  52  A_USA_PV06128_2020|2020-01-20                          0.18%    passed     98.54%
-****  TOTAL                                                  0.68%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00325203 secs using 438.3% CPU
+Alignment has 52 sequences with 2237 columns, 328 distinct patterns
+196 parsimony-informative, 152 singleton sites, 1889 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 1.90735e-05 secs using 503.3% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.18%    passed     99.78%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.18%    passed     99.70%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.18%    passed     97.85%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             2.01%    passed     99.65%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                2.01%    passed     98.22%
+   6  A_HANOI_HN3069_2004|2004-01-18                    2.01%    passed     99.83%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.18%    passed     98.81%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.13%    passed     94.42%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.18%    passed     98.48%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.13%    passed     98.87%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.22%    passed     99.29%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.13%    passed     90.58%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.18%    passed     98.27%
+  14  A_IZMIR_7_2020|2020-02-03                         1.34%    passed     99.59%
+  15  A_KENYA_W143_2021|2021-10-14                      0.18%    passed     93.83%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  2.01%    passed     94.23%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  2.01%    passed     99.81%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  2.01%    passed     98.81%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.18%    passed     98.19%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.18%    passed     99.94%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.18%    passed     98.08%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  0.58%    passed     94.86%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.18%    passed     95.67%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.18%    passed     98.58%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.18%    passed     99.86%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               2.01%    passed     99.91%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.18%    passed     99.99%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.18%    passed     99.71%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.22%    passed     99.71%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 2.01%    passed     97.72%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   2.01%    passed     98.65%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.18%    passed     99.16%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   1.88%    passed     91.09%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.18%    passed     98.62%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           1.30%    passed     96.39%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.13%    passed     99.99%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.13%    passed     98.14%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.13%    passed     99.46%
+  39  A_QINGHAI_178_2010|2010-03-15                     3.89%    passed     88.85%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.18%    passed     96.38%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.04%    passed     92.59%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.22%    passed     98.23%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.18%    passed     99.71%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.18%    passed     99.73%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.22%    passed     99.31%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.22%    passed    100.00%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              2.01%    passed     99.85%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.18%    passed     99.89%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.18%    passed     91.32%
+  50  A_USA_PV01188_2018|2018-02-12                     0.18%    passed     95.08%
+  51  A_USA_PV03117_2019|2019-02-19                     0.13%    passed     99.50%
+  52  A_USA_PV06128_2020|2020-01-20                     0.18%    passed     98.54%
+****  TOTAL                                             0.68%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/PB1.fasta ... Fasta format detected
-Reading fasta file: done in 0.00177097 secs using 605.3% CPU
+Reading fasta file: done in 0.00176287 secs using 574.3% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00344205 secs using 519.2% CPU
-Alignment has 52 sequences with 2341 columns, 330 distinct patterns
-228 parsimony-informative, 163 singleton sites, 1950 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 4.88758e-05 secs using 650.6% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.99%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.85%
-   3  A_BRISBANE_E1_2007|2007-02-12                          0.00%    passed     99.95%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  1.24%    passed     99.97%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.00%    passed     99.64%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     1.28%    passed     99.85%
-   7  A_HANOI_HN3069_2004|2004-01-18                         1.24%    passed     99.80%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.00%    passed     96.84%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.00%    passed     99.68%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.00%    passed     92.91%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.00%    passed     94.98%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.04%    passed     95.24%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.00%    passed     97.21%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.00%    passed     98.70%
-  15  A_IZMIR_7_2020|2020-02-03                              1.58%    passed     97.11%
-  16  A_KENYA_W143_2021|2021-10-14                           0.00%    passed     94.92%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       1.28%    passed     99.73%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       1.15%    passed     96.00%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       1.24%    passed     99.10%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       0.00%    passed     98.76%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       0.00%    passed     99.80%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     0.00%    passed     99.81%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       0.38%    passed     98.82%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      0.00%    passed     99.61%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      0.00%    passed     99.20%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    1.28%    passed     98.57%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.00%    passed     99.88%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.00%    passed     95.91%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           0.00%    passed     95.15%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      1.15%    passed     99.97%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        1.28%    passed     99.24%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.00%    passed     99.41%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        1.28%    passed     98.64%
-  34  A_NEW_YORK_392_2004|2004-12-21                         0.00%    passed     99.80%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                1.07%    passed     99.66%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.00%    passed     99.85%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.00%    passed     99.62%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.00%    passed     98.71%
-  39  A_QINGHAI_178_2010|2010-03-15                          2.82%    passed     98.84%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.00%    passed     99.31%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.00%    passed     99.41%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.04%    passed     99.69%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.04%    passed     99.93%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.09%    passed     99.92%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.00%    passed     99.62%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.09%    passed    100.00%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   1.28%    passed     99.89%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.04%    passed     99.85%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         0.00%    passed     96.85%
-  50  A_USA_PV01188_2018|2018-02-12                          0.00%    passed     99.72%
-  51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     99.48%
-  52  A_USA_PV06128_2020|2020-01-20                          0.00%    passed     95.54%
-****  TOTAL                                                  0.38%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00315785 secs using 497.4% CPU
+Alignment has 52 sequences with 2341 columns, 326 distinct patterns
+228 parsimony-informative, 157 singleton sites, 1956 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 2.31266e-05 secs using 454% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        0.00%    passed     99.99%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                0.00%    passed     99.85%
+   3  A_BRISBANE_E1_2007|2007-02-12                     0.00%    passed     99.95%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             1.24%    passed     99.97%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                1.28%    passed     99.85%
+   6  A_HANOI_HN3069_2004|2004-01-18                    1.24%    passed     99.80%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          0.00%    passed     96.81%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          0.00%    passed     99.69%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    0.00%    passed     92.84%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    0.00%    passed     94.93%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    0.04%    passed     95.20%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     0.00%    passed     97.19%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     0.00%    passed     98.70%
+  14  A_IZMIR_7_2020|2020-02-03                         1.58%    passed     97.13%
+  15  A_KENYA_W143_2021|2021-10-14                      0.00%    passed     94.93%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  1.28%    passed     99.73%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  1.15%    passed     96.03%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  1.24%    passed     99.10%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  0.00%    passed     98.77%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  0.00%    passed     99.81%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                0.00%    passed     99.81%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  0.38%    passed     98.84%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 0.00%    passed     99.61%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 0.00%    passed     99.22%
+  25  A_MEXICO_VER58_2012|2012-01-17                    0.00%    passed     99.97%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               1.28%    passed     98.58%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                0.00%    passed     99.88%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                0.00%    passed     95.87%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      0.00%    passed     95.11%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 1.15%    passed     99.98%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   1.28%    passed     99.23%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           0.00%    passed     99.42%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   1.28%    passed     98.65%
+  34  A_NEW_YORK_392_2004|2004-12-21                    0.00%    passed     99.81%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           1.07%    passed     99.65%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            0.00%    passed     99.85%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       0.00%    passed     99.62%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       0.00%    passed     98.70%
+  39  A_QINGHAI_178_2010|2010-03-15                     2.82%    passed     98.83%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            0.00%    passed     99.33%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            0.00%    passed     99.42%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             0.04%    passed     99.69%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             0.04%    passed     99.93%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             0.09%    passed     99.92%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               0.00%    passed     99.62%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                0.09%    passed    100.00%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              1.28%    passed     99.89%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             0.04%    passed     99.86%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    0.00%    passed     96.82%
+  50  A_USA_PV01188_2018|2018-02-12                     0.00%    passed     99.73%
+  51  A_USA_PV03117_2019|2019-02-19                     0.00%    passed     99.48%
+  52  A_USA_PV06128_2020|2020-01-20                     0.00%    passed     95.56%
+****  TOTAL                                             0.38%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/PB2.fasta ... Fasta format detected
-Reading fasta file: done in 0.00181007 secs using 506.2% CPU
+Reading fasta file: done in 0.00183702 secs using 516.8% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00348401 secs using 518.2% CPU
-Alignment has 52 sequences with 2388 columns, 354 distinct patterns
-251 parsimony-informative, 183 singleton sites, 1954 constant sites
-                                                     Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 2.09808e-05 secs using 490.9% CPU
-   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             1.97%    passed     98.21%
-   2  A_BAGE_LACENRS-294_2011|2011-06-16                     1.97%    passed     96.46%
-   3  A_BRISBANE_E1_2007|2007-02-12                          1.97%    passed     99.99%
-   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08                  3.27%    passed     99.94%
-   5  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    1.97%    passed     92.26%
-   6  A_GEORGIA_NHRC0001_2002|2002-02-02                     3.27%    passed     99.42%
-   7  A_HANOI_HN3069_2004|2004-01-18                         3.27%    passed     99.91%
-   8  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               1.97%    passed     98.53%
-   9  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               1.97%    passed     99.74%
-  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         1.97%    passed     98.01%
-  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         1.97%    passed     97.82%
-  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         2.01%    passed     97.15%
-  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          1.97%    passed     99.41%
-  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          1.97%    passed     99.34%
-  15  A_IZMIR_7_2020|2020-02-03                              3.64%    passed     95.09%
-  16  A_KENYA_W143_2021|2021-10-14                           1.97%    passed     95.30%
-  17  A_KHANHHOA_KH363_2008|2008-09-23                       3.27%    passed     99.50%
-  18  A_MALAYSIA_18128_2001|2001-02-15                       3.27%    passed     95.72%
-  19  A_MALAYSIA_23606_2002|2002-11-18                       3.18%    passed     99.90%
-  20  A_MEXICO_DIF2112_2005|2005-01-11                       1.97%    passed     99.77%
-  21  A_MEXICO_DIF2662_2003|2003-12-15                       1.97%    passed     98.73%
-  22  A_MEXICO_INDRE2362_2007|2007-01-05                     1.97%    passed     99.72%
-  23  A_MEXICO_INDRE29_2006|2006-01-16                       2.05%    passed     99.51%
-  24  A_MEXICO_INDRE499_2008|2008-01-02                      1.97%    passed     98.79%
-  25  A_MEXICO_JAL25206_2009|2009-05-22                      1.97%    passed     99.17%
-  26  A_MISSOURI_NHRC0001_2000|2000-02-07                    3.18%    passed     98.06%
-  27  A_MUWRP-UGANDA_566_2015|2015-08-03                     1.97%    passed     98.74%
-  28  A_MUWRP-UGANDA_579_2016|2016-08-31                     1.97%    passed     99.89%
-  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10           1.97%    passed     97.51%
-  30  A_NETHERLANDS_118_2001|2001-03-14                      3.10%    passed     99.74%
-  31  A_NETHERLANDS_3_2000|2000-01-06                        3.22%    passed     97.49%
-  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                1.38%    passed     99.20%
-  33  A_NEW_YORK_1039_2006|2006-03-12                        3.02%    passed     99.79%
-  34  A_NEW_YORK_392_2004|2004-12-21                         1.97%    passed     99.97%
-  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                3.02%    passed     98.31%
-  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 1.97%    passed     99.95%
-  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            1.97%    passed     99.95%
-  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            1.97%    passed     99.47%
-  39  A_QINGHAI_178_2010|2010-03-15                          3.10%    passed     99.12%
-  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 1.97%    passed     99.24%
-  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 1.97%    passed     99.96%
-  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  2.01%    passed     99.97%
-  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  2.01%    passed     97.29%
-  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  2.01%    passed     87.13%
-  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    2.01%    passed     99.95%
-  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     2.01%    passed     99.93%
-  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   3.10%    passed     99.90%
-  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  2.01%    passed     99.75%
-  49  A_UPPSALA_MG25_2023|2023-12-18                         1.97%    passed     99.18%
-  50  A_USA_PV01188_2018|2018-02-12                          0.59%    passed     98.14%
-  51  A_USA_PV03117_2019|2019-02-19                          1.97%    passed     99.67%
-  52  A_USA_PV06128_2020|2020-01-20                          1.97%    passed     98.21%
-****  TOTAL                                                  2.27%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Constructing alignment: done in 0.00301409 secs using 371.1% CPU
+Alignment has 52 sequences with 2388 columns, 336 distinct patterns
+241 parsimony-informative, 147 singleton sites, 2000 constant sites
+                                                Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 2.59876e-05 secs using 461.8% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03        1.97%    passed     98.09%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                1.97%    passed     96.65%
+   3  A_BRISBANE_E1_2007|2007-02-12                     1.97%    passed     99.99%
+   4  A_CALIFORNIA_NHRC0010_2005|2005-02-08             3.27%    passed     99.95%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                3.27%    passed     99.50%
+   6  A_HANOI_HN3069_2004|2004-01-18                    3.27%    passed     99.94%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20          1.97%    passed     98.42%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15          1.97%    passed     99.67%
+   9  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20    1.97%    passed     97.85%
+  10  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18    1.97%    passed     97.73%
+  11  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30    2.01%    passed     96.98%
+  12  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19     1.97%    passed     99.37%
+  13  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11     1.97%    passed     99.23%
+  14  A_IZMIR_7_2020|2020-02-03                         3.64%    passed     94.91%
+  15  A_KENYA_W143_2021|2021-10-14                      1.97%    passed     95.29%
+  16  A_KHANHHOA_KH363_2008|2008-09-23                  3.27%    passed     99.54%
+  17  A_MALAYSIA_18128_2001|2001-02-15                  3.27%    passed     95.90%
+  18  A_MALAYSIA_23606_2002|2002-11-18                  3.18%    passed     99.87%
+  19  A_MEXICO_DIF2112_2005|2005-01-11                  1.97%    passed     99.80%
+  20  A_MEXICO_DIF2662_2003|2003-12-15                  1.97%    passed     98.78%
+  21  A_MEXICO_INDRE2362_2007|2007-01-05                1.97%    passed     99.78%
+  22  A_MEXICO_INDRE29_2006|2006-01-16                  2.05%    passed     99.60%
+  23  A_MEXICO_INDRE499_2008|2008-01-02                 1.97%    passed     98.92%
+  24  A_MEXICO_JAL25206_2009|2009-05-22                 1.97%    passed     99.20%
+  25  A_MEXICO_VER58_2012|2012-01-17                    1.97%    passed     89.52%
+  26  A_MISSOURI_NHRC0001_2000|2000-02-07               3.18%    passed     97.97%
+  27  A_MUWRP-UGANDA_566_2015|2015-08-03                1.97%    passed     98.64%
+  28  A_MUWRP-UGANDA_579_2016|2016-08-31                1.97%    passed     99.88%
+  29  A_NAGASAKI_OH1_2025H3N2SUBCLADE_K|2025-12-10      1.97%    passed     97.37%
+  30  A_NETHERLANDS_118_2001|2001-03-14                 3.10%    passed     99.77%
+  31  A_NETHERLANDS_3_2000|2000-01-06                   3.22%    passed     97.36%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18           1.38%    passed     99.18%
+  33  A_NEW_YORK_1039_2006|2006-03-12                   3.02%    passed     99.84%
+  34  A_NEW_YORK_392_2004|2004-12-21                    1.97%    passed     99.98%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07           3.02%    passed     98.18%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16            1.97%    passed     99.96%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22       1.97%    passed     99.93%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11       1.97%    passed     99.51%
+  39  A_QINGHAI_178_2010|2010-03-15                     3.10%    passed     99.22%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27            1.97%    passed     99.33%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27            1.97%    passed     99.96%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30             2.01%    passed     99.97%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29             2.01%    passed     97.45%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28             2.01%    passed     87.48%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06               2.01%    passed     99.95%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                2.01%    passed     99.90%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30              3.10%    passed     99.92%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06             2.01%    passed     99.72%
+  49  A_UPPSALA_MG25_2023|2023-12-18                    1.97%    passed     99.16%
+  50  A_USA_PV01188_2018|2018-02-12                     0.59%    passed     98.22%
+  51  A_USA_PV03117_2019|2019-02-19                     1.97%    passed     99.63%
+  52  A_USA_PV06128_2020|2020-01-20                     1.97%    passed     98.07%
+****  TOTAL                                             2.27%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Subset	Type	Seqs	Sites	Infor	Invar	Model	Name
-1		52	1762	251	1377	MFP	HA.fasta
-2		52	1027	72	898	MFP	M.fasta
-3		52	1474	169	1172	MFP	NA.fasta
-4		52	1567	165	1305	MFP	NP.fasta
-5		52	891	73	750	MFP	NS.fasta
-6		52	2237	198	1888	MFP	PA.fasta
-7		52	2341	228	1950	MFP	PB1.fasta
-8		52	2388	251	1954	MFP	PB2.fasta
+1		52	1762	251	1378	MFP	HA.fasta
+2		52	1027	74	896	MFP	M.fasta
+3		52	1474	169	1173	MFP	NA.fasta
+4		52	1567	167	1298	MFP	NP.fasta
+5		52	891	73	751	MFP	NS.fasta
+6		52	2237	196	1889	MFP	PA.fasta
+7		52	2341	228	1956	MFP	PB1.fasta
+8		52	2388	241	2000	MFP	PB2.fasta
 Degree of missing data: 0.000
 
 
 Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.006 seconds
 Measuring multi-threading efficiency up to 10 CPU cores
 Increase to 10 rounds for branch lengths
-53 trees examined
-Threads: 1 / Time: 10.107 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -73369
-Threads: 2 / Time: 5.734 sec / Speedup: 1.763 / Efficiency: 88% / LogL: -73369
-Threads: 3 / Time: 4.407 sec / Speedup: 2.293 / Efficiency: 76% / LogL: -73369
-Threads: 4 / Time: 3.798 sec / Speedup: 2.661 / Efficiency: 67% / LogL: -73369
-Threads: 5 / Time: 3.457 sec / Speedup: 2.924 / Efficiency: 58% / LogL: -73369
-Threads: 6 / Time: 3.471 sec / Speedup: 2.912 / Efficiency: 49% / LogL: -73369
-Determining AUTO threadcount: done in 30.9736 secs using 286.7% CPU
-BEST NUMBER OF THREADS: 5
+51 trees examined
+Threads: 1 / Time: 10.209 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -73771
+Threads: 2 / Time: 6.241 sec / Speedup: 1.636 / Efficiency: 82% / LogL: -73771
+Threads: 3 / Time: 4.367 sec / Speedup: 2.338 / Efficiency: 78% / LogL: -73771
+Threads: 4 / Time: 3.728 sec / Speedup: 2.738 / Efficiency: 68% / LogL: -73771
+Threads: 5 / Time: 3.566 sec / Speedup: 2.863 / Efficiency: 57% / LogL: -73771
+Threads: 6 / Time: 3.548 sec / Speedup: 2.877 / Efficiency: 48% / LogL: -73771
+Determining AUTO threadcount: done in 31.661 secs using 278.4% CPU
+BEST NUMBER OF THREADS: 4
 
 Perform fast likelihood tree search using GTR+I+G model...
 Estimate model parameters (epsilon = 5.000)
-Initial log-likelihood: -45430.010
-Current log-likelihood at step 1: -43356.964
-Current log-likelihood at step 2: -43355.389
-Parameters optimization took 1 rounds (0.332 sec)
+Initial log-likelihood: -44964.934
+Current log-likelihood at step 1: -42913.886
+Current log-likelihood at step 2: -42912.277
+Parameters optimization took 1 rounds (0.419 sec)
 
 Perform nearest neighbor interchange...
 Estimate model parameters (epsilon = 1.000)
-Initial log-likelihood: -43354.499
-Current log-likelihood at step 1: -43354.483
-Partition-specific rates:  1.403 0.726 1.076 0.928 0.867 0.858 0.928 1.074
-Parameters optimization took 0 rounds (0.029 sec)
+Initial log-likelihood: -42892.480
+Current log-likelihood at step 1: -42891.947
+Partition-specific rates:  1.438 0.757 1.104 0.978 0.873 0.876 0.929 0.966
+Parameters optimization took 0 rounds (0.058 sec)
 
-Time for fast ML tree search: 0.408 seconds
+Time for fast ML tree search: 0.537 seconds
 
-NOTE: ModelFinder requires 34 MB RAM!
+NOTE: ModelFinder requires 27 MB RAM!
 Selecting individual models for 8 charsets using BIC...
 ModelFinder will allocate partition-specific threads based on partition sizes
-Full partition model BIC score: 88296.209 (LnL: -43400.455  df:157)
+Full partition model BIC score: 87364.859 (LnL: -42944.304  df:155)
 Partition information was printed to results/concat_partitioned.best_scheme.nex
 Partition information in Raxml format was printed to results/concat_partitioned.best_scheme
 
 All model information printed to results/concat_partitioned.model.gz
-CPU time for ModelFinder: 112.947 seconds (0h:1m:52s)
-Wall-clock time for ModelFinder: 36.758 seconds (0h:0m:36s)
+CPU time for ModelFinder: 112.070 seconds (0h:1m:52s)
+Wall-clock time for ModelFinder: 38.554 seconds (0h:0m:38s)
 Generating 1000 samples for ultrafast bootstrap (seed: 20261203)...
 
 NOTE: 22 MB RAM (0 GB) is required!
 Estimate model parameters (epsilon = 0.100)
-Initial log-likelihood: -43391.836
-Current log-likelihood at step 1: -43390.486
-Current log-likelihood at step 2: -43390.482
-Partition-specific rates:  1.404 0.722 1.074 0.930 0.868 0.859 0.926 1.076
-Parameters optimization took 1 rounds (0.054 sec)
+Initial log-likelihood: -42936.465
+Current log-likelihood at step 1: -42934.659
+Current log-likelihood at step 2: -42934.654
+Partition-specific rates:  1.442 0.751 1.102 0.980 0.873 0.875 0.925 0.969
+Parameters optimization took 1 rounds (0.064 sec)
 
 Wrote distance file to... 
 Computing ML distances based on estimated model parameters...
-Calculating distance matrix: done in 0.000156879 secs using 396.5% CPU
-Computing ML distances took 0.000218 sec (of wall-clock time) 0.000846 sec (of CPU time)
-Setting up auxiliary I and S matrices: done in 7.70092e-05 secs using 315.5% CPU
-Constructing RapidNJ tree: done in 0.00133204 secs using 447.6% CPU
-Computing RapidNJ tree took 0.001430 sec (of wall-clock time) 0.008206 sec (of CPU time)
-Log-likelihood of RapidNJ tree: -66603.119
+Calculating distance matrix: done in 0.000183821 secs using 304.6% CPU
+Computing ML distances took 0.000247 sec (of wall-clock time) 0.000745 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 7.89165e-05 secs using 282.6% CPU
+Constructing RapidNJ tree: done in 0.00119305 secs using 404.4% CPU
+Computing RapidNJ tree took 0.001295 sec (of wall-clock time) 0.006106 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -67270.585
 --------------------------------------------------------------------
 |             INITIALIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Generating 98 parsimony trees... 0.931 second
-Computing log-likelihood of 98 initial trees ... 0.818 seconds
-Current best score: -43390.482
+Generating 98 parsimony trees... 0.941 second
+Computing log-likelihood of 98 initial trees ... 0.908 seconds
+Current best score: -42934.654
 
 Do NNI search on 20 best initial trees
 Estimate model parameters (epsilon = 0.100)
-Initial log-likelihood: -43390.358
-Current log-likelihood at step 1: -43390.351
-Parameters optimization took 0 rounds (0.021 sec)
+Initial log-likelihood: -42934.654
+Current log-likelihood at step 1: -42934.653
+Parameters optimization took 0 rounds (0.026 sec)
 
-BETTER TREE FOUND at iteration 1: -43390.351
-Iteration 10 / LogL: -43403.186 / Time: 0h:0m:39s
-Iteration 20 / LogL: -43390.389 / Time: 0h:0m:41s
-Finish initializing candidate tree set (4)
-Current best tree score: -43390.351 / CPU time: 4.232
+BETTER TREE FOUND at iteration 1: -42934.653
+Iteration 10 / LogL: -42934.653 / Time: 0h:0m:42s
+Iteration 20 / LogL: -42945.576 / Time: 0h:0m:44s
+Finish initializing candidate tree set (5)
+Current best tree score: -42934.653 / CPU time: 5.102
 Number of iterations: 20
 --------------------------------------------------------------------
 |               OPTIMIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Iteration 30 / LogL: -43403.189 / Time: 0h:0m:42s (0h:0m:14s left)
-Iteration 40 / LogL: -43390.487 / Time: 0h:0m:44s (0h:0m:11s left)
-Iteration 50 / LogL: -43390.363 / Time: 0h:0m:45s (0h:0m:9s left)
-Log-likelihood cutoff on original alignment: -43435.477
-Iteration 60 / LogL: -43416.649 / Time: 0h:0m:47s (0h:0m:7s left)
-Iteration 70 / LogL: -43390.360 / Time: 0h:0m:48s (0h:0m:5s left)
-Iteration 80 / LogL: -43403.198 / Time: 0h:0m:50s (0h:0m:3s left)
-Iteration 90 / LogL: -43403.192 / Time: 0h:0m:51s (0h:0m:1s left)
-Iteration 100 / LogL: -43393.895 / Time: 0h:0m:53s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -43435.477
-NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.999
-TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:0m:53s
+Iteration 30 / LogL: -42934.654 / Time: 0h:0m:45s (0h:0m:17s left)
+Iteration 40 / LogL: -42934.734 / Time: 0h:0m:47s (0h:0m:14s left)
+Iteration 50 / LogL: -42945.575 / Time: 0h:0m:49s (0h:0m:11s left)
+Log-likelihood cutoff on original alignment: -42984.429
+Iteration 60 / LogL: -42934.666 / Time: 0h:0m:51s (0h:0m:9s left)
+Iteration 70 / LogL: -42934.654 / Time: 0h:0m:53s (0h:0m:6s left)
+Iteration 80 / LogL: -42934.672 / Time: 0h:0m:55s (0h:0m:4s left)
+Iteration 90 / LogL: -42934.654 / Time: 0h:0m:57s (0h:0m:2s left)
+Iteration 100 / LogL: -42956.448 / Time: 0h:0m:58s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -42984.429
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 1.000
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:0m:59s
 
 --------------------------------------------------------------------
 |                    FINALIZING TREE SEARCH                        |
 --------------------------------------------------------------------
 Performs final model parameters optimization
 Estimate model parameters (epsilon = 0.010)
-Initial log-likelihood: -43390.351
-Current log-likelihood at step 1: -43390.350
-Partition-specific rates:  1.407 0.722 1.073 0.931 0.865 0.858 0.926 1.076
-Parameters optimization took 0 rounds (0.022 sec)
+Initial log-likelihood: -42934.653
+Current log-likelihood at step 1: -42934.652
+Partition-specific rates:  1.442 0.751 1.102 0.980 0.873 0.875 0.925 0.969
+Parameters optimization took 0 rounds (0.030 sec)
 
 Partition information was printed to results/concat_partitioned.best_model.nex
-BEST SCORE FOUND : -43390.350
+BEST SCORE FOUND : -42934.652
 
 Testing tree branches by SH-like aLRT with 1000 replicates...
-1.594 sec.
+1.649 sec.
 Creating bootstrap support values...
 Split supports printed to NEXUS file results/concat_partitioned.splits.nex
-Total tree length: 0.272
+Total tree length: 0.266
 
 Total number of iterations: 102
-CPU time used for tree search: 78.819 sec (0h:1m:18s)
-Wall-clock time used for tree search: 16.396 sec (0h:0m:16s)
-Total CPU time used: 200.429 sec (0h:3m:20s)
-Total wall-clock time used: 55.107 sec (0h:0m:55s)
+CPU time used for tree search: 73.022 sec (0h:1m:13s)
+Wall-clock time used for tree search: 20.161 sec (0h:0m:20s)
+Total CPU time used: 193.420 sec (0h:3m:13s)
+Total wall-clock time used: 60.853 sec (0h:1m:0s)
 
 Computing bootstrap consensus tree...
 Reading input file results/concat_partitioned.splits.nex...
-52 taxa and 151 splits.
+52 taxa and 153 splits.
 Consensus tree written to results/concat_partitioned.contree
 Reading input trees file results/concat_partitioned.contree
-Log-likelihood of consensus tree: -43390.350
+Log-likelihood of consensus tree: -42934.652
 
 Analysis results written to: 
   IQ-TREE report:                results/concat_partitioned.iqtree
@@ -645,4 +645,4 @@ Ultrafast bootstrap approximation results written to:
   Consensus tree:                results/concat_partitioned.contree
   Screen log file:               results/concat_partitioned.log
 
-Date and Time: Thu Dec  3 10:18:03 2026
+Date and Time: Thu Dec  3 10:27:59 2026
