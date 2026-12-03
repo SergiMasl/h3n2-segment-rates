@@ -10,8 +10,8 @@
 module load fastplong/0.4.1
 
 fastplong --help | head -40    
-S=VNC003 fastplong -i $READS/${S}_barcode01.fastq.gz -o ${S}.trim.fastq.gz \
+S=VNC003fastplong -i $READS/${S}_barcode01.fastq.gz -o ${S}.trim.fastq.gz \
   --adapter_sequence AAGAAAGTTGTCGGTGTCTTTGTG \
   --thread 4 -h ${S}_fastplong.html -j ${S}_fastplong.json
     
-seqkit stats $READS/${S}_barcode01.fastq.gz ${S}.trim.fastq.gz seqkit locate -p AAGAAAGTTGTCGGTGTCTTTGTG ${S}.trim.fastq.gz | wc -l
+seqkit stats $READS/${S}_barcode01.fastq.gz ${S}.trim.fastq.gzseqkit locate -p AAGAAAGTTGTCGGTGTCTTTGTG ${S}.trim.fastq.gz | wc -l
