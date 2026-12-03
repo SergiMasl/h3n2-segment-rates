@@ -7,7 +7,7 @@ SOURCE:	NCBI Virus, https://www.ncbi.nlm.nih.gov/labs/virus/vssi/ (downloaded 20
 
 
 FILE:	data/raw/sequences_raw.fasta
-MD5SUM:	34c8959d9b7e3ec96c3a46d8dffc829a
+MD5SUM:	7be241459652506c95ad3928d3fd8efe
 DESCRIPTION:	This file contains the unaligned DNA sequences for all 416 GenBank accessions in the final analysis panel (52 H3N2 strains x 8 genome segments), with original GenBank definition lines as headers.
 FORMAT:	FASTA
 SIZE:	750K
@@ -15,7 +15,7 @@ SOURCE:	GenBank, retrieved via NCBI E-utilities using the accession list in acce
 
 
 FILE:	data/processed/metadata.csv
-MD5SUM:	9c795ae31eae670ca0901b93be7dd9c6
+MD5SUM:	d65db7de03b9f69d7658757e438cbba3
 DESCRIPTION:	This file contains taxon and sequence information for the 52 H3N2 strains in the final panel (416 rows = 52 strains x 8 segments). Columns include: accession, strain, segment, gene, class (surface or internal), collection_date, date_precision, country, length, genotype.
 FORMAT:	CSV (comma-delimited)
 SIZE:	35K
@@ -23,7 +23,7 @@ SOURCE:	Created by S. Maslinikov (derived from data/raw/metadata.csv by scripts/
 
 
 FILE:	data/processed/accessions_final.txt
-MD5SUM:	253168c72e1ee6c59592923da0f5a0d5
+MD5SUM:	18d3fbeeeccd6c24cc149cadb0fd265e
 DESCRIPTION:	This file contains the 416 versioned GenBank accession numbers for the final panel, one per line. It allows exact reconstruction of the dataset, since GenBank grows continuously and re-running the selection pipeline on a later download would produce a different panel.
 FORMAT:	TXT (one accession per line)
 SIZE:	4.5K
@@ -39,7 +39,7 @@ SOURCE:	Created by S. Maslinikov
 
 
 FILE:	data/processed/attrition.csv
-MD5SUM:	abacb00b95fee75d01c740fefa454280
+MD5SUM:	461d0e7b8472ea44327948a8ffad2f7f
 DESCRIPTION:	This file contains record and strain counts at each filtering step, from 878,452 raw records down to the final 416 sequences. Steps include subtype, host, segment parsing, collection date, per-segment length threshold, strain name presence, one record per strain per segment, the all-eight-segments requirement, and temporal subsampling.
 FORMAT:	CSV (comma-delimited)
 SIZE:	445B
@@ -47,7 +47,7 @@ SOURCE:	Created by S. Maslinikov
 
 
 FILE:	data/processed/segment1_PB2.fasta
-MD5SUM:	bac756c6da9091f8307fe35396730de4
+MD5SUM:	cec43b83aae45c48eed34faddc040644
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 1 (PB2), encoding polymerase basic 2, an internal protein, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	120K
@@ -55,7 +55,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment2_PB1.fasta
-MD5SUM:	9f10669c36380a62839b8d100da61a80
+MD5SUM:	e61872ea30181287b638ef241848a94d
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 2 (PB1), encoding polymerase basic 1, an internal protein, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	120K
@@ -63,7 +63,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment3_PA.fasta
-MD5SUM:	32161683eecf715f8057ce473e708172
+MD5SUM:	2adc15d356553e1eb6ed832288c335a5
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 3 (PA), encoding polymerase acidic, an internal protein, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	115K
@@ -71,7 +71,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment4_HA.fasta
-MD5SUM:	b3d7cbdf7b38db6b5217f387dbdec3a6
+MD5SUM:	a32323eb5a59a87c119e5c49e853ea8d
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 4 (HA), encoding hemagglutinin, a surface glycoprotein, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	91K
@@ -79,7 +79,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment5_NP.fasta
-MD5SUM:	7c6d16be88110f71923e857c1da9523b
+MD5SUM:	0ec4b173925128e1cf9bc0a1863d1103
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 5 (NP), encoding nucleoprotein, an internal protein, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	81K
@@ -87,7 +87,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment6_NA.fasta
-MD5SUM:	f31194f24f199337bebf5ab593a521d8
+MD5SUM:	e1cba7d2876bafe646ed0b4e01e6254d
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 6 (NA), encoding neuraminidase, a surface glycoprotein, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	76K
@@ -95,7 +95,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment7_M.fasta
-MD5SUM:	6808d23314a21ef06421fbb667f5ef1a
+MD5SUM:	4bd1eb85d4ba1a7405e75443047e4f15
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 7 (M), encoding matrix proteins M1 and M2, internal proteins, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	54K
@@ -103,7 +103,7 @@ SOURCE:	GenBank (accessions listed in accessions_final.txt); subsetting and head
 
 
 FILE:	data/processed/segment8_NS.fasta
-MD5SUM:	09cdac72f7565967039d580510af5d68
+MD5SUM:	0c7a2036ca81cd6525449f03ab54a0a9
 DESCRIPTION:	This file contains the unaligned DNA sequences for influenza A genome segment 8 (NS), encoding nonstructural protein NS1 and nuclear export protein NEP, internal proteins, for 52 human seasonal H3N2 strains sampled across 2000-2025. Sequence headers are formatted STRAIN|YYYY-MM-DD so collection dates can be parsed directly as tip dates. All eight segment files share an identical set of 52 taxon labels.
 FORMAT:	FASTA
 SIZE:	47K
