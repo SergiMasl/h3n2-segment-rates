@@ -1,0 +1,20 @@
+#nexus
+begin sets;
+  charset HA.fasta = results/concat_input/HA.fasta: ;
+  charset M.fasta = results/concat_input/M.fasta: ;
+  charset NA.fasta = results/concat_input/NA.fasta: ;
+  charset NP.fasta = results/concat_input/NP.fasta: ;
+  charset NS.fasta = results/concat_input/NS.fasta: ;
+  charset PA.fasta = results/concat_input/PA.fasta: ;
+  charset PB1.fasta = results/concat_input/PB1.fasta: ;
+  charset PB2.fasta = results/concat_input/PB2.fasta: ;
+  charpartition mymodels =
+    TVM+F+I+R2: HA.fasta,
+    TPM2u+F+G4: M.fasta,
+    TPM2u+F+G4: NA.fasta,
+    K3Pu+F+G4: NP.fasta,
+    K3Pu+F+G4: NS.fasta,
+    TPM2u+F+G4: PA.fasta,
+    GTR+F+R2: PB1.fasta,
+    TVM+F+G4: PB2.fasta;
+end;

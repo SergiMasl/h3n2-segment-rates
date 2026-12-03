@@ -1,0 +1,9 @@
+"segment","gene","n_tips","n_branches","n_zero_branches","pct_zero","total_tree_length","is_binary"
+1,"PB2",52,101,0,0,0.64982,TRUE
+2,"PB1",52,101,0,0,0.76287,TRUE
+3,"PA",52,101,0,0,0.63358,TRUE
+4,"HA",52,101,0,0,5.15255,TRUE
+5,"NP",52,101,0,0,0.61358,TRUE
+6,"NA",52,101,0,0,5.03509,TRUE
+7,"M",52,101,0,0,0.42934,TRUE
+8,"NS",52,101,0,0,0.53741,TRUE

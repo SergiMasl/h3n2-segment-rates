@@ -1,0 +1,20 @@
+#nexus
+begin sets;
+  charset HA.fasta = results/concat_input/HA.fasta: ;
+  charset M.fasta = results/concat_input/M.fasta: ;
+  charset NA.fasta = results/concat_input/NA.fasta: ;
+  charset NP.fasta = results/concat_input/NP.fasta: ;
+  charset NS.fasta = results/concat_input/NS.fasta: ;
+  charset PA.fasta = results/concat_input/PA.fasta: ;
+  charset PB1.fasta = results/concat_input/PB1.fasta: ;
+  charset PB2.fasta = results/concat_input/PB2.fasta: ;
+  charpartition mymodels =
+    TVM{1.90238,4.02669,1.00726,0.264768}+F{0.340993,0.196099,0.220796,0.242111}+I{0.191514}+R2{0.757985,0.892792,0.0505007,6.40144}: HA.fasta{1.39361},
+    TPM2u{4.62007,49.8163}+F{0.287869,0.20716,0.260509,0.244462}+G4{0.123113}: M.fasta{0.742407},
+    TPM2u{1.55343,4.18316}+F{0.313932,0.19168,0.234356,0.260032}+G4{2.08833}: NA.fasta{1.12047},
+    K3Pu{6.59003,0.275236}+F{0.331957,0.192343,0.258986,0.216713}+G4{0.167581}: NP.fasta{0.904635},
+    K3Pu{6.12591,0.233398}+F{0.340615,0.191381,0.2276,0.240404}+G4{0.232748}: NS.fasta{0.881476},
+    TPM2u{2.18234,28.1881}+F{0.338744,0.188339,0.232501,0.240416}+G4{0.152268}: PA.fasta{0.894073},
+    GTR{1.64175,14.4747,0.940739,0.0251817,20.35}+F{0.356351,0.195074,0.225876,0.222699}+R2{0.718428,0.0367888,0.281572,3.45763}: PB1.fasta{1.11163},
+    TVM{1.74337,20.7821,1.01695,0.0427893}+F{0.345491,0.180917,0.244312,0.22928}+G4{0.121399}: PB2.fasta{1.06546};
+end;

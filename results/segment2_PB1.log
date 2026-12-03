@@ -78,3 +78,137 @@ Measuring multi-threading efficiency up to 10 CPU cores
 Increase to 10 rounds for branch lengths
 317 trees examined
 Threads: 1 / Time: 10.009 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -13587
+Threads: 2 / Time: 7.329 sec / Speedup: 1.366 / Efficiency: 68% / LogL: -13587
+Threads: 3 / Time: 5.486 sec / Speedup: 1.825 / Efficiency: 61% / LogL: -13587
+Threads: 4 / Time: 5.958 sec / Speedup: 1.680 / Efficiency: 42% / LogL: -13587
+Determining AUTO threadcount: done in 28.7829 secs using 227.7% CPU
+BEST NUMBER OF THREADS: 3
+
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -8725.452
+Optimal log-likelihood: -8725.357
+Rate parameters:  A-C: 2.65341  A-G: 13.32288  A-T: 1.24402  C-G: 0.00010  C-T: 21.50682  G-T: 1.00000
+Warning! Some parameters hit the boundaries
+Base frequencies:  A: 0.356  C: 0.195  G: 0.226  T: 0.223
+Proportion of invariable sites: 0.356
+Gamma shape alpha: 0.509
+Parameters optimization took 1 rounds (0.020 sec)
+Time for fast ML tree search: 0.158 seconds
+
+NOTE: ModelFinder requires 8 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 2341 epsilon: 0.100) ...
+Akaike Information Criterion:           GTR+F+G4
+Corrected Akaike Information Criterion: GTR+F+G4
+Bayesian Information Criterion:         GTR+F+G4
+Best-fit model: GTR+F+G4 chosen according to BIC
+
+All model information printed to results/segment2_PB1.model.gz
+CPU time for ModelFinder: 77.413 seconds (0h:1m:17s)
+Wall-clock time for ModelFinder: 32.667 seconds (0h:0m:32s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261203)...
+
+NOTE: 4 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -8725.672
+Optimal log-likelihood: -8725.609
+Rate parameters:  A-C: 3.84202  A-G: 20.51495  A-T: 1.83815  C-G: 0.00010  C-T: 32.18671  G-T: 1.00000
+Warning! Some parameters hit the boundaries
+Base frequencies:  A: 0.356  C: 0.195  G: 0.226  T: 0.223
+Gamma shape alpha: 0.194
+Parameters optimization took 1 rounds (0.019 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.00361109 secs using 296.9% CPU
+Computing ML distances took 0.003673 sec (of wall-clock time) 0.010851 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 7.98702e-05 secs using 336.8% CPU
+Constructing RapidNJ tree: done in 0.000892162 secs using 264.8% CPU
+Computing RapidNJ tree took 0.000990 sec (of wall-clock time) 0.003745 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -8756.870
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.179 second
+Computing log-likelihood of 98 initial trees ... 0.193 seconds
+Current best score: -8725.609
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -8725.096
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 2: -8723.847
+Iteration 10 / LogL: -8723.851 / Time: 0h:0m:33s
+UPDATE BEST LOG-LIKELIHOOD: -8723.844
+UPDATE BEST LOG-LIKELIHOOD: -8723.844
+Iteration 20 / LogL: -8723.844 / Time: 0h:0m:34s
+Finish initializing candidate tree set (5)
+Current best tree score: -8723.844 / CPU time: 1.303
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -8725.713 / Time: 0h:0m:34s (0h:0m:5s left)
+Iteration 40 / LogL: -8724.092 / Time: 0h:0m:35s (0h:0m:4s left)
+Iteration 50 / LogL: -8724.224 / Time: 0h:0m:35s (0h:0m:3s left)
+Log-likelihood cutoff on original alignment: -8755.676
+Iteration 60 / LogL: -8724.086 / Time: 0h:0m:36s (0h:0m:2s left)
+Iteration 70 / LogL: -8723.847 / Time: 0h:0m:37s (0h:0m:2s left)
+Iteration 80 / LogL: -8725.706 / Time: 0h:0m:37s (0h:0m:1s left)
+Iteration 90 / LogL: -8723.858 / Time: 0h:0m:38s (0h:0m:0s left)
+Iteration 100 / LogL: -8723.902 / Time: 0h:0m:39s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -8756.331
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.996
+TREE SEARCH COMPLETED AFTER 103 ITERATIONS / Time: 0h:0m:39s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -8723.844
+2. Current log-likelihood: -8723.817
+3. Current log-likelihood: -8723.795
+4. Current log-likelihood: -8723.771
+5. Current log-likelihood: -8723.725
+6. Current log-likelihood: -8723.714
+7. Current log-likelihood: -8723.631
+Optimal log-likelihood: -8723.623
+Rate parameters:  A-C: 3.08814  A-G: 16.58116  A-T: 1.45716  C-G: 0.00010  C-T: 26.14245  G-T: 1.00000
+Warning! Some parameters hit the boundaries
+Base frequencies:  A: 0.356  C: 0.195  G: 0.226  T: 0.223
+Gamma shape alpha: 0.195
+Parameters optimization took 7 rounds (0.104 sec)
+BEST SCORE FOUND : -8723.623
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.403 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file results/segment2_PB1.splits.nex
+Total tree length: 0.763
+
+Total number of iterations: 103
+CPU time used for tree search: 19.667 sec (0h:0m:19s)
+Wall-clock time used for tree search: 6.587 sec (0h:0m:6s)
+Total CPU time used: 98.975 sec (0h:1m:38s)
+Total wall-clock time used: 39.905 sec (0h:0m:39s)
+
+Computing bootstrap consensus tree...
+Reading input file results/segment2_PB1.splits.nex...
+52 taxa and 277 splits.
+Consensus tree written to results/segment2_PB1.contree
+Reading input trees file results/segment2_PB1.contree
+Log-likelihood of consensus tree: -8723.672
+
+Analysis results written to: 
+  IQ-TREE report:                results/segment2_PB1.iqtree
+  Maximum-likelihood tree:       results/segment2_PB1.treefile
+  Likelihood distances:          results/segment2_PB1.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          results/segment2_PB1.splits.nex
+  Consensus tree:                results/segment2_PB1.contree
+  Screen log file:               results/segment2_PB1.log
+
+Date and Time: Thu Dec  3 09:12:36 2026

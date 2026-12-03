@@ -1,0 +1,373 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Partition file name: results/concat_input
+Type of analysis: ModelFinder + tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 20261203
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used ModelFinder please also cite: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+Since you used partition models please also cite:
+
+Olga Chernomor, Arndt von Haeseler, and Bui Quang Minh (2016)
+Terrace aware data structure for phylogenomic inference from
+supermatrices. Syst. Biol., 65:997-1008.
+https://doi.org/10.1093/sysbio/syw037
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 52 taxa with 8 partitions and 13744 total sites (0% missing data)
+
+  ID	Type	Seq	Site	Unique	Infor	Invar	Const	Name
+   1	DNA	52	1801	411	279	841	841	HA.fasta
+   2	DNA	52	1027	175	123	791	791	M.fasta
+   3	DNA	52	1492	348	205	674	674	NA.fasta
+   4	DNA	52	1567	307	236	1120	1120	NP.fasta
+   5	DNA	52	891	190	120	622	622	NS.fasta
+   6	DNA	52	2237	401	321	1636	1636	PA.fasta
+   7	DNA	52	2341	422	315	1692	1692	PB1.fasta
+   8	DNA	52	2388	444	398	1758	1758	PB2.fasta
+
+Column meanings:
+  Unique: Number of unique site patterns
+  Infor:  Number of parsimony-informative sites
+  Invar:  Number of invariant sites
+  Const:  Number of constant sites (can be subset of invariant sites)
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: TVM+F+I+R2:HA.fasta,TPM2u+F+G4:M.fasta,TPM2u+F+G4:NA.fasta,K3Pu+F+G4:NP.fasta,K3Pu+F+G4:NS.fasta,TPM2u+F+G4:PA.fasta,GTR+F+R2:PB1.fasta,TVM+F+G4:PB2.fasta
+
+List of best-fit models per partition:
+
+  ID  Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+   1  TVM+F+I+R2        -9115.535   18253.069 + 6.41e-314   18253.217 + 1.58e-322   18313.526 + 6.41e-314
+   2  TPM2u+F+G4        -3531.138    7076.275 + 6.41e-314    7076.385 + 1.58e-322    7110.816 + 6.41e-314
+   3  TPM2u+F+G4        -7046.977   14107.953 + 6.41e-314   14108.029 + 1.58e-322   14145.108 + 6.41e-314
+   4  K3Pu+F+G4         -6209.551   12433.102 + 6.41e-314   12433.174 + 1.58e-322   12470.601 + 6.41e-314
+   5  K3Pu+F+G4         -3483.235    6980.470 + 6.41e-314    6980.597 + 1.58e-322    7014.017 + 6.41e-314
+   6  TPM2u+F+G4        -8419.580   16853.160 + 6.41e-314   16853.210 + 1.58e-322   16893.150 + 6.41e-314
+   7  GTR+F+R2          -9305.086   18632.173 + 6.41e-314   18632.286 + 1.58e-322   18695.514 + 6.41e-314
+   8  TVM+F+G4          -9362.147   18742.293 + 6.41e-314   18742.369 + 1.58e-322   18794.297 + 6.41e-314
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Edge-linked-proportional partition model with separate substitution models and separate rates across sites
+
+  ID  Model           Speed  Parameters
+   1  TVM+F+I+R2     1.3400  TVM{1.90238,4.02669,1.00726,0.264768}+F{0.340993,0.196099,0.220796,0.242111}+I{0.191514}+R2{0.757985,0.892792,0.0505007,6.40144}
+   2  TPM2u+F+G4     0.7139  TPM2u{4.62007,49.8163}+F{0.287869,0.20716,0.260509,0.244462}+G4{0.123113}
+   3  TPM2u+F+G4     1.0774  TPM2u{1.55343,4.18316}+F{0.313932,0.19168,0.234356,0.260032}+G4{2.08833}
+   4  K3Pu+F+G4      0.8698  K3Pu{6.59003,0.275236}+F{0.331957,0.192343,0.258986,0.216713}+G4{0.167581}
+   5  K3Pu+F+G4      0.8476  K3Pu{6.12591,0.233398}+F{0.340615,0.191381,0.2276,0.240404}+G4{0.232748}
+   6  TPM2u+F+G4     0.8597  TPM2u{2.18234,28.1881}+F{0.338744,0.188339,0.232501,0.240416}+G4{0.152268}
+   7  GTR+F+R2       1.0689  GTR{1.64175,14.4747,0.940739,0.0251817,20.35}+F{0.356351,0.195074,0.225876,0.222699}+R2{0.718428,0.0367888,0.281572,3.45763}
+   8  TVM+F+G4       1.0245  TVM{1.74337,20.7821,1.01695,0.0427893}+F{0.345491,0.180917,0.244312,0.22928}+G4{0.121399}
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -56467.0609 (s.e. 521.7677)
+Unconstrained log-likelihood (without tree): -46275.4087
+Number of free parameters (#branches + #model parameters): 166
+Akaike information criterion (AIC) score: 113266.1218
+Corrected Akaike information criterion (AICc) score: 113270.2054
+Bayesian information criterion (BIC) score: 114515.8291
+
+Marginal log-likelihood of the tree: -57171.7213
+Marginal Akaike information criterion (mAIC) score: 114675.4427
+
+Total tree length (sum of branch lengths): 1.0400
+Sum of internal branch lengths: 0.1402 (13.4839% of tree length)
+
+WARNING: 1 near-zero internal branches (<0.0001) should be treated with caution
+         Such branches are denoted by '**' in the figure below
+
+NOTE: Tree is UNROOTED although outgroup taxon 'A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03' is drawn at root
+Numbers in parentheses are SH-aLRT support (%) / ultrafast bootstrap support (%)
+
++--A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03
+|
+|                    +--A_BAGE_LACENRS-294_2011|2011-06-16
+|                 +--| (11.7/70)
+|                 |  +--A_SINGAPORE_C2011.825_2011|2011-10-28
+|              +--| (98.8/100)
+|              |  +--A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26
+|           +--| (100/100)
+|           |  +--A_SINGAPORE_C2010.241_2010|2010-03-29
+|        +--| (100/100)
+|        |  |           +--A_BRISBANE_E1_2007|2007-02-12
+|        |  |        +--| (77.5/92)
+|        |  |        |  |                    +--A_GEORGIA_NHRC0001_2002|2002-02-02
+|        |  |        |  |                 +--| (80.7/83)
+|        |  |        |  |                 |  +--A_MEXICO_DIF2662_2003|2003-12-15
+|        |  |        |  |              +--| (100/100)
+|        |  |        |  |              |  +--A_NETHERLANDS_118_2001|2001-03-14
+|        |  |        |  |           +--| (98.8/100)
+|        |  |        |  |           |  |  +-----------------------------------------------------A_HUMAN_CHL_PUC_MVL_0120_25_2025|2025-08-26
+|        |  |        |  |           |  +--| (99.9/100)
+|        |  |        |  |           |     +------A_KUNMING_1-VA10_2005|2005-11-30
+|        |  |        |  |        +--| (100/100)
+|        |  |        |  |        |  |     +--A_MALAYSIA_18128_2001|2001-02-15
+|        |  |        |  |        |  |  +--| (95.1/98)
+|        |  |        |  |        |  |  |  +--A_MISSOURI_NHRC0001_2000|2000-02-07
+|        |  |        |  |        |  +--| (99.5/100)
+|        |  |        |  |        |     +--A_NETHERLANDS_3_2000|2000-01-06
+|        |  |        |  |     +--| (98.3/98)
+|        |  |        |  |     |  +--A_MALAYSIA_23606_2002|2002-11-18
+|        |  |        |  |  +--| (100/100)
+|        |  |        |  |  |  |     +--A_HANOI_HN3069_2004|2004-01-18
+|        |  |        |  |  |  |  +--| (88.6/98)
+|        |  |        |  |  |  |  |  +--A_SINGAPORE_NHRC0003_2003|2003-09-30
+|        |  |        |  |  |  +--| (99.8/100)
+|        |  |        |  |  |     +--A_NEW_YORK_392_2004|2004-12-21
+|        |  |        |  +--| (100/100)
+|        |  |        |     |        +--A_MEXICO_DIF2112_2005|2005-01-11
+|        |  |        |     |     +--| (92.5/99)
+|        |  |        |     |     |  +--A_MEXICO_INDRE499_2008|2008-01-02
+|        |  |        |     |  +--| (86.4/97)
+|        |  |        |     |  |  +--A_MEXICO_INDRE29_2006|2006-01-16
+|        |  |        |     +--| (99.8/100)
+|        |  |        |        +--A_NEW_YORK_1039_2006|2006-03-12
+|        |  |     +--| (100/100)
+|        |  |     |  +--A_MEXICO_JAL25206_2009|2009-05-22
+|        |  |  +--| (87.8/91)
+|        |  |  |  +--A_KHANHHOA_KH363_2008|2008-09-23
+|        |  +--| (99.9/100)
+|        |     |     +--A_MEXICO_INDRE2362_2007|2007-01-05
+|        |     |  +--| (100/100)
+|        |     |  |  +--A_SINGAPORE_C2009.496_2009|2009-06-30
+|        |     +--| (98.8/100)
+|        |        +--A_QINGHAI_178_2010|2010-03-15
+|     +--| (100/100)
+|     |  |  +--A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11
+|     |  +--| (100/100)
+|     |     +--A_SINGAPORE_G2-26.1_2014|2014-03-06
+|  +--| (82.1/94)
+|  |  +--A_SINGAPORE_S2012.181_2012|2012-03-06
++--| (85.1/93)
+|  |                                         +--A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20
+|  |                                      +--| (89.9/94)
+|  |                                      |  +--A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30
+|  |                                   +**| (73.7/92)
+|  |                                   |  +--A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18
+|  |                                +--| (100/100)
+|  |                                |  +--A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20
+|  |                             +--| (100/100)
+|  |                             |  +--A_UPPSALA_MG25_2023|2023-12-18
+|  |                          +--| (100/99)
+|  |                          |  |  +--A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15
+|  |                          |  +--| (100/100)
+|  |                          |     +--A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11
+|  |                       +--| (99.9/72)
+|  |                       |  +--A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19
+|  |                    +--| (98.5/70)
+|  |                    |  +--A_NICARAGUA_11177.04AV1_2019|2019-10-07
+|  |                 +--| (100/100)
+|  |                 |  |     +--A_IZMIR_7_2020|2020-02-03
+|  |                 |  |  +--| (100/100)
+|  |                 |  |  |  +--A_USA_PV06128_2020|2020-01-20
+|  |                 |  +--| (99.7/71)
+|  |                 |     +--A_KENYA_W143_2021|2021-10-14
+|  |              +--| (100/100)
+|  |              |  +--A_NEW_YORK_CITY_PV00109_2017|2017-02-18
+|  |           +--| (59.2/81)
+|  |           |  |     +--A_SANTIAGO_PUC-MVL_012_2018|2018-02-27
+|  |           |  |  +--| (100/100)
+|  |           |  |  |  +--A_USA_PV01188_2018|2018-02-12
+|  |           |  +--| (99.8/100)
+|  |           |     +--A_SANTIAGO_PUC-MVL_188_2017|2017-06-27
+|  |        +--| (99.6/100)
+|  |        |  +--A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22
+|  |     +--| (100/100)
+|  |     |  +--A_USA_PV03117_2019|2019-02-19
+|  |  +--| (99.4/100)
+|  |  |  +--A_SINGAPORE_G2-8.1_2013|2013-12-09
+|  +--| (95.7/96)
+|     +--A_PELOTAS_LACENRS-1787_2015|2015-07-16
+|
+|  +--A_MUWRP-UGANDA_566_2015|2015-08-03
++--| (100/100)
+   +--A_MUWRP-UGANDA_579_2016|2016-08-31
+
+Tree in newick format:
+
+(A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03:0.0034577933,(((((((A_BAGE_LACENRS-294_2011|2011-06-16:0.0027489485,A_SINGAPORE_C2011.825_2011|2011-10-28:0.0032033179)11.7/70:0.0001337300,A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26:0.0106791520)98.8/100:0.0006856720,A_SINGAPORE_C2010.241_2010|2010-03-29:0.0006647341)100/100:0.0043072961,((((A_BRISBANE_E1_2007|2007-02-12:0.0015743281,(((((((A_GEORGIA_NHRC0001_2002|2002-02-02:0.0016680574,A_MEXICO_DIF2662_2003|2003-12-15:0.0080444720)80.7/83:0.0013917321,A_NETHERLANDS_118_2001|2001-03-14:0.0008620898)100/100:0.0074573824,(A_HUMAN_CHL_PUC_MVL_0120_25_2025|2025-08-26:0.6546986308,A_KUNMING_1-VA10_2005|2005-11-30:0.0864635205)99.9/100:0.0321174043)98.8/100:0.0027463004,((A_MALAYSIA_18128_2001|2001-02-15:0.0037601791,A_MISSOURI_NHRC0001_2000|2000-02-07:0.0019434362)95.1/98:0.0005164023,A_NETHERLANDS_3_2000|2000-01-06:0.0028304033)99.5/100:0.0013560625)100/100:0.0097360842,A_MALAYSIA_23606_2002|2002-11-18:0.0023579827)98.3/98:0.0016636174,((A_HANOI_HN3069_2004|2004-01-18:0.0012637582,A_SINGAPORE_NHRC0003_2003|2003-09-30:0.0004891890)88.6/98:0.0002546457,A_NEW_YORK_392_2004|2004-12-21:0.0036286274)99.8/100:0.0023100667)100/100:0.0034788940,(((A_MEXICO_DIF2112_2005|2005-01-11:0.0016969786,A_MEXICO_INDRE499_2008|2008-01-02:0.0011051792)92.5/99:0.0002939355,A_MEXICO_INDRE29_2006|2006-01-16:0.0018491518)86.4/97:0.0002236359,A_NEW_YORK_1039_2006|2006-03-12:0.0033606572)99.8/100:0.0016742532)100/100:0.0052928866)77.5/92:0.0001260228,A_MEXICO_JAL25206_2009|2009-05-22:0.0027278044)100/100:0.0014473396,A_KHANHHOA_KH363_2008|2008-09-23:0.0033382354)87.8/91:0.0002851467,((A_MEXICO_INDRE2362_2007|2007-01-05:0.0011560847,A_SINGAPORE_C2009.496_2009|2009-06-30:0.0012786707)100/100:0.0020986344,A_QINGHAI_178_2010|2010-03-15:0.0082386167)98.8/100:0.0010354156)99.9/100:0.0016579648)100/100:0.0046312645,(A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11:0.0028276220,A_SINGAPORE_G2-26.1_2014|2014-03-06:0.0030469561)100/100:0.0045904185)100/100:0.0028340356,A_SINGAPORE_S2012.181_2012|2012-03-06:0.0017360174)82.1/94:0.0001793825,((((((((((((((A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20:0.0025996594,A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30:0.0055784567)89.9/94:0.0003171474,A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18:0.0015108166)73.7/92:0.0000663142,A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20:0.0015936339)100/100:0.0039944218,A_UPPSALA_MG25_2023|2023-12-18:0.0054067042)100/100:0.0049989829,(A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15:0.0017500072,A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11:0.0010574436)100/100:0.0045367840)100/99:0.0027810845,A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19:0.0069271812)99.9/72:0.0024886807,A_NICARAGUA_11177.04AV1_2019|2019-10-07:0.0050681898)98.5/70:0.0009882096,((A_IZMIR_7_2020|2020-02-03:0.0020419430,A_USA_PV06128_2020|2020-01-20:0.0013225537)100/100:0.0021191209,A_KENYA_W143_2021|2021-10-14:0.0082783958)99.7/71:0.0015841933)100/100:0.0021583547,A_NEW_YORK_CITY_PV00109_2017|2017-02-18:0.0033108600)100/100:0.0021262606,((A_SANTIAGO_PUC-MVL_012_2018|2018-02-27:0.0011566201,A_USA_PV01188_2018|2018-02-12:0.0017277254)100/100:0.0030073742,A_SANTIAGO_PUC-MVL_188_2017|2017-06-27:0.0029046072)99.8/100:0.0018104257)59.2/81:0.0002850585,A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22:0.0013570242)99.6/100:0.0014939487,A_USA_PV03117_2019|2019-02-19:0.0099907678)100/100:0.0039774630,A_SINGAPORE_G2-8.1_2013|2013-12-09:0.0020016186)99.4/100:0.0012863957,A_PELOTAS_LACENRS-1787_2015|2015-07-16:0.0068770634)95.7/96:0.0006733298)85.1/93:0.0003424372,(A_MUWRP-UGANDA_566_2015|2015-08-03:0.0010895306,A_MUWRP-UGANDA_579_2016|2016-08-31:0.0035148941)100/100:0.0046702612);
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -56467.061071
+Robinson-Foulds distance between ML tree and consensus tree: 0
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
++--A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03
+|
+|                    +--A_BAGE_LACENRS-294_2011|2011-06-16
+|                 +--| (70)
+|                 |  +--A_SINGAPORE_C2011.825_2011|2011-10-28
+|              +--| (100)
+|              |  +--A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26
+|           +--| (100)
+|           |  +--A_SINGAPORE_C2010.241_2010|2010-03-29
+|        +--| (100)
+|        |  |           +--A_BRISBANE_E1_2007|2007-02-12
+|        |  |        +--| (92)
+|        |  |        |  |                    +--A_GEORGIA_NHRC0001_2002|2002-02-02
+|        |  |        |  |                 +--| (83)
+|        |  |        |  |                 |  +--A_MEXICO_DIF2662_2003|2003-12-15
+|        |  |        |  |              +--| (100)
+|        |  |        |  |              |  +--A_NETHERLANDS_118_2001|2001-03-14
+|        |  |        |  |           +--| (100)
+|        |  |        |  |           |  |  +-----------------------------------------------------A_HUMAN_CHL_PUC_MVL_0120_25_2025|2025-08-26
+|        |  |        |  |           |  +--| (100)
+|        |  |        |  |           |     +------A_KUNMING_1-VA10_2005|2005-11-30
+|        |  |        |  |        +--| (100)
+|        |  |        |  |        |  |     +--A_MALAYSIA_18128_2001|2001-02-15
+|        |  |        |  |        |  |  +--| (98)
+|        |  |        |  |        |  |  |  +--A_MISSOURI_NHRC0001_2000|2000-02-07
+|        |  |        |  |        |  +--| (100)
+|        |  |        |  |        |     +--A_NETHERLANDS_3_2000|2000-01-06
+|        |  |        |  |     +--| (98)
+|        |  |        |  |     |  +--A_MALAYSIA_23606_2002|2002-11-18
+|        |  |        |  |  +--| (100)
+|        |  |        |  |  |  |     +--A_HANOI_HN3069_2004|2004-01-18
+|        |  |        |  |  |  |  +--| (98)
+|        |  |        |  |  |  |  |  +--A_SINGAPORE_NHRC0003_2003|2003-09-30
+|        |  |        |  |  |  +--| (100)
+|        |  |        |  |  |     +--A_NEW_YORK_392_2004|2004-12-21
+|        |  |        |  +--| (100)
+|        |  |        |     |        +--A_MEXICO_DIF2112_2005|2005-01-11
+|        |  |        |     |     +--| (99)
+|        |  |        |     |     |  +--A_MEXICO_INDRE499_2008|2008-01-02
+|        |  |        |     |  +--| (97)
+|        |  |        |     |  |  +--A_MEXICO_INDRE29_2006|2006-01-16
+|        |  |        |     +--| (100)
+|        |  |        |        +--A_NEW_YORK_1039_2006|2006-03-12
+|        |  |     +--| (100)
+|        |  |     |  +--A_MEXICO_JAL25206_2009|2009-05-22
+|        |  |  +--| (91)
+|        |  |  |  +--A_KHANHHOA_KH363_2008|2008-09-23
+|        |  +--| (100)
+|        |     |     +--A_MEXICO_INDRE2362_2007|2007-01-05
+|        |     |  +--| (100)
+|        |     |  |  +--A_SINGAPORE_C2009.496_2009|2009-06-30
+|        |     +--| (100)
+|        |        +--A_QINGHAI_178_2010|2010-03-15
+|     +--| (100)
+|     |  |  +--A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11
+|     |  +--| (100)
+|     |     +--A_SINGAPORE_G2-26.1_2014|2014-03-06
+|  +--| (94)
+|  |  +--A_SINGAPORE_S2012.181_2012|2012-03-06
++--| (93)
+|  |                                         +--A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20
+|  |                                      +--| (94)
+|  |                                      |  +--A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30
+|  |                                   +--| (92)
+|  |                                   |  +--A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18
+|  |                                +--| (100)
+|  |                                |  +--A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20
+|  |                             +--| (100)
+|  |                             |  +--A_UPPSALA_MG25_2023|2023-12-18
+|  |                          +--| (99)
+|  |                          |  |  +--A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15
+|  |                          |  +--| (100)
+|  |                          |     +--A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11
+|  |                       +--| (72)
+|  |                       |  +--A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19
+|  |                    +--| (70)
+|  |                    |  +--A_NICARAGUA_11177.04AV1_2019|2019-10-07
+|  |                 +--| (100)
+|  |                 |  |     +--A_IZMIR_7_2020|2020-02-03
+|  |                 |  |  +--| (100)
+|  |                 |  |  |  +--A_USA_PV06128_2020|2020-01-20
+|  |                 |  +--| (71)
+|  |                 |     +--A_KENYA_W143_2021|2021-10-14
+|  |              +--| (100)
+|  |              |  +--A_NEW_YORK_CITY_PV00109_2017|2017-02-18
+|  |           +--| (81)
+|  |           |  |     +--A_SANTIAGO_PUC-MVL_012_2018|2018-02-27
+|  |           |  |  +--| (100)
+|  |           |  |  |  +--A_USA_PV01188_2018|2018-02-12
+|  |           |  +--| (100)
+|  |           |     +--A_SANTIAGO_PUC-MVL_188_2017|2017-06-27
+|  |        +--| (100)
+|  |        |  +--A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22
+|  |     +--| (100)
+|  |     |  +--A_USA_PV03117_2019|2019-02-19
+|  |  +--| (100)
+|  |  |  +--A_SINGAPORE_G2-8.1_2013|2013-12-09
+|  +--| (96)
+|     +--A_PELOTAS_LACENRS-1787_2015|2015-07-16
+|
+|  +--A_MUWRP-UGANDA_566_2015|2015-08-03
++--| (100)
+   +--A_MUWRP-UGANDA_579_2016|2016-08-31
+
+
+Consensus tree in newick format: 
+
+(A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03:0.0034573563,(((((((A_BAGE_LACENRS-294_2011|2011-06-16:0.0027482222,A_SINGAPORE_C2011.825_2011|2011-10-28:0.0032021099)70:0.0001335778,A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26:0.0106785825)100:0.0006849241,A_SINGAPORE_C2010.241_2010|2010-03-29:0.0006645147)100:0.0043052818,((((A_BRISBANE_E1_2007|2007-02-12:0.0015731770,(((((((A_GEORGIA_NHRC0001_2002|2002-02-02:0.0016672572,A_MEXICO_DIF2662_2003|2003-12-15:0.0080437748)83:0.0013914796,A_NETHERLANDS_118_2001|2001-03-14:0.0008614681)100:0.0074581575,(A_HUMAN_CHL_PUC_MVL_0120_25_2025|2025-08-26:0.6545538453,A_KUNMING_1-VA10_2005|2005-11-30:0.0863483774)100:0.0322421548)100:0.0027445202,((A_MALAYSIA_18128_2001|2001-02-15:0.0037589353,A_MISSOURI_NHRC0001_2000|2000-02-07:0.0019430508)98:0.0005151533,A_NETHERLANDS_3_2000|2000-01-06:0.0028293260)100:0.0013556114)100:0.0097345998,A_MALAYSIA_23606_2002|2002-11-18:0.0023576607)98:0.0016625428,((A_HANOI_HN3069_2004|2004-01-18:0.0012628771,A_SINGAPORE_NHRC0003_2003|2003-09-30:0.0004890697)98:0.0002536572,A_NEW_YORK_392_2004|2004-12-21:0.0036273502)100:0.0023093383)100:0.0034780443,(((A_MEXICO_DIF2112_2005|2005-01-11:0.0016958387,A_MEXICO_INDRE499_2008|2008-01-02:0.0011047153)99:0.0002928129,A_MEXICO_INDRE29_2006|2006-01-16:0.0018478953)97:0.0002227901,A_NEW_YORK_1039_2006|2006-03-12:0.0033595089)100:0.0016732330)100:0.0052923520)92:0.0001262226,A_MEXICO_JAL25206_2009|2009-05-22:0.0027271929)100:0.0014464447,A_KHANHHOA_KH363_2008|2008-09-23:0.0033370784)91:0.0002845076,((A_MEXICO_INDRE2362_2007|2007-01-05:0.0011557884,A_SINGAPORE_C2009.496_2009|2009-06-30:0.0012777411)100:0.0020982030,A_QINGHAI_178_2010|2010-03-15:0.0082375955)100:0.0010359445)100:0.0016569827)100:0.0046296372,(A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11:0.0028266918,A_SINGAPORE_G2-26.1_2014|2014-03-06:0.0030460673)100:0.0045895385)100:0.0028334278,A_SINGAPORE_S2012.181_2012|2012-03-06:0.0017346124)94:0.0001790684,((((((((((((((A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20:0.0025996389,A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30:0.0055780767)94:0.0003162331,A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18:0.0015092908)92:0.0000658950,A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20:0.0015920510)100:0.0039933449,A_UPPSALA_MG25_2023|2023-12-18:0.0054053807)100:0.0049986885,(A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15:0.0017484736,A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11:0.0010564784)100:0.0045371159)99:0.0027799288,A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19:0.0069268189)72:0.0024884707,A_NICARAGUA_11177.04AV1_2019|2019-10-07:0.0050679397)70:0.0009876435,((A_IZMIR_7_2020|2020-02-03:0.0020401403,A_USA_PV06128_2020|2020-01-20:0.0013213836)100:0.0021172281,A_KENYA_W143_2021|2021-10-14:0.0082774900)71:0.0015836978)100:0.0021567413,A_NEW_YORK_CITY_PV00109_2017|2017-02-18:0.0033103692)100:0.0021246857,((A_SANTIAGO_PUC-MVL_012_2018|2018-02-27:0.0011560319,A_USA_PV01188_2018|2018-02-12:0.0017262844)100:0.0030070101,A_SANTIAGO_PUC-MVL_188_2017|2017-06-27:0.0029043702)100:0.0018093836)81:0.0002834367,A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22:0.0013559218)100:0.0014945970,A_USA_PV03117_2019|2019-02-19:0.0099897912)100:0.0039770226,A_SINGAPORE_G2-8.1_2013|2013-12-09:0.0020006707)100:0.0012853475,A_PELOTAS_LACENRS-1787_2015|2015-07-16:0.0068765133)96:0.0006724492)93:0.0003430342,(A_MUWRP-UGANDA_566_2015|2015-08-03:0.0010888687,A_MUWRP-UGANDA_579_2016|2016-08-31:0.0035131930)100:0.0046697360);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t results/concat_partitioned.treefile -p results/concat_partitioned.best_model.nex
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s <alignment.phy> --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s <alignment.phy> --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Thu Dec  3 09:17:43 2026
+Total CPU time used: 260.372844 seconds (0h:4m:20s)
+Total wall-clock time used: 66.71776485 seconds (0h:1m:6s)
+

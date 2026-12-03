@@ -1,0 +1,204 @@
+IQ-TREE version 3.1.4 for MacOS Intel 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    Sergis-MacBook-Pro.local (SSE4.2, 16 GB RAM)
+Command: iqtree3 -s data/processed/segment5_NP_aligned.fasta -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 --prefix results/segment5_NP --quiet
+Seed:    20261203 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Thu Dec  3 09:13:55 2026
+Kernel:  SSE2 - auto-detect threads (10 CPU cores detected)
+
+Reading alignment file data/processed/segment5_NP_aligned.fasta ... Fasta format detected
+Reading fasta file: done in 0.00176311 secs using 90.18% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.0023489 secs using 582% CPU
+Alignment has 52 sequences with 1567 columns, 307 distinct patterns
+236 parsimony-informative, 211 singleton sites, 1120 constant sites
+                                                     Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 3.88622e-05 secs using 509.5% CPU
+   1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.72%
+   2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.91%
+   3  A_BRISBANE_E1_2007|2007-02-12                          0.06%    passed     99.96%
+   4  A_FREDERICO_WESTPHALEN_LACENRS-2130_2012|2012-07-26    0.06%    passed     99.95%
+   5  A_GEORGIA_NHRC0001_2002|2002-02-02                     1.91%    passed     97.56%
+   6  A_HANOI_HN3069_2004|2004-01-18                         1.98%    passed     96.36%
+   7  A_HUMAN_CHL_OP01D0_G1_24_2024|2024-04-20               0.00%    passed     99.16%
+   8  A_HUMAN_CHL_PUC_MVL_0032_2022|2022-06-15               0.00%    passed     94.88%
+   9  A_HUMAN_CHL_PUC_MVL_0120_25_2025|2025-08-26            0.19%    passed     94.42%
+  10  A_HUMAN_NEW_YORK_CITY_PV100258_2023|2023-12-20         0.00%    passed     98.22%
+  11  A_HUMAN_NEW_YORK_CITY_PV151880_2024|2024-03-18         0.06%    passed     97.62%
+  12  A_HUMAN_NEW_YORK_CITY_PV307307_2025|2025-11-30         0.06%    passed     97.45%
+  13  A_HUMAN_NEW_YORK_CITY_PV42501_2021|2021-11-19          0.06%    passed     98.15%
+  14  A_HUMAN_NEW_YORK_CITY_PV60542_2022|2022-04-11          0.06%    passed     95.79%
+  15  A_IZMIR_7_2020|2020-02-03                              3.32%    passed     99.79%
+  16  A_KENYA_W143_2021|2021-10-14                           0.06%    passed     99.12%
+  17  A_KHANHHOA_KH363_2008|2008-09-23                       1.91%    passed     99.77%
+  18  A_KUNMING_1-VA10_2005|2005-11-30                       0.13%    passed     80.30%
+  19  A_MALAYSIA_18128_2001|2001-02-15                       1.79%    passed     96.95%
+  20  A_MALAYSIA_23606_2002|2002-11-18                       1.85%    passed     95.63%
+  21  A_MEXICO_DIF2112_2005|2005-01-11                       0.06%    passed     93.87%
+  22  A_MEXICO_DIF2662_2003|2003-12-15                       0.06%    passed     95.65%
+  23  A_MEXICO_INDRE2362_2007|2007-01-05                     0.06%    passed     99.08%
+  24  A_MEXICO_INDRE29_2006|2006-01-16                       1.08%    passed     91.61%
+  25  A_MEXICO_INDRE499_2008|2008-01-02                      0.19%    passed     94.60%
+  26  A_MEXICO_JAL25206_2009|2009-05-22                      0.06%    passed     99.99%
+  27  A_MISSOURI_NHRC0001_2000|2000-02-07                    1.79%    passed     95.42%
+  28  A_MUWRP-UGANDA_566_2015|2015-08-03                     0.06%    passed     99.91%
+  29  A_MUWRP-UGANDA_579_2016|2016-08-31                     0.06%    passed     99.99%
+  30  A_NETHERLANDS_118_2001|2001-03-14                      1.91%    passed     93.89%
+  31  A_NETHERLANDS_3_2000|2000-01-06                        1.91%    passed     93.90%
+  32  A_NEW_YORK_CITY_PV00109_2017|2017-02-18                0.06%    passed     98.47%
+  33  A_NEW_YORK_1039_2006|2006-03-12                        1.91%    passed     96.89%
+  34  A_NEW_YORK_392_2004|2004-12-21                         0.06%    passed     95.70%
+  35  A_NICARAGUA_11177.04AV1_2019|2019-10-07                1.60%    passed     99.13%
+  36  A_PELOTAS_LACENRS-1787_2015|2015-07-16                 0.00%    passed     99.77%
+  37  A_PORTO_ALEGRE_LACENRS-1013_2016|2016-04-22            0.00%    passed     99.72%
+  38  A_PORTO_ALEGRE_LACENRS-1406_2014|2014-07-11            0.06%    passed     98.31%
+  39  A_QINGHAI_178_2010|2010-03-15                          0.13%    passed     99.87%
+  40  A_SANTIAGO_PUC-MVL_012_2018|2018-02-27                 0.00%    passed     98.05%
+  41  A_SANTIAGO_PUC-MVL_188_2017|2017-06-27                 0.00%    passed     95.58%
+  42  A_SINGAPORE_C2009.496_2009|2009-06-30                  0.13%    passed     99.15%
+  43  A_SINGAPORE_C2010.241_2010|2010-03-29                  0.13%    passed     99.95%
+  44  A_SINGAPORE_C2011.825_2011|2011-10-28                  0.13%    passed     99.63%
+  45  A_SINGAPORE_G2-26.1_2014|2014-03-06                    0.06%    passed     98.41%
+  46  A_SINGAPORE_G2-8.1_2013|2013-12-09                     0.06%    passed     99.80%
+  47  A_SINGAPORE_NHRC0003_2003|2003-09-30                   1.85%    passed     97.23%
+  48  A_SINGAPORE_S2012.181_2012|2012-03-06                  0.06%    passed     99.88%
+  49  A_UPPSALA_MG25_2023|2023-12-18                         0.06%    passed     97.81%
+  50  A_USA_PV01188_2018|2018-02-12                          0.00%    passed     95.36%
+  51  A_USA_PV03117_2019|2019-02-19                          0.00%    passed     98.75%
+  52  A_USA_PV06128_2020|2020-01-20                          0.06%    passed     98.54%
+****  TOTAL                                                  0.52%  0 sequences failed composition chi2 test (p-value<5%; df=3)
+Checking for duplicate sequences: done in 0.000128984 secs using 391.5% CPU
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.001 seconds
+Measuring multi-threading efficiency up to 10 CPU cores
+Increase to 10 rounds for branch lengths
+425 trees examined
+Threads: 1 / Time: 10.012 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -8928
+Threads: 2 / Time: 7.301 sec / Speedup: 1.371 / Efficiency: 69% / LogL: -8928
+Threads: 3 / Time: 5.704 sec / Speedup: 1.755 / Efficiency: 59% / LogL: -8928
+Threads: 4 / Time: 6.764 sec / Speedup: 1.480 / Efficiency: 37% / LogL: -8928
+Determining AUTO threadcount: done in 29.782 secs using 233.7% CPU
+BEST NUMBER OF THREADS: 3
+
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -5986.993
+Optimal log-likelihood: -5986.978
+Rate parameters:  A-C: 1.33584  A-G: 5.50950  A-T: 0.55137  C-G: 0.07144  C-T: 6.32870  G-T: 1.00000
+Base frequencies:  A: 0.332  C: 0.192  G: 0.259  T: 0.217
+Proportion of invariable sites: 0.356
+Gamma shape alpha: 0.694
+Parameters optimization took 1 rounds (0.013 sec)
+Time for fast ML tree search: 0.119 seconds
+
+NOTE: ModelFinder requires 6 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 1567 epsilon: 0.100) ...
+Akaike Information Criterion:           TVM+F+I
+Corrected Akaike Information Criterion: TVM+F+I
+Bayesian Information Criterion:         K3Pu+F+I
+Best-fit model: K3Pu+F+I chosen according to BIC
+
+All model information printed to results/segment5_NP.model.gz
+CPU time for ModelFinder: 80.820 seconds (0h:1m:20s)
+Wall-clock time for ModelFinder: 33.457 seconds (0h:0m:33s)
+Generating 1000 samples for ultrafast bootstrap (seed: 20261203)...
+
+NOTE: 1 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -5993.363
+2. Current log-likelihood: -5993.147
+Optimal log-likelihood: -5993.139
+Rate parameters:  A-C: 1.00000  A-G: 4.99946  A-T: 0.28066  C-G: 0.28066  C-T: 4.99946  G-T: 1.00000
+Base frequencies:  A: 0.332  C: 0.192  G: 0.259  T: 0.217
+Proportion of invariable sites: 0.627
+Parameters optimization took 2 rounds (0.007 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.0010891 secs using 288% CPU
+Computing ML distances took 0.001156 sec (of wall-clock time) 0.003263 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 7.58171e-05 secs using 365.4% CPU
+Constructing RapidNJ tree: done in 0.000873089 secs using 348.8% CPU
+Computing RapidNJ tree took 0.000966 sec (of wall-clock time) 0.003462 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -5996.005
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.154 second
+Computing log-likelihood of 98 initial trees ... 0.118 seconds
+Current best score: -5991.233
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -5990.801
+BETTER TREE FOUND at iteration 5: -5990.801
+BETTER TREE FOUND at iteration 6: -5990.800
+Iteration 10 / LogL: -5990.801 / Time: 0h:0m:34s
+Iteration 20 / LogL: -5993.023 / Time: 0h:0m:34s
+Finish initializing candidate tree set (14)
+Current best tree score: -5990.800 / CPU time: 0.806
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -5990.818 / Time: 0h:0m:34s (0h:0m:3s left)
+Iteration 40 / LogL: -5990.817 / Time: 0h:0m:35s (0h:0m:2s left)
+Iteration 50 / LogL: -5998.765 / Time: 0h:0m:35s (0h:0m:2s left)
+Log-likelihood cutoff on original alignment: -6044.085
+Iteration 60 / LogL: -5993.031 / Time: 0h:0m:35s (0h:0m:1s left)
+Iteration 70 / LogL: -6019.399 / Time: 0h:0m:36s (0h:0m:1s left)
+Iteration 80 / LogL: -6000.980 / Time: 0h:0m:36s (0h:0m:1s left)
+Iteration 90 / LogL: -5994.987 / Time: 0h:0m:36s (0h:0m:0s left)
+Iteration 100 / LogL: -5990.817 / Time: 0h:0m:37s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -6038.699
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.997
+TREE SEARCH COMPLETED AFTER 107 ITERATIONS / Time: 0h:0m:37s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -5990.800
+Optimal log-likelihood: -5990.800
+Rate parameters:  A-C: 1.00000  A-G: 4.99462  A-T: 0.27888  C-G: 0.27888  C-T: 4.99462  G-T: 1.00000
+Base frequencies:  A: 0.332  C: 0.192  G: 0.259  T: 0.217
+Proportion of invariable sites: 0.627
+Parameters optimization took 1 rounds (0.002 sec)
+BEST SCORE FOUND : -5990.800
+
+Testing tree branches by SH-like aLRT with 1000 replicates...
+0.237 sec.
+Creating bootstrap support values...
+Split supports printed to NEXUS file results/segment5_NP.splits.nex
+Total tree length: 0.614
+
+Total number of iterations: 107
+CPU time used for tree search: 12.250 sec (0h:0m:12s)
+Wall-clock time used for tree search: 4.054 sec (0h:0m:4s)
+Total CPU time used: 94.130 sec (0h:1m:34s)
+Total wall-clock time used: 37.864 sec (0h:0m:37s)
+
+Computing bootstrap consensus tree...
+Reading input file results/segment5_NP.splits.nex...
+52 taxa and 283 splits.
+Consensus tree written to results/segment5_NP.contree
+Reading input trees file results/segment5_NP.contree
+Log-likelihood of consensus tree: -5990.836
+
+Analysis results written to: 
+  IQ-TREE report:                results/segment5_NP.iqtree
+  Maximum-likelihood tree:       results/segment5_NP.treefile
+  Likelihood distances:          results/segment5_NP.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          results/segment5_NP.splits.nex
+  Consensus tree:                results/segment5_NP.contree
+  Screen log file:               results/segment5_NP.log
+
+Date and Time: Thu Dec  3 09:14:33 2026
