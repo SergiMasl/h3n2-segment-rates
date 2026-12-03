@@ -176,6 +176,24 @@ dat <- dat |>
   mutate(strain = norm_strain(Isolate_Strain))
 note("6. has a strain name", dat)
 
+## ---- Filter 6b: explicit QC exclusions -------------------------------------
+## Strains removed after sequence-level QC (scripts/03b_qc_outliers.R).
+## Neither Organism_Name nor Genotype reliably gives subtype, so wrong-subtype
+## and chimeric records pass every metadata filter and can only be caught by
+## looking at the sequences. One name per line; '#' comments allowed.
+## Must run after norm_strain() is defined and after dat$strain exists.
+
+EXCLUDE_FILE <- "data/exclude_strains.txt"
+if (file.exists(EXCLUDE_FILE)) {
+  raw_excl <- trimws(readLines(EXCLUDE_FILE))
+  raw_excl <- raw_excl[nzchar(raw_excl) & !startsWith(raw_excl, "#")]
+  if (length(raw_excl)) {
+    excl <- norm_strain(raw_excl)
+    dat  <- dat |> filter(!(strain %in% excl))
+    note(sprintf("6b. after %d QC exclusions", length(excl)), dat)
+  }
+}
+
 ## ---- Pick one record per strain x segment ----------------------------------
 ## Preference order: finer date precision, then longer sequence, then the
 ## alphabetically first accession (deterministic tie-break).
