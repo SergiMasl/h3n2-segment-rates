@@ -1,2 +1,38 @@
-data/*
-!data/.gitkeep
+# ---- Data -----------------------------------------------------------------
+# Raw NCBI download: ~102 MB, regenerable per DATA.md
+data/raw/*
+!data/raw/.gitkeep
+
+# data/processed/ IS tracked. All eight FASTAs plus the derived tables total
+# well under 1 MB, and they are the evidence behind the methods section.
+
+# ---- Results --------------------------------------------------------------
+# Tracked by default. Only the genuinely large, regenerable outputs are
+# excluded: MrBayes MCMC traces run to hundreds of MB.
+results/mrbayes/*.t
+results/mrbayes/*.p
+results/mrbayes/*.ckp
+results/mrbayes/*.mcmc
+*.ckp.gz
+*.ufboot
+
+# ---- R --------------------------------------------------------------------
+.Rhistory
+.RData
+.Rproj.user/
+*.rds
+
+# ---- Knit artifacts -------------------------------------------------------
+# paper.pdf IS tracked - it is the submission.
+paper.log
+paper.aux
+paper.out
+paper.tex
+paper_files/
+
+# ---- OS -------------------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
