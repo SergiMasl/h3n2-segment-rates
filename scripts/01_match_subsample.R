@@ -12,6 +12,8 @@
 ##   data/processed/sampling_summary.csv    realised strains per year
 ##   data/processed/attrition.csv           record counts at each filter step
 ##
+## Reads data/exclude_strains.txt if present (QC exclusions, see 03b).
+##
 ## Usage:  Rscript scripts/01_match_subsample.R
 ## ---------------------------------------------------------------------------
 
@@ -138,24 +140,7 @@ dat |> count(date_precision) |> arrange(desc(n)) |>
 dat <- dat |>
   left_join(SEGMENTS, by = "segment") |>
   filter(Length >= min_len, Length <= max_len)
-note("5. full-length for its segment", dat)
-
-## ---- Filter 6b: explicit QC exclusions -------------------------------------
-## Strains removed after sequence-level QC (scripts/03b_qc_outliers.R).
-## Neither Organism_Name nor Genotype reliably gives subtype, so wrong-subtype
-## and chimeric records pass every metadata filter and can only be caught by
-## looking at the sequences. One name per line; '#' comments allowed.
-
-EXCLUDE_FILE <- "data/exclude_strains.txt"
-if (file.exists(EXCLUDE_FILE)) {
-  raw_excl <- trimws(readLines(EXCLUDE_FILE))
-  raw_excl <- raw_excl[nzchar(raw_excl) & !startsWith(raw_excl, "#")]
-  if (length(raw_excl)) {
-    excl <- norm_strain(raw_excl)
-    dat  <- dat |> filter(!(strain %in% excl))
-    note(sprintf("6b. after %d QC exclusions", length(excl)), dat)
-  }
-}
+note("5. length within segment bounds", dat)
 
 ## ---- Normalise strain names ------------------------------------------------
 ## The same isolate can appear with differing whitespace, case and punctuation
@@ -180,8 +165,10 @@ note("6. has a strain name", dat)
 ## Strains removed after sequence-level QC (scripts/03b_qc_outliers.R).
 ## Neither Organism_Name nor Genotype reliably gives subtype, so wrong-subtype
 ## and chimeric records pass every metadata filter and can only be caught by
-## looking at the sequences. One name per line; '#' comments allowed.
-## Must run after norm_strain() is defined and after dat$strain exists.
+## looking at the sequences themselves. One name per line; '#' comments allowed.
+##
+## Placement matters: this must run after norm_strain() is defined and after
+## dat$strain exists, i.e. here and nowhere earlier.
 
 EXCLUDE_FILE <- "data/exclude_strains.txt"
 if (file.exists(EXCLUDE_FILE)) {
