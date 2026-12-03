@@ -1,0 +1,1496 @@
+
+
+                            MrBayes 3.2.10 x86_64
+
+                      (Bayesian Analysis of Phylogeny)
+
+              Distributed under the GNU General Public License
+
+
+               Type "help" or "help <command>" for information
+                     on the commands that are available.
+
+                   Type "about" for authorship and general
+                       information about the program.
+
+
+
+   Executing file "segment2_PB1.nex"
+   UNIX line termination
+   Longest line length = 2398
+   Parsing file
+   Expecting NEXUS formatted file
+   Reading data block
+      Allocated taxon set
+      Allocated matrix
+      Defining new matrix with 52 taxa and 2341 characters
+      Data is Dna
+      Missing data coded as ?
+      Gaps coded as -
+      Data matrix is not interleaved
+      Taxon  1 -> A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03
+      Taxon  2 -> A_BAGE_LACENRS_294_2011_2011_06_16
+      Taxon  3 -> A_BRISBANE_E1_2007_2007_02_12
+      Taxon  4 -> A_CALIFORNIA_NHRC0010_2005_2005_02_08
+      Taxon  5 -> A_GEORGIA_NHRC0001_2002_2002_02_02
+      Taxon  6 -> A_HANOI_HN3069_2004_2004_01_18
+      Taxon  7 -> A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20
+      Taxon  8 -> A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15
+      Taxon  9 -> A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20
+      Taxon 10 -> A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18
+      Taxon 11 -> A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30
+      Taxon 12 -> A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19
+      Taxon 13 -> A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11
+      Taxon 14 -> A_IZMIR_7_2020_2020_02_03
+      Taxon 15 -> A_KENYA_W143_2021_2021_10_14
+      Taxon 16 -> A_KHANHHOA_KH363_2008_2008_09_23
+      Taxon 17 -> A_MALAYSIA_18128_2001_2001_02_15
+      Taxon 18 -> A_MALAYSIA_23606_2002_2002_11_18
+      Taxon 19 -> A_MEXICO_DIF2112_2005_2005_01_11
+      Taxon 20 -> A_MEXICO_DIF2662_2003_2003_12_15
+      Taxon 21 -> A_MEXICO_INDRE2362_2007_2007_01_05
+      Taxon 22 -> A_MEXICO_INDRE29_2006_2006_01_16
+      Taxon 23 -> A_MEXICO_INDRE499_2008_2008_01_02
+      Taxon 24 -> A_MEXICO_JAL25206_2009_2009_05_22
+      Taxon 25 -> A_MEXICO_VER58_2012_2012_01_17
+      Taxon 26 -> A_MISSOURI_NHRC0001_2000_2000_02_07
+      Taxon 27 -> A_MUWRP_UGANDA_566_2015_2015_08_03
+      Taxon 28 -> A_MUWRP_UGANDA_579_2016_2016_08_31
+      Taxon 29 -> A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10
+      Taxon 30 -> A_NETHERLANDS_118_2001_2001_03_14
+      Taxon 31 -> A_NETHERLANDS_3_2000_2000_01_06
+      Taxon 32 -> A_NEW_YORK_CITY_PV00109_2017_2017_02_18
+      Taxon 33 -> A_NEW_YORK_1039_2006_2006_03_12
+      Taxon 34 -> A_NEW_YORK_392_2004_2004_12_21
+      Taxon 35 -> A_NICARAGUA_11177_04AV1_2019_2019_10_07
+      Taxon 36 -> A_PELOTAS_LACENRS_1787_2015_2015_07_16
+      Taxon 37 -> A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22
+      Taxon 38 -> A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11
+      Taxon 39 -> A_QINGHAI_178_2010_2010_03_15
+      Taxon 40 -> A_SANTIAGO_PUC_MVL_012_2018_2018_02_27
+      Taxon 41 -> A_SANTIAGO_PUC_MVL_188_2017_2017_06_27
+      Taxon 42 -> A_SINGAPORE_C2009_496_2009_2009_06_30
+      Taxon 43 -> A_SINGAPORE_C2010_241_2010_2010_03_29
+      Taxon 44 -> A_SINGAPORE_C2011_825_2011_2011_10_28
+      Taxon 45 -> A_SINGAPORE_G2_26_1_2014_2014_03_06
+      Taxon 46 -> A_SINGAPORE_G2_8_1_2013_2013_12_09
+      Taxon 47 -> A_SINGAPORE_NHRC0003_2003_2003_09_30
+      Taxon 48 -> A_SINGAPORE_S2012_181_2012_2012_03_06
+      Taxon 49 -> A_UPPSALA_MG25_2023_2023_12_18
+      Taxon 50 -> A_USA_PV01188_2018_2018_02_12
+      Taxon 51 -> A_USA_PV03117_2019_2019_02_19
+      Taxon 52 -> A_USA_PV06128_2020_2020_01_20
+      Successfully read matrix
+      Setting default partition (does not divide up characters)
+      Setting model defaults
+      Seed (for generating default start values) = 1796314710
+      Setting output file names to "segment2_PB1.nex.run<i>.<p|t>"
+   Exiting data block
+   Reading mrbayes block
+      Setting autoclose to yes
+      Setting nowarnings to yes
+      Setting seed to 20261203
+      Setting swapseed to 20261203
+      Setting Nst to 6
+      Setting Rates to Invgamma
+      Successfully set likelihood model parameters
+      Setting Statefreqpr to Dirichlet(1.00,1.00,1.00,1.00)
+      Successfully set prior model parameters
+      Setting number of generations to 10000000
+      Setting sample frequency to 1000
+      Setting print frequency to 10000
+      Setting diagnosing frequency to 5000
+      Setting number of runs to 2
+      Setting number of chains to 4
+      Using stopping rule.
+      Setting burnin fraction to 0.25
+      Setting chain output file names to "segment2_PB1.run<i>.<p/t>"
+      Successfully set chain parameters
+      Running Markov chain
+      MCMC stamp = 6727521023
+      Seed = 1499794590
+      Swapseed = 20261203
+      Model settings:
+
+         Data not partitioned --
+            Datatype  = DNA
+            Nucmodel  = 4by4
+            Nst       = 6
+                        Substitution rates, expressed as proportions
+                        of the rate sum, have a Dirichlet prior
+                        (1.00,1.00,1.00,1.00,1.00,1.00)
+            Covarion  = No
+            # States  = 4
+                        State frequencies have a Dirichlet prior
+                        (1.00,1.00,1.00,1.00)
+            Rates     = Invgamma
+                        The distribution is approximated using 4 categories.
+                        Shape parameter is exponentially
+                        distributed with parameter (1.00).
+                        Proportion of invariable sites is uniformly dist-
+                        ributed on the interval (0.00,1.00).
+
+      Active parameters: 
+
+         Parameters
+         ---------------------
+         Revmat              1
+         Statefreq           2
+         Shape               3
+         Pinvar              4
+         Ratemultiplier      5
+         Topology            6
+         Brlens              7
+         ---------------------
+
+         1 --  Parameter  = Revmat
+               Type       = Rates of reversible rate matrix
+               Prior      = Dirichlet(1.00,1.00,1.00,1.00,1.00,1.00)
+
+         2 --  Parameter  = Pi
+               Type       = Stationary state frequencies
+               Prior      = Dirichlet
+
+         3 --  Parameter  = Alpha
+               Type       = Shape of scaled gamma distribution of site rates
+               Prior      = Exponential(1.00)
+
+         4 --  Parameter  = Pinvar
+               Type       = Proportion of invariable sites
+               Prior      = Uniform(0.00,1.00)
+
+         5 --  Parameter  = Ratemultiplier
+               Type       = Partition-specific rate multiplier
+               Prior      = Fixed(1.0)
+
+         6 --  Parameter  = Tau
+               Type       = Topology
+               Prior      = All topologies equally probable a priori
+               Subparam.  = V
+
+         7 --  Parameter  = V
+               Type       = Branch lengths
+               Prior      = Unconstrained:GammaDir(1.0,0.1000,1.0,1.0)
+
+
+
+      The MCMC sampler will use the following moves:
+         With prob.  Chain will use move
+            0.94 %   Dirichlet(Revmat)
+            0.94 %   Slider(Revmat)
+            0.94 %   Dirichlet(Pi)
+            0.94 %   Slider(Pi)
+            1.89 %   Multiplier(Alpha)
+            1.89 %   Slider(Pinvar)
+            9.43 %   ExtSPR(Tau,V)
+            9.43 %   ExtTBR(Tau,V)
+            5.66 %   NNI(Tau,V)
+            5.66 %   ParsSPR(Tau,V)
+            5.66 %   ParsTBR(Tau,V)
+           37.74 %   Multiplier(V)
+           13.21 %   Nodeslider(V)
+            5.66 %   TLMultiplier(V)
+
+      Division 1 has 326 unique site patterns
+      Initializing conditional likelihoods
+
+      Running benchmarks to automatically select fastest BEAGLE resource... 
+      Using BEAGLE v3.1.2 resource 0 for division 1:
+         Rsrc Name : CPU
+         Impl Name : CPU-4State-Single
+         Flags: PROCESSOR_CPU PRECISION_SINGLE COMPUTATION_SYNCH EIGEN_REAL
+                SCALING_MANUAL SCALERS_RAW VECTOR_NONE THREADING_CPP         MODEL STATES: 4
+      Initializing invariable-site conditional likelihoods
+
+      Initial log likelihoods and log prior probs for run 1:
+         Chain 1 -- -13972.847587 -- 115.900041
+         Chain 2 -- -14417.082964 -- 115.900041
+         Chain 3 -- -14106.235458 -- 115.900041
+         Chain 4 -- -14376.310896 -- 115.900041
+
+      Initial log likelihoods and log prior probs for run 2:
+         Chain 1 -- -14037.204584 -- 115.900041
+         Chain 2 -- -14283.302721 -- 115.900041
+         Chain 3 -- -14864.057049 -- 115.900041
+         Chain 4 -- -14256.217420 -- 115.900041
+
+
+      Using a relative burnin of 25.0 % for diagnostics
+
+      Chain results (10000000 generations requested):
+
+          0 -- [-13972.848] (-14417.083) (-14106.235) (-14376.311) * [-14037.205] (-14283.303) (-14864.057) (-14256.217) 
+
+      Average standard deviation of split frequencies: 0.118203
+
+      10000 -- [-6884.556] (-6885.816) (-6889.417) (-6906.351) * (-6885.888) (-6890.895) [-6883.827] (-6890.555) -- 2:29:51
+
+      Average standard deviation of split frequencies: 0.063178
+
+
+      Average standard deviation of split frequencies: 0.055376
+
+      20000 -- (-6890.553) [-6882.486] (-6899.527) (-6902.799) * (-6912.955) (-6889.008) (-6911.758) [-6892.728] -- 2:21:23
+
+      Average standard deviation of split frequencies: 0.067273
+
+
+      Average standard deviation of split frequencies: 0.055611
+
+      30000 -- (-6890.546) (-6891.646) [-6883.483] (-6896.707) * (-6901.269) [-6883.649] (-6886.345) (-6876.513) -- 2:18:28
+
+      Average standard deviation of split frequencies: 0.048305
+
+
+      Average standard deviation of split frequencies: 0.046659
+
+      40000 -- [-6884.020] (-6887.186) (-6914.998) (-6895.874) * (-6880.509) [-6884.450] (-6915.680) (-6885.900) -- 2:21:06
+
+      Average standard deviation of split frequencies: 0.043447
+
+
+      Average standard deviation of split frequencies: 0.041095
+
+      50000 -- (-6918.383) (-6913.547) [-6884.672] (-6895.170) * [-6887.848] (-6882.090) (-6877.930) (-6912.096) -- 2:19:18
+
+      Average standard deviation of split frequencies: 0.037498
+
+
+      Average standard deviation of split frequencies: 0.034063
+
+      60000 -- (-6904.432) [-6893.151] (-6899.508) (-6886.777) * [-6887.942] (-6880.835) (-6898.722) (-6900.863) -- 2:20:49
+
+      Average standard deviation of split frequencies: 0.033853
+
+
+      Average standard deviation of split frequencies: 0.031659
+
+      70000 -- (-6898.167) (-6884.581) [-6897.603] (-6883.832) * (-6890.759) (-6909.129) (-6894.382) [-6879.576] -- 2:21:51
+
+      Average standard deviation of split frequencies: 0.031869
+
+
+      Average standard deviation of split frequencies: 0.032600
+
+      80000 -- (-6897.866) (-6902.076) (-6891.129) [-6878.407] * [-6891.059] (-6899.652) (-6894.284) (-6883.247) -- 2:22:36
+
+      Average standard deviation of split frequencies: 0.031983
+
+
+      Average standard deviation of split frequencies: 0.029347
+
+      90000 -- [-6883.506] (-6903.776) (-6914.150) (-6892.071) * (-6914.490) [-6883.916] (-6901.237) (-6895.760) -- 2:23:08
+
+      Average standard deviation of split frequencies: 0.025739
+
+
+      Average standard deviation of split frequencies: 0.026228
+
+      100000 -- (-6893.595) [-6871.857] (-6882.999) (-6916.934) * (-6908.629) (-6895.721) [-6887.651] (-6887.297) -- 2:21:54
+
+      Average standard deviation of split frequencies: 0.026380
+
+
+      Average standard deviation of split frequencies: 0.026105
+
+      110000 -- [-6879.623] (-6900.642) (-6902.729) (-6898.698) * (-6898.333) (-6899.073) (-6870.649) [-6900.509] -- 2:22:21
+
+      Average standard deviation of split frequencies: 0.022382
+
+
+      Average standard deviation of split frequencies: 0.021132
+
+      120000 -- (-6897.598) (-6899.945) [-6888.597] (-6879.912) * [-6878.910] (-6896.856) (-6897.215) (-6893.936) -- 2:22:42
+
+      Average standard deviation of split frequencies: 0.020843
+
+
+      Average standard deviation of split frequencies: 0.019090
+
+      130000 -- (-6888.856) [-6891.919] (-6904.695) (-6895.470) * (-6899.258) [-6898.279] (-6914.480) (-6892.253) -- 2:22:59
+
+      Average standard deviation of split frequencies: 0.018318
+
+
+      Average standard deviation of split frequencies: 0.017698
+
+      140000 -- (-6918.709) [-6885.821] (-6888.800) (-6888.229) * (-6917.854) (-6903.661) (-6898.239) [-6889.963] -- 2:23:12
+
+      Average standard deviation of split frequencies: 0.017030
+
+
+      Average standard deviation of split frequencies: 0.016940
+
+      150000 -- (-6901.902) (-6884.574) [-6900.727] (-6890.165) * (-6888.811) [-6873.531] (-6897.401) (-6895.906) -- 2:24:28
+
+      Average standard deviation of split frequencies: 0.016930
+
+
+      Average standard deviation of split frequencies: 0.016476
+
+      160000 -- (-6882.705) [-6886.687] (-6899.121) (-6912.125) * (-6889.563) (-6891.642) (-6909.984) [-6887.183] -- 2:24:31
+
+      Average standard deviation of split frequencies: 0.018306
+
+
+      Average standard deviation of split frequencies: 0.017175
+
+      170000 -- (-6911.373) (-6886.265) [-6873.353] (-6896.718) * (-6892.090) (-6886.524) (-6901.418) [-6888.928] -- 2:24:33
+
+      Average standard deviation of split frequencies: 0.017699
+
+
+      Average standard deviation of split frequencies: 0.014764
+
+      180000 -- (-6890.094) [-6884.525] (-6918.418) (-6892.752) * (-6888.896) (-6894.238) (-6895.234) [-6887.269] -- 2:24:34
+
+      Average standard deviation of split frequencies: 0.014520
+
+
+      Average standard deviation of split frequencies: 0.014057
+
+      190000 -- (-6891.875) (-6894.238) [-6886.591] (-6908.464) * (-6923.486) [-6893.303] (-6889.030) (-6889.354) -- 2:23:42
+
+      Average standard deviation of split frequencies: 0.014252
+
+
+      Average standard deviation of split frequencies: 0.014487
+
+      200000 -- [-6886.142] (-6906.903) (-6886.011) (-6897.528) * (-6904.094) (-6911.100) (-6898.899) [-6880.678] -- 2:23:44
+
+      Average standard deviation of split frequencies: 0.013259
+
+
+      Average standard deviation of split frequencies: 0.012220
+
+      210000 -- (-6901.038) [-6888.552] (-6910.086) (-6894.780) * (-6896.149) (-6894.037) (-6913.555) [-6873.891] -- 2:23:44
+
+      Average standard deviation of split frequencies: 0.012230
+
+
+      Average standard deviation of split frequencies: 0.011885
+
+      220000 -- (-6898.762) (-6894.804) [-6889.270] (-6908.067) * (-6908.966) [-6877.017] (-6900.719) (-6900.472) -- 2:23:44
+
+      Average standard deviation of split frequencies: 0.012933
+
+
+      Average standard deviation of split frequencies: 0.012825
+
+      230000 -- (-6893.860) [-6868.436] (-6909.814) (-6901.759) * (-6898.467) (-6896.890) (-6895.291) [-6879.549] -- 2:23:43
+
+      Average standard deviation of split frequencies: 0.013513
+
+
+      Average standard deviation of split frequencies: 0.014421
+
+      240000 -- (-6886.875) (-6908.393) [-6886.382] (-6892.249) * (-6906.083) (-6885.724) [-6873.759] (-6893.995) -- 2:23:41
+
+      Average standard deviation of split frequencies: 0.014293
+
+
+      Average standard deviation of split frequencies: 0.013797
+
+      250000 -- (-6909.968) [-6892.117] (-6889.518) (-6914.104) * (-6878.789) (-6906.409) (-6883.081) [-6879.089] -- 2:23:00
+
+      Average standard deviation of split frequencies: 0.013658
+
+
+      Average standard deviation of split frequencies: 0.012335
+
+      260000 -- (-6891.384) (-6900.150) [-6882.065] (-6908.061) * (-6889.774) [-6890.416] (-6882.601) (-6895.886) -- 2:22:58
+
+      Average standard deviation of split frequencies: 0.012431
+
+
+      Average standard deviation of split frequencies: 0.011799
+
+      270000 -- (-6904.466) [-6893.548] (-6904.353) (-6889.843) * (-6883.243) [-6893.425] (-6892.234) (-6881.579) -- 2:22:20
+
+      Average standard deviation of split frequencies: 0.011526
+
+
+      Average standard deviation of split frequencies: 0.011236
+
+      280000 -- [-6889.521] (-6899.009) (-6887.597) (-6911.704) * (-6899.737) [-6884.643] (-6889.699) (-6885.587) -- 2:22:19
+
+      Average standard deviation of split frequencies: 0.011852
+
+
+      Average standard deviation of split frequencies: 0.012594
+
+      290000 -- (-6893.334) (-6910.532) [-6887.299] (-6924.546) * [-6882.756] (-6886.824) (-6903.705) (-6926.615) -- 2:22:18
+
+      Average standard deviation of split frequencies: 0.012797
+
+
+      Average standard deviation of split frequencies: 0.011575
+
+      300000 -- (-6899.204) (-6893.579) [-6893.595] (-6899.518) * [-6895.040] (-6883.883) (-6902.468) (-6905.258) -- 2:22:16
+
+      Average standard deviation of split frequencies: 0.011142
+
+
+      Average standard deviation of split frequencies: 0.011210
+
+      310000 -- (-6903.804) (-6884.012) (-6891.230) [-6878.363] * (-6898.683) (-6900.729) (-6897.494) [-6874.494] -- 2:22:13
+
+      Average standard deviation of split frequencies: 0.010576
+
+
+      Average standard deviation of split frequencies: 0.010297
+
+      320000 -- [-6894.463] (-6892.445) (-6893.526) (-6898.955) * (-6918.544) (-6894.784) [-6898.584] (-6899.878) -- 2:21:40
+
+      Average standard deviation of split frequencies: 0.010448
+
+
+      Average standard deviation of split frequencies: 0.010278
+
+      330000 -- (-6907.965) (-6881.313) [-6890.155] (-6892.824) * (-6905.605) [-6893.488] (-6889.227) (-6891.903) -- 2:21:37
+
+      Average standard deviation of split frequencies: 0.010389
+
+
+      Average standard deviation of split frequencies: 0.010505
+
+      340000 -- (-6909.422) (-6893.096) [-6875.772] (-6883.455) * (-6914.835) (-6882.266) (-6906.869) [-6890.591] -- 2:21:35
+
+      Average standard deviation of split frequencies: 0.010712
+
+
+      Average standard deviation of split frequencies: 0.010215
+
+      350000 -- (-6921.106) (-6893.545) (-6898.936) [-6893.831] * (-6914.821) [-6887.225] (-6914.882) (-6885.930) -- 2:21:04
+
+      Average standard deviation of split frequencies: 0.010812
+
+
+      Average standard deviation of split frequencies: 0.010498
+
+      360000 -- (-6902.398) (-6894.086) (-6900.771) [-6882.066] * (-6898.781) [-6882.319] (-6883.187) (-6886.669) -- 2:21:01
+
+      Average standard deviation of split frequencies: 0.011678
+
+
+      Average standard deviation of split frequencies: 0.010959
+
+      370000 -- (-6900.802) (-6905.393) [-6888.021] (-6893.600) * (-6931.475) (-6897.558) [-6889.343] (-6899.364) -- 2:20:32
+
+      Average standard deviation of split frequencies: 0.011375
+
+
+      Average standard deviation of split frequencies: 0.011224
+
+      380000 -- (-6904.964) (-6921.293) [-6889.564] (-6895.857) * (-6903.878) (-6900.076) [-6878.840] (-6898.195) -- 2:20:30
+
+      Average standard deviation of split frequencies: 0.011126
+
+
+      Average standard deviation of split frequencies: 0.011292
+
+      390000 -- [-6880.984] (-6895.126) (-6886.841) (-6894.295) * (-6905.138) [-6890.971] (-6913.151) (-6885.738) -- 2:20:27
+
+      Average standard deviation of split frequencies: 0.011586
+
+
+      Average standard deviation of split frequencies: 0.012048
+
+      400000 -- (-6899.273) (-6891.803) [-6879.180] (-6885.183) * (-6890.795) [-6883.501] (-6915.328) (-6896.696) -- 2:20:00
+
+      Average standard deviation of split frequencies: 0.011259
+
+
+      Average standard deviation of split frequencies: 0.011647
+
+      410000 -- (-6890.710) (-6894.293) [-6894.152] (-6901.471) * (-6930.496) [-6878.061] (-6885.115) (-6906.496) -- 2:19:57
+
+      Average standard deviation of split frequencies: 0.011387
+
+
+      Average standard deviation of split frequencies: 0.011062
+
+      420000 -- (-6888.029) (-6903.135) [-6881.793] (-6903.315) * [-6875.376] (-6887.572) (-6900.275) (-6882.280) -- 2:19:53
+
+      Average standard deviation of split frequencies: 0.010656
+
+
+      Average standard deviation of split frequencies: 0.010917
+
+      430000 -- (-6895.818) (-6923.522) [-6874.061] (-6881.085) * (-6899.908) (-6908.723) (-6892.400) [-6868.285] -- 2:19:28
+
+      Average standard deviation of split frequencies: 0.010756
+
+
+      Average standard deviation of split frequencies: 0.010452
+
+      440000 -- [-6892.452] (-6896.694) (-6914.402) (-6894.610) * [-6885.578] (-6901.931) (-6889.509) (-6898.638) -- 2:19:25
+
+      Average standard deviation of split frequencies: 0.010325
+
+
+      Average standard deviation of split frequencies: 0.010755
+
+      450000 -- (-6897.143) (-6882.784) (-6888.510) [-6883.606] * [-6880.973] (-6896.020) (-6885.971) (-6906.372) -- 2:19:21
+
+      Average standard deviation of split frequencies: 0.010678
+
+
+      Average standard deviation of split frequencies: 0.010436
+
+      460000 -- (-6886.207) [-6903.772] (-6908.087) (-6908.408) * (-6902.582) (-6886.136) [-6880.050] (-6882.622) -- 2:19:17
+
+      Average standard deviation of split frequencies: 0.010243
+
+
+      Average standard deviation of split frequencies: 0.010126
+
+      470000 -- [-6886.434] (-6888.728) (-6900.026) (-6893.427) * (-6914.069) [-6887.294] (-6921.818) (-6882.429) -- 2:18:53
+
+      Average standard deviation of split frequencies: 0.010199
+
+
+      Average standard deviation of split frequencies: 0.010276
+
+      480000 -- (-6911.152) (-6883.302) [-6875.972] (-6891.818) * (-6916.455) (-6899.995) (-6890.010) [-6894.408] -- 2:18:50
+
+      Average standard deviation of split frequencies: 0.010255
+
+
+      Average standard deviation of split frequencies: 0.010347
+
+      490000 -- [-6879.955] (-6909.083) (-6913.237) (-6900.389) * (-6886.111) (-6890.449) [-6878.925] (-6883.881) -- 2:18:26
+
+      Average standard deviation of split frequencies: 0.010348
+
+
+      Average standard deviation of split frequencies: 0.010242
+
+      500000 -- (-6900.666) [-6885.427] (-6904.984) (-6894.659) * (-6891.690) (-6908.027) (-6898.187) [-6899.903] -- 2:18:23
+
+      Average standard deviation of split frequencies: 0.010266
+
+
+      Average standard deviation of split frequencies: 0.010180
+
+      510000 -- (-6905.187) (-6876.376) (-6894.841) [-6885.249] * (-6879.024) (-6891.105) (-6924.025) [-6877.971] -- 2:18:00
+
+      Average standard deviation of split frequencies: 0.010247
+
+
+      Average standard deviation of split frequencies: 0.010232
+
+      520000 -- (-6898.232) [-6883.496] (-6909.769) (-6895.329) * (-6897.724) (-6893.719) (-6900.398) [-6889.218] -- 2:17:56
+
+      Average standard deviation of split frequencies: 0.009968
+
+      Analysis stopped because convergence diagnostic hit stop value.
+
+      Analysis completed in 7 mins 34 seconds
+      Analysis used 449.50 seconds of CPU time
+      Likelihood of best state for "cold" chain of run 1 was -6858.09
+      Likelihood of best state for "cold" chain of run 2 was -6858.80
+
+      Acceptance rates for the moves in the "cold" chain of run 1:
+         With prob.   (last 1000)   chain accepted proposals by move
+            27.4 %     ( 26 %)     Dirichlet(Revmat)
+            51.5 %     ( 53 %)     Slider(Revmat)
+            10.8 %     ( 12 %)     Dirichlet(Pi)
+            22.0 %     ( 22 %)     Slider(Pi)
+            61.8 %     ( 60 %)     Multiplier(Alpha)
+            77.5 %     ( 79 %)     Slider(Pinvar)
+            21.7 %     ( 22 %)     ExtSPR(Tau,V)
+            15.2 %     ( 16 %)     ExtTBR(Tau,V)
+            28.0 %     ( 28 %)     NNI(Tau,V)
+            30.1 %     ( 30 %)     ParsSPR(Tau,V)
+            35.6 %     ( 35 %)     ParsTBR(Tau,V)
+            43.8 %     ( 24 %)     Multiplier(V)
+            37.3 %     ( 38 %)     Nodeslider(V)
+            14.0 %     ( 15 %)     TLMultiplier(V)
+
+      Acceptance rates for the moves in the "cold" chain of run 2:
+         With prob.   (last 1000)   chain accepted proposals by move
+            27.6 %     ( 30 %)     Dirichlet(Revmat)
+            50.2 %     ( 52 %)     Slider(Revmat)
+            11.0 %     ( 10 %)     Dirichlet(Pi)
+            22.0 %     ( 24 %)     Slider(Pi)
+            61.8 %     ( 63 %)     Multiplier(Alpha)
+            77.9 %     ( 75 %)     Slider(Pinvar)
+            21.8 %     ( 22 %)     ExtSPR(Tau,V)
+            15.0 %     ( 16 %)     ExtTBR(Tau,V)
+            28.0 %     ( 28 %)     NNI(Tau,V)
+            30.3 %     ( 30 %)     ParsSPR(Tau,V)
+            36.0 %     ( 35 %)     ParsTBR(Tau,V)
+            44.1 %     ( 22 %)     Multiplier(V)
+            37.0 %     ( 39 %)     Nodeslider(V)
+            13.8 %     ( 17 %)     TLMultiplier(V)
+
+      Chain swap information for run 1:
+
+                  1      2      3      4 
+           ------------------------------
+         1 |          0.52   0.23   0.08 
+         2 |  86841          0.56   0.26 
+         3 |  86637  86481          0.58 
+         4 |  86679  86043  87319        
+
+      Chain swap information for run 2:
+
+                  1      2      3      4 
+           ------------------------------
+         1 |          0.52   0.22   0.07 
+         2 |  87010          0.55   0.26 
+         3 |  86667  86506          0.59 
+         4 |  86429  86630  86758        
+
+      Upper diagonal: Proportion of successful state exchanges between chains
+      Lower diagonal: Number of attempted state exchanges between chains
+
+      Chain information:
+
+        ID -- Heat 
+       -----------
+         1 -- 1.00  (cold chain)
+         2 -- 0.91 
+         3 -- 0.83 
+         4 -- 0.77 
+
+      Heat = 1 / (1 + T * (ID - 1))
+         (where T = 0.10 is the temperature and ID is the chain number)
+
+      Setting burnin fraction to 0.25
+      Summarizing parameters in files segment2_PB1.run1.p and segment2_PB1.run2.p
+      Writing summary statistics to file segment2_PB1.pstat
+      Using relative burnin ('relburnin=yes'), discarding the first 25 % of samples
+
+      Below are rough plots of the generation (x-axis) versus the log   
+      probability of observing the data (y-axis). You can use these     
+      graphs to determine what the burn in for your analysis should be. 
+      When the log probability starts to plateau you may be at station- 
+      arity. Sample trees and parameters after the log probability      
+      plateaus. Of course, this is not a guarantee that you are at sta- 
+      tionarity. Also examine the convergence diagnostics provided by   
+      the 'sump' and 'sumt' commands for all the parameters in your     
+      model. Remember that the burn in is the number of samples to dis- 
+      card. There are a total of ngen / samplefreq samples taken during 
+      a MCMC analysis.                                                  
+
+      Overlay plot for both runs:
+      (1 = Run number 1; 2 = Run number 2; * = Both runs)
+
+      +------------------------------------------------------------+ -6878.10
+      |               1                12                       2  |
+      |      1             1                                       |
+      |                            1             1                 |
+      |     1     1 22             2         2 12             1    |
+      |  1   2 2 1           2 22     *       1         2        2 |
+      | 1 2     1 2    2                             2   2 1   1   |
+      |    *  2  2                *          12 1  *1       *      |
+      |   1    1   211  12    1 1      2  112        1  1  2 2  1 1|
+      |  2            2                   2       2 2 2            |
+      |     2           2   *       1    1       21          1   12|
+      |*2     1    1   1   2 12         12             2           |
+      |         2        1       *                        1   22   |
+      |                   *                               2        |
+      |                        1     2     21         11           |
+      |                             21         2         1         |
+      +------+-----+-----+-----+-----+-----+-----+-----+-----+-----+ -6892.75
+      ^                                                            ^
+      130000                                                       520000
+
+
+      Estimated marginal likelihoods for runs sampled in files
+         "segment2_PB1.run1.p" and "segment2_PB1.run2.p":
+         (Use the harmonic mean for Bayes factor comparisons of models)
+
+         (Values are saved to the file segment2_PB1.lstat)
+
+      Run   Arithmetic mean   Harmonic mean
+      --------------------------------------
+        1      -6871.81         -6901.25
+        2      -6870.23         -6901.52
+      --------------------------------------
+      TOTAL    -6870.74         -6901.39
+      --------------------------------------
+
+
+      Model parameter summaries over the runs sampled in files
+         "segment2_PB1.run1.p" and "segment2_PB1.run2.p":
+         Summaries are based on a total of 782 samples from 2 runs.
+         Each run produced 521 samples of which 391 samples were included.
+         Parameter summaries saved to file "segment2_PB1.pstat".
+
+                                            95% HPD Interval
+                                          --------------------
+      Parameter      Mean      Variance     Lower       Upper       Median    min ESS*  avg ESS    PSRF+ 
+      --------------------------------------------------------------------------------------------------
+      TL          0.231242    0.000154    0.205963    0.255529    0.230488    243.57    317.29    0.999
+      r(A<->C)    0.055703    0.000087    0.040427    0.076391    0.054639    306.06    342.70    1.004
+      r(A<->G)    0.363804    0.000630    0.315358    0.411791    0.363423    231.24    261.47    1.000
+      r(A<->T)    0.021475    0.000034    0.010377    0.034033    0.021139    317.87    354.44    1.008
+      r(C<->G)    0.002783    0.000008    0.000001    0.008419    0.001914    296.18    320.30    0.999
+      r(C<->T)    0.522792    0.000745    0.473534    0.578626    0.523517    241.95    259.33    1.004
+      r(G<->T)    0.033444    0.000079    0.017269    0.049421    0.032307    239.52    249.41    0.999
+      pi(A)       0.361294    0.000096    0.341496    0.380319    0.361352    314.16    328.94    0.999
+      pi(C)       0.192713    0.000061    0.178223    0.209399    0.192677    256.52    262.00    0.999
+      pi(G)       0.221477    0.000063    0.205782    0.236523    0.221782    316.63    340.73    0.999
+      pi(T)       0.224517    0.000065    0.206631    0.239631    0.224330    239.72    257.72    0.999
+      alpha       1.001917    0.535516    0.183296    2.491769    0.800948     92.05     92.12    0.999
+      pinvar      0.368652    0.025101    0.055144    0.605672    0.398304     55.47     56.57    0.999
+      --------------------------------------------------------------------------------------------------
+      * Convergence diagnostic (ESS = Estimated Sample Size); min and avg values
+        correspond to minimal and average ESS among runs. 
+        ESS value below 100 may indicate that the parameter is undersampled. 
+      + Convergence diagnostic (PSRF = Potential Scale Reduction Factor; Gelman
+        and Rubin, 1992) should approach 1.0 as runs converge.
+
+
+   Setting burnin fraction to 0.25
+   Setting sumt contype to Halfcompat
+   Summarizing trees in files "segment2_PB1.run1.t" and "segment2_PB1.run2.t"
+   Using relative burnin ('relburnin=yes'), discarding the first 25 % of sampled trees
+   Writing statistics to files segment2_PB1.<parts|tstat|vstat|trprobs|con>
+   Examining first file ...
+   Found one tree block in file "segment2_PB1.run1.t" with 521 trees in last block
+   Expecting the same number of trees in the last tree block of all files
+
+   Tree reading status:
+
+   0      10      20      30      40      50      60      70      80      90     100
+   v-------v-------v-------v-------v-------v-------v-------v-------v-------v-------v
+   *********************************************************************************
+
+   Read a total of 1042 trees in 2 files (sampling 782 of them)
+      (Each file contained 521 trees of which 391 were sampled)
+                                                                                   
+   General explanation:                                                          
+                                                                                   
+   In an unrooted tree, a taxon bipartition (split) is specified by removing a   
+   branch, thereby dividing the species into those to the left and those to the  
+   right of the branch. Here, taxa to one side of the removed branch are denoted 
+   '.' and those to the other side are denoted '*'. Specifically, the '.' symbol 
+   is used for the taxa on the same side as the outgroup.                        
+                                                                                   
+   In a rooted or clock tree, the tree is rooted using the model and not by      
+   reference to an outgroup. Each bipartition therefore corresponds to a clade,  
+   that is, a group that includes all the descendants of a particular branch in  
+   the tree.  Taxa that are included in each clade are denoted using '*', and    
+   taxa that are not included are denoted using the '.' symbol.                  
+                                                                                   
+   The output first includes a key to all the bipartitions with frequency larger 
+   or equal to (Minpartfreq) in at least one run. Minpartfreq is a parameter to  
+   sumt command and currently it is set to 0.10.  This is followed by a table  
+   with statistics for the informative bipartitions (those including at least    
+   two taxa), sorted from highest to lowest probability. For each bipartition,   
+   the table gives the number of times the partition or split was observed in all
+   runs (#obs) and the posterior probability of the bipartition (Probab.), which 
+   is the same as the split frequency. If several runs are summarized, this is   
+   followed by the minimum split frequency (Min(s)), the maximum frequency       
+   (Max(s)), and the standard deviation of frequencies (Stddev(s)) across runs.  
+   The latter value should approach 0 for all bipartitions as MCMC runs converge.
+                                                                                   
+   This is followed by a table summarizing branch lengths, node heights (if a    
+   clock model was used) and relaxed clock parameters (if a relaxed clock model  
+   was used). The mean, variance, and 95 % credible interval are given for each 
+   of these parameters. If several runs are summarized, the potential scale      
+   reduction factor (PSRF) is also given; it should approach 1 as runs converge. 
+   Node heights will take calibration points into account, if such points were   
+   used in the analysis.                                                         
+                                                                                 
+   Note that Stddev may be unreliable if the partition is not present in all     
+   runs (the last column indicates the number of runs that sampled the partition 
+   if more than one run is summarized). The PSRF is not calculated at all if     
+   the partition is not present in all runs.The PSRF is also sensitive to small  
+   sample sizes and it should only be considered a rough guide to convergence    
+   since some of the assumptions allowing one to interpret it as a true potential
+   scale reduction factor are violated in MrBayes.                               
+                                                                                 
+   List of taxa in bipartitions:                                                 
+                                                                                   
+      1 -- A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03
+      2 -- A_BAGE_LACENRS_294_2011_2011_06_16
+      3 -- A_BRISBANE_E1_2007_2007_02_12
+      4 -- A_CALIFORNIA_NHRC0010_2005_2005_02_08
+      5 -- A_GEORGIA_NHRC0001_2002_2002_02_02
+      6 -- A_HANOI_HN3069_2004_2004_01_18
+      7 -- A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20
+      8 -- A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15
+      9 -- A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20
+     10 -- A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18
+     11 -- A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30
+     12 -- A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19
+     13 -- A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11
+     14 -- A_IZMIR_7_2020_2020_02_03
+     15 -- A_KENYA_W143_2021_2021_10_14
+     16 -- A_KHANHHOA_KH363_2008_2008_09_23
+     17 -- A_MALAYSIA_18128_2001_2001_02_15
+     18 -- A_MALAYSIA_23606_2002_2002_11_18
+     19 -- A_MEXICO_DIF2112_2005_2005_01_11
+     20 -- A_MEXICO_DIF2662_2003_2003_12_15
+     21 -- A_MEXICO_INDRE2362_2007_2007_01_05
+     22 -- A_MEXICO_INDRE29_2006_2006_01_16
+     23 -- A_MEXICO_INDRE499_2008_2008_01_02
+     24 -- A_MEXICO_JAL25206_2009_2009_05_22
+     25 -- A_MEXICO_VER58_2012_2012_01_17
+     26 -- A_MISSOURI_NHRC0001_2000_2000_02_07
+     27 -- A_MUWRP_UGANDA_566_2015_2015_08_03
+     28 -- A_MUWRP_UGANDA_579_2016_2016_08_31
+     29 -- A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10
+     30 -- A_NETHERLANDS_118_2001_2001_03_14
+     31 -- A_NETHERLANDS_3_2000_2000_01_06
+     32 -- A_NEW_YORK_CITY_PV00109_2017_2017_02_18
+     33 -- A_NEW_YORK_1039_2006_2006_03_12
+     34 -- A_NEW_YORK_392_2004_2004_12_21
+     35 -- A_NICARAGUA_11177_04AV1_2019_2019_10_07
+     36 -- A_PELOTAS_LACENRS_1787_2015_2015_07_16
+     37 -- A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22
+     38 -- A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11
+     39 -- A_QINGHAI_178_2010_2010_03_15
+     40 -- A_SANTIAGO_PUC_MVL_012_2018_2018_02_27
+     41 -- A_SANTIAGO_PUC_MVL_188_2017_2017_06_27
+     42 -- A_SINGAPORE_C2009_496_2009_2009_06_30
+     43 -- A_SINGAPORE_C2010_241_2010_2010_03_29
+     44 -- A_SINGAPORE_C2011_825_2011_2011_10_28
+     45 -- A_SINGAPORE_G2_26_1_2014_2014_03_06
+     46 -- A_SINGAPORE_G2_8_1_2013_2013_12_09
+     47 -- A_SINGAPORE_NHRC0003_2003_2003_09_30
+     48 -- A_SINGAPORE_S2012_181_2012_2012_03_06
+     49 -- A_UPPSALA_MG25_2023_2023_12_18
+     50 -- A_USA_PV01188_2018_2018_02_12
+     51 -- A_USA_PV03117_2019_2019_02_19
+     52 -- A_USA_PV06128_2020_2020_01_20
+
+   Key to taxon bipartitions (saved to file "segment2_PB1.parts"):
+
+    ID -- Partition
+   -----------------------------------------------------------
+     1 -- .***************************************************
+     2 -- .*..................................................
+     3 -- ..*.................................................
+     4 -- ...*................................................
+     5 -- ....*...............................................
+     6 -- .....*..............................................
+     7 -- ......*.............................................
+     8 -- .......*............................................
+     9 -- ........*...........................................
+    10 -- .........*..........................................
+    11 -- ..........*.........................................
+    12 -- ...........*........................................
+    13 -- ............*.......................................
+    14 -- .............*......................................
+    15 -- ..............*.....................................
+    16 -- ...............*....................................
+    17 -- ................*...................................
+    18 -- .................*..................................
+    19 -- ..................*.................................
+    20 -- ...................*................................
+    21 -- ....................*...............................
+    22 -- .....................*..............................
+    23 -- ......................*.............................
+    24 -- .......................*............................
+    25 -- ........................*...........................
+    26 -- .........................*..........................
+    27 -- ..........................*.........................
+    28 -- ...........................*........................
+    29 -- ............................*.......................
+    30 -- .............................*......................
+    31 -- ..............................*.....................
+    32 -- ...............................*....................
+    33 -- ................................*...................
+    34 -- .................................*..................
+    35 -- ..................................*.................
+    36 -- ...................................*................
+    37 -- ....................................*...............
+    38 -- .....................................*..............
+    39 -- ......................................*.............
+    40 -- .......................................*............
+    41 -- ........................................*...........
+    42 -- .........................................*..........
+    43 -- ..........................................*.........
+    44 -- ...........................................*........
+    45 -- ............................................*.......
+    46 -- .............................................*......
+    47 -- ..............................................*.....
+    48 -- ...............................................*....
+    49 -- ................................................*...
+    50 -- .................................................*..
+    51 -- ..................................................*.
+    52 -- ...................................................*
+    53 -- .......*....***....................................*
+    54 -- ..........*.................*.......................
+    55 -- .....................................*......*.......
+    56 -- .*****.........***********...**.**....*..***..*.....
+    57 -- ......*********.............*..*..*.............*..*
+    58 -- ......*********.............*..*..*.*..**.......****
+    59 -- ......*.***.................*.......................
+    60 -- ....*..............*.........*......................
+    61 -- ..........................**........................
+    62 -- ...*.............................*..................
+    63 -- ....*..............*................................
+    64 -- .*......................*.................**........
+    65 -- ...***..........****.**..*...**.**............*.....
+    66 -- ..****..........****.***.*...**.**............*.....
+    67 -- ...***..........**.*.....*...**..*............*.....
+    68 -- .......*....*.......................................
+    69 -- ...*.*...........................*............*.....
+    70 -- ....................*....................*..........
+    71 -- ......*.****................*.....*.............*...
+    72 -- .*****.........***********...**.**...**..****.*.....
+    73 -- ....*...........*..*.....*...**.....................
+    74 -- ......*.***.................*...................*...
+    75 -- ......*.****................*...................*...
+    76 -- .......*....**.....................................*
+    77 -- .......................................*.........*..
+    78 -- ...***..........*..*.....*...**..*............*.....
+    79 -- ....................................*..**........**.
+    80 -- ......*********.............*..*..***..**....*..****
+    81 -- .*......................*..................*........
+    82 -- ......*********.............*.....*.............*..*
+    83 -- ..****.........*********.*...**.**....*..*....*.....
+    84 -- ......*...*.................*.......................
+    85 -- ..................*...*.............................
+    86 -- .*************************..************************
+    87 -- ...............*......................*.............
+    88 -- ...***..........****.**..*...**..*............*.....
+    89 -- ................*........*....*.....................
+    90 -- ......*********.............*..*..*.*..**....*..****
+    91 -- .....*........................................*.....
+    92 -- ..*....................*............................
+    93 -- .*****.........***********...**.**...**..****.**....
+    94 -- .......*....**......................................
+    95 -- ...................................*.........*......
+    96 -- ........................*..................*........
+    97 -- .*......................*...........................
+    98 -- ..****..........****.**..*...**.**............*.....
+    99 -- .......*....*......................................*
+   100 -- ...*.............................*............*.....
+   101 -- .*.........................................*........
+   102 -- .............*.....................................*
+   103 -- ......*.*.*.................*.......................
+   104 -- ........**..........................................
+   105 -- ...*.*...........................*..................
+   106 -- ...............*....*.................*..*..........
+   107 -- ......*..**.................*.......................
+   108 -- ...***..........****.***.*...**.**............*.....
+   109 -- ......*********.............*..*..***..**....*.*****
+   110 -- ..****..........********.*...**.**.......*....*.....
+   111 -- ..................*..**.............................
+   112 -- ......*********.............*..*..***..**.......****
+   113 -- ...***..........****..*..*...**..*............*.....
+   114 -- .........................*....*.....................
+   115 -- ................*........*..........................
+   116 -- .*************************..*******************.****
+   117 -- ................*.............*.....................
+   118 -- ..****.........*****.***.*...**.**....*.......*.....
+   119 -- ...***..........**.*.*...*...**..*............*.....
+   120 -- .......................................**........**.
+   121 -- ....................................*..*.........**.
+   122 -- ....................................*.............*.
+   123 -- .......................................*.........**.
+   124 -- ....................................*..**........*..
+   125 -- .......................................**........*..
+   126 -- ....................................*...*...........
+   127 -- ........................................*.........*.
+   128 -- ....................................*...*.........*.
+   129 -- ....................................*..*.........*..
+   130 -- ......*********...........***..*..***..**....*..****
+   131 -- ....*..............*.........**.....................
+   132 -- ....*...........*..*.........**.....................
+   133 -- ....*...........*..*.....*...*......................
+   134 -- ....*...........*..*.........*......................
+   135 -- ....*..............*.....*...**.....................
+   136 -- .....................*..........*...................
+   -----------------------------------------------------------
+
+   Summary statistics for informative taxon bipartitions
+      (saved to file "segment2_PB1.tstat"):
+
+    ID   #obs    Probab.     Sd(s)+      Min(s)      Max(s)   Nruns 
+   -----------------------------------------------------------------
+    53   782    1.000000    0.000000    1.000000    1.000000    2
+    54   782    1.000000    0.000000    1.000000    1.000000    2
+    55   782    1.000000    0.000000    1.000000    1.000000    2
+    56   782    1.000000    0.000000    1.000000    1.000000    2
+    57   782    1.000000    0.000000    1.000000    1.000000    2
+    58   782    1.000000    0.000000    1.000000    1.000000    2
+    59   782    1.000000    0.000000    1.000000    1.000000    2
+    60   782    1.000000    0.000000    1.000000    1.000000    2
+    61   782    1.000000    0.000000    1.000000    1.000000    2
+    62   782    1.000000    0.000000    1.000000    1.000000    2
+    63   782    1.000000    0.000000    1.000000    1.000000    2
+    64   782    1.000000    0.000000    1.000000    1.000000    2
+    65   782    1.000000    0.000000    1.000000    1.000000    2
+    66   782    1.000000    0.000000    1.000000    1.000000    2
+    67   782    1.000000    0.000000    1.000000    1.000000    2
+    68   782    1.000000    0.000000    1.000000    1.000000    2
+    69   782    1.000000    0.000000    1.000000    1.000000    2
+    70   782    1.000000    0.000000    1.000000    1.000000    2
+    71   782    1.000000    0.000000    1.000000    1.000000    2
+    72   782    1.000000    0.000000    1.000000    1.000000    2
+    73   782    1.000000    0.000000    1.000000    1.000000    2
+    74   782    1.000000    0.000000    1.000000    1.000000    2
+    75   782    1.000000    0.000000    1.000000    1.000000    2
+    76   782    1.000000    0.000000    1.000000    1.000000    2
+    77   782    1.000000    0.000000    1.000000    1.000000    2
+    78   781    0.998721    0.001808    0.997442    1.000000    2
+    79   781    0.998721    0.001808    0.997442    1.000000    2
+    80   780    0.997442    0.003617    0.994885    1.000000    2
+    81   780    0.997442    0.000000    0.997442    0.997442    2
+    82   778    0.994885    0.003617    0.992327    0.997442    2
+    83   752    0.961637    0.021701    0.946292    0.976982    2
+    84   681    0.870844    0.009042    0.864450    0.877238    2
+    85   664    0.849105    0.014468    0.838875    0.859335    2
+    86   661    0.845269    0.001808    0.843990    0.846547    2
+    87   591    0.755754    0.012659    0.746803    0.764706    2
+    88   578    0.739130    0.018085    0.726343    0.751918    2
+    89   441    0.563939    0.001808    0.562660    0.565217    2
+    90   292    0.373402    0.010851    0.365729    0.381074    2
+    91   278    0.355499    0.028935    0.335038    0.375959    2
+    92   277    0.354220    0.009042    0.347826    0.360614    2
+    93   269    0.343990    0.037978    0.317136    0.370844    2
+    94   266    0.340153    0.032552    0.317136    0.363171    2
+    95   266    0.340153    0.007234    0.335038    0.345269    2
+    96   263    0.336317    0.027127    0.317136    0.355499    2
+    97   263    0.336317    0.009042    0.329923    0.342711    2
+    98   262    0.335038    0.014468    0.324808    0.345269    2
+    99   261    0.333760    0.034361    0.309463    0.358056    2
+   100   259    0.331202    0.005425    0.327366    0.335038    2
+   101   256    0.327366    0.018085    0.314578    0.340153    2
+   102   255    0.326087    0.001808    0.324808    0.327366    2
+   103   250    0.319693    0.000000    0.319693    0.319693    2
+   104   245    0.313299    0.027127    0.294118    0.332481    2
+   105   245    0.313299    0.023510    0.296675    0.329923    2
+   106   244    0.312020    0.010851    0.304348    0.319693    2
+   107   244    0.312020    0.007234    0.306905    0.317136    2
+   108   243    0.310742    0.023510    0.294118    0.327366    2
+   109   240    0.306905    0.010851    0.299233    0.314578    2
+   110   226    0.289003    0.014468    0.278772    0.299233    2
+   111   225    0.287724    0.034361    0.263427    0.312020    2
+   112   224    0.286445    0.003617    0.283887    0.289003    2
+   113   213    0.272379    0.034361    0.248082    0.296675    2
+   114   213    0.272379    0.037978    0.245524    0.299233    2
+   115   206    0.263427    0.000000    0.263427    0.263427    2
+   116   204    0.260870    0.021701    0.245524    0.276215    2
+   117   203    0.259591    0.056062    0.219949    0.299233    2
+   118   202    0.258312    0.010851    0.250639    0.265985    2
+   119   177    0.226343    0.005425    0.222506    0.230179    2
+   120   170    0.217391    0.003617    0.214834    0.219949    2
+   121   170    0.217391    0.000000    0.217391    0.217391    2
+   122   163    0.208440    0.001808    0.207161    0.209719    2
+   123   162    0.207161    0.021701    0.191816    0.222506    2
+   124   161    0.205882    0.001808    0.204604    0.207161    2
+   125   158    0.202046    0.010851    0.194373    0.209719    2
+   126   151    0.193095    0.001808    0.191816    0.194373    2
+   127   146    0.186701    0.003617    0.184143    0.189258    2
+   128   142    0.181586    0.028935    0.161125    0.202046    2
+   129   141    0.180307    0.012659    0.171355    0.189258    2
+   130   102    0.130435    0.010851    0.122762    0.138107    2
+   131    95    0.121483    0.005425    0.117647    0.125320    2
+   132    91    0.116368    0.019893    0.102302    0.130435    2
+   133    81    0.103581    0.012659    0.094629    0.112532    2
+   134    80    0.102302    0.007234    0.097187    0.107417    2
+   135    78    0.099744    0.021701    0.084399    0.115090    2
+   136    73    0.093350    0.023510    0.076726    0.109974    2
+   -----------------------------------------------------------------
+   + Convergence diagnostic (standard deviation of split frequencies)
+     should approach 0.0 as runs converge.
+
+
+   Summary statistics for branch and node parameters
+      (saved to file "segment2_PB1.vstat"):
+
+                                            95% HPD Interval
+                                          --------------------
+   Parameter       Mean       Variance     Lower       Upper       Median     PSRF+  Nruns
+   ---------------------------------------------------------------------------------------
+   length[1]      0.003414    0.000001    0.001477    0.005781    0.003259    1.003    2
+   length[2]      0.003265    0.000001    0.001110    0.005258    0.003135    0.999    2
+   length[3]      0.002537    0.000001    0.000851    0.004331    0.002456    0.999    2
+   length[4]      0.001036    0.000000    0.000081    0.002237    0.000937    0.999    2
+   length[5]      0.001467    0.000001    0.000179    0.002788    0.001384    1.002    2
+   length[6]      0.001481    0.000001    0.000364    0.003033    0.001332    0.999    2
+   length[7]      0.002247    0.000001    0.000786    0.004073    0.002171    1.004    2
+   length[8]      0.001827    0.000001    0.000486    0.003331    0.001738    0.999    2
+   length[9]      0.001419    0.000000    0.000255    0.002734    0.001280    0.999    2
+   length[10]     0.002565    0.000001    0.001063    0.004475    0.002465    0.999    2
+   length[11]     0.002556    0.000001    0.000784    0.004220    0.002425    1.004    2
+   length[12]     0.001798    0.000001    0.000411    0.003179    0.001727    1.009    2
+   length[13]     0.000707    0.000000    0.000036    0.001695    0.000577    0.999    2
+   length[14]     0.002511    0.000001    0.000829    0.004517    0.002394    1.005    2
+   length[15]     0.007760    0.000003    0.004721    0.010770    0.007646    0.999    2
+   length[16]     0.001540    0.000001    0.000326    0.003312    0.001389    1.000    2
+   length[17]     0.003323    0.000001    0.001370    0.005395    0.003243    1.000    2
+   length[18]     0.001112    0.000000    0.000111    0.002405    0.000978    1.000    2
+   length[19]     0.002912    0.000001    0.001180    0.004919    0.002785    0.999    2
+   length[20]     0.002193    0.000001    0.000602    0.003880    0.002090    1.005    2
+   length[21]     0.000342    0.000000    0.000001    0.001040    0.000242    0.999    2
+   length[22]     0.002563    0.000001    0.000760    0.004500    0.002423    0.999    2
+   length[23]     0.001510    0.000001    0.000343    0.002990    0.001388    0.999    2
+   length[24]     0.001436    0.000001    0.000216    0.002732    0.001321    0.999    2
+   length[25]     0.004024    0.000001    0.001992    0.006485    0.003904    0.999    2
+   length[26]     0.001508    0.000001    0.000288    0.003147    0.001370    0.999    2
+   length[27]     0.000702    0.000000    0.000000    0.001765    0.000579    0.999    2
+   length[28]     0.004099    0.000002    0.001886    0.006645    0.003959    0.999    2
+   length[29]     0.001092    0.000000    0.000149    0.002354    0.000966    1.001    2
+   length[30]     0.001512    0.000001    0.000322    0.003020    0.001394    0.999    2
+   length[31]     0.004018    0.000001    0.001975    0.006525    0.003909    1.000    2
+   length[32]     0.001078    0.000000    0.000068    0.002304    0.000945    1.000    2
+   length[33]     0.003397    0.000001    0.001399    0.005549    0.003333    0.999    2
+   length[34]     0.001743    0.000001    0.000448    0.003303    0.001616    0.999    2
+   length[35]     0.006453    0.000002    0.003643    0.009308    0.006330    0.999    2
+   length[36]     0.005446    0.000002    0.003111    0.008357    0.005344    0.999    2
+   length[37]     0.001826    0.000001    0.000563    0.003632    0.001678    0.999    2
+   length[38]     0.002195    0.000001    0.000583    0.004066    0.002072    1.000    2
+   length[39]     0.009823    0.000004    0.006293    0.013748    0.009721    0.999    2
+   length[40]     0.001054    0.000000    0.000098    0.002303    0.000936    0.999    2
+   length[41]     0.004029    0.000002    0.001825    0.006466    0.003888    0.999    2
+   length[42]     0.001126    0.000000    0.000119    0.002502    0.001008    0.999    2
+   length[43]     0.000376    0.000000    0.000000    0.001109    0.000257    1.000    2
+   length[44]     0.002899    0.000001    0.001073    0.004930    0.002818    1.003    2
+   length[45]     0.001450    0.000001    0.000272    0.003072    0.001342    0.999    2
+   length[46]     0.002174    0.000001    0.000667    0.003896    0.002055    0.999    2
+   length[47]     0.000713    0.000000    0.000012    0.001643    0.000604    1.000    2
+   length[48]     0.001440    0.000001    0.000324    0.003073    0.001304    1.000    2
+   length[49]     0.004360    0.000002    0.001851    0.006752    0.004250    1.001    2
+   length[50]     0.001081    0.000000    0.000112    0.002361    0.000963    0.999    2
+   length[51]     0.004656    0.000002    0.002431    0.007243    0.004600    1.003    2
+   length[52]     0.000699    0.000000    0.000031    0.001738    0.000595    1.001    2
+   length[53]     0.002177    0.000001    0.000647    0.004110    0.002037    1.001    2
+   length[54]     0.002637    0.000001    0.000725    0.004665    0.002515    0.999    2
+   length[55]     0.005143    0.000002    0.002682    0.008070    0.004988    0.999    2
+   length[56]     0.004533    0.000002    0.002179    0.007676    0.004372    1.000    2
+   length[57]     0.003389    0.000001    0.001448    0.005542    0.003282    0.999    2
+   length[58]     0.003266    0.000001    0.001398    0.005469    0.003141    1.004    2
+   length[59]     0.001816    0.000001    0.000357    0.003499    0.001664    1.002    2
+   length[60]     0.008734    0.000004    0.005284    0.012436    0.008544    0.999    2
+   length[61]     0.005657    0.000002    0.002814    0.008215    0.005590    0.999    2
+   length[62]     0.002854    0.000001    0.001071    0.004675    0.002729    0.999    2
+   length[63]     0.001815    0.000001    0.000380    0.003573    0.001673    1.001    2
+   length[64]     0.005481    0.000002    0.002974    0.008272    0.005407    0.999    2
+   length[65]     0.003360    0.000001    0.001418    0.005524    0.003258    1.001    2
+   length[66]     0.001786    0.000001    0.000321    0.003203    0.001709    1.001    2
+   length[67]     0.004794    0.000002    0.002504    0.007388    0.004659    0.999    2
+   length[68]     0.001787    0.000001    0.000443    0.003140    0.001689    1.002    2
+   length[69]     0.001854    0.000001    0.000451    0.003356    0.001735    1.002    2
+   length[70]     0.001780    0.000001    0.000415    0.003439    0.001632    1.005    2
+   length[71]     0.002146    0.000001    0.000545    0.004080    0.001991    0.999    2
+   length[72]     0.002559    0.000001    0.000842    0.004636    0.002439    1.000    2
+   length[73]     0.005394    0.000002    0.002666    0.008039    0.005323    1.001    2
+   length[74]     0.002943    0.000001    0.000856    0.004952    0.002803    0.999    2
+   length[75]     0.005172    0.000002    0.002841    0.008391    0.004995    0.999    2
+   length[76]     0.001834    0.000001    0.000468    0.003522    0.001717    0.999    2
+   length[77]     0.003663    0.000001    0.001636    0.006170    0.003517    1.004    2
+   length[78]     0.001468    0.000001    0.000119    0.002935    0.001338    1.000    2
+   length[79]     0.001450    0.000001    0.000139    0.002848    0.001307    0.999    2
+   length[80]     0.001364    0.000001    0.000243    0.002791    0.001277    1.007    2
+   length[81]     0.001086    0.000000    0.000100    0.002212    0.000995    1.000    2
+   length[82]     0.001112    0.000000    0.000098    0.002332    0.000988    1.000    2
+   length[83]     0.001094    0.000001    0.000061    0.002311    0.000945    1.000    2
+   length[84]     0.000736    0.000000    0.000000    0.001690    0.000616    1.007    2
+   length[85]     0.000703    0.000000    0.000009    0.001679    0.000586    1.002    2
+   length[86]     0.001029    0.000000    0.000051    0.002200    0.000899    1.006    2
+   length[87]     0.000745    0.000000    0.000007    0.001866    0.000607    0.999    2
+   length[88]     0.000698    0.000000    0.000011    0.001622    0.000578    1.001    2
+   length[89]     0.000718    0.000000    0.000000    0.001858    0.000583    0.998    2
+   length[90]     0.000367    0.000000    0.000001    0.001023    0.000258    1.018    2
+   length[91]     0.000369    0.000000    0.000001    0.001092    0.000301    0.998    2
+   length[92]     0.000340    0.000000    0.000002    0.000917    0.000266    0.997    2
+   length[93]     0.000390    0.000000    0.000001    0.001196    0.000272    1.008    2
+   length[94]     0.000364    0.000000    0.000003    0.001119    0.000256    0.996    2
+   length[95]     0.000372    0.000000    0.000002    0.001099    0.000279    0.999    2
+   length[96]     0.000359    0.000000    0.000003    0.001200    0.000242    1.002    2
+   length[97]     0.000376    0.000000    0.000001    0.001133    0.000263    0.999    2
+   length[98]     0.000327    0.000000    0.000003    0.000966    0.000227    1.003    2
+   length[99]     0.000375    0.000000    0.000002    0.001156    0.000243    1.007    2
+   length[100]    0.000378    0.000000    0.000001    0.001082    0.000262    1.005    2
+   length[101]    0.000349    0.000000    0.000001    0.000967    0.000253    0.997    2
+   length[102]    0.000365    0.000000    0.000001    0.001063    0.000249    1.000    2
+   length[103]    0.000380    0.000000    0.000001    0.001232    0.000233    0.997    2
+   length[104]    0.000351    0.000000    0.000001    0.001000    0.000240    0.996    2
+   length[105]    0.000390    0.000000    0.000002    0.001192    0.000248    0.996    2
+   length[106]    0.000386    0.000000    0.000001    0.001144    0.000277    1.001    2
+   length[107]    0.000383    0.000000    0.000002    0.001210    0.000269    0.999    2
+   length[108]    0.000359    0.000000    0.000000    0.000967    0.000247    1.005    2
+   length[109]    0.000374    0.000000    0.000001    0.001097    0.000269    0.996    2
+   length[110]    0.000432    0.000000    0.000002    0.001372    0.000305    0.998    2
+   length[111]    0.000375    0.000000    0.000000    0.001058    0.000294    0.997    2
+   length[112]    0.000398    0.000000    0.000001    0.001060    0.000300    0.996    2
+   length[113]    0.000386    0.000000    0.000001    0.001152    0.000252    0.997    2
+   length[114]    0.000347    0.000000    0.000000    0.000993    0.000240    0.999    2
+   length[115]    0.000402    0.000000    0.000001    0.001134    0.000282    1.001    2
+   length[116]    0.000367    0.000000    0.000001    0.001042    0.000245    1.002    2
+   length[117]    0.000360    0.000000    0.000001    0.001164    0.000247    0.995    2
+   length[118]    0.000385    0.000000    0.000001    0.001245    0.000269    1.001    2
+   length[119]    0.000381    0.000000    0.000001    0.001070    0.000273    0.998    2
+   length[120]    0.000354    0.000000    0.000002    0.001156    0.000254    0.996    2
+   length[121]    0.000336    0.000000    0.000002    0.001149    0.000222    0.996    2
+   length[122]    0.000367    0.000000    0.000001    0.001199    0.000246    1.000    2
+   length[123]    0.000388    0.000000    0.000006    0.001076    0.000305    0.994    2
+   length[124]    0.000379    0.000000    0.000003    0.001150    0.000257    0.996    2
+   length[125]    0.000352    0.000000    0.000008    0.000944    0.000260    0.995    2
+   length[126]    0.000363    0.000000    0.000003    0.001011    0.000267    0.994    2
+   length[127]    0.000369    0.000000    0.000011    0.001193    0.000242    0.995    2
+   length[128]    0.000339    0.000000    0.000001    0.000941    0.000269    0.998    2
+   length[129]    0.000324    0.000000    0.000005    0.000845    0.000235    0.994    2
+   length[130]    0.000741    0.000000    0.000070    0.001748    0.000650    1.044    2
+   length[131]    0.000418    0.000000    0.000001    0.001160    0.000314    0.993    2
+   length[132]    0.000423    0.000000    0.000002    0.001323    0.000278    0.994    2
+   length[133]    0.000389    0.000000    0.000002    0.001169    0.000280    0.995    2
+   length[134]    0.000482    0.000000    0.000001    0.001457    0.000327    0.988    2
+   length[135]    0.000321    0.000000    0.000004    0.000867    0.000191    0.995    2
+   length[136]    0.000553    0.000000    0.000003    0.001505    0.000467    0.991    2
+   ---------------------------------------------------------------------------------------
+   + Convergence diagnostic (PSRF = Potential Scale Reduction Factor; Gelman
+     and Rubin, 1992) should approach 1.0 as runs converge. NA is reported when
+     deviation of parameter values within all runs is 0 or when a parameter
+     value (a branch length, for instance) is not sampled in all runs.
+
+
+   Summary statistics for partitions with frequency >= 0.10 in at least one run:
+       Average standard deviation of split frequencies = 0.009968
+       Maximum standard deviation of split frequencies = 0.056062
+       Average PSRF for parameter values (excluding NA and >10.0) = 1.000
+       Maximum PSRF for parameter values = 1.044
+
+
+   Clade credibility values:
+
+   Subtree rooted at node 70:
+
+                                                        /----- A_BAGE_LACENRS_~ (2)
+                                                        |                          
+                                                  /-100-+----- A_MEXICO_VER58~ (25)
+                                                  |     |                          
+        /-------------------100-------------------+     \----- A_SINGAPORE_C2~ (44)
+        |                                         |                                
+        |                                         \----------- A_SINGAPORE_C2~ (43)
+        |                                                                          
+        |          /------------------------------------------ A_BRISBANE_E1_2~ (3)
+        |          |                                                               
+        |          |                                    /----- A_CALIFORNIA_NH~ (4)
+        |          |                              /-100-+                          
+        |          |                              |     \----- A_NEW_YORK_392~ (34)
+        |          |                              |                                
+        |          |                    /---100---+----------- A_HANOI_HN3069_~ (6)
+        |          |                    |         |                                
+        |          |                    |         \----------- A_SINGAPORE_NH~ (47)
+        |          |                    |                                          
+        |          |                    |               /----- A_GEORGIA_NHRC0~ (5)
+        |          |               /-100+         /-100-+                          
+   --100+          |               |    |         |     \----- A_MEXICO_DIF26~ (20)
+        |          |               |    |    /-100+                                
+        |          |               |    |    |    \----------- A_NETHERLANDS_~ (30)
+        |          |               |    |    |                                     
+        |     /-100+               |    \-100+          /----- A_MALAYSIA_181~ (17)
+        |     |    |         /-100-+         |          |                          
+        |     |    |         |     |         \----56----+----- A_MISSOURI_NHR~ (26)
+        |     |    |         |     |                    |                          
+        |     |    |         |     |                    \----- A_NETHERLANDS_~ (31)
+        |     |    |         |     |                                               
+        |     |    |         |     \-------------------------- A_MALAYSIA_236~ (18)
+        |     |    |    /-74-+                                                     
+        |     |    |    |    |                          /----- A_MEXICO_DIF21~ (19)
+        |     |    |    |    |------------85------------+                          
+        |     |    |    |    |                          \----- A_MEXICO_INDRE~ (23)
+        |     |    |-100+    |                                                     
+        \--96-+    |    |    \-------------------------------- A_MEXICO_INDRE~ (22)
+              |    |    |                                                          
+              |    |    \------------------------------------- A_NEW_YORK_103~ (33)
+              |    |                                                               
+              |    \------------------------------------------ A_MEXICO_JAL25~ (24)
+              |                                                                    
+              |                                         /----- A_KHANHHOA_KH3~ (16)
+              |--------------------76-------------------+                          
+              |                                         \----- A_QINGHAI_178_~ (39)
+              |                                                                    
+              |                                         /----- A_MEXICO_INDRE~ (21)
+              \-------------------100-------------------+                          
+                                                        \----- A_SINGAPORE_C2~ (42)
+                                                                                   
+   Subtree rooted at node 87:
+
+                                                  /----------- A_HUMAN_CHL_OP0~ (7)
+                                                  |                                
+                                             /-87-+     /----- A_HUMAN_NEW_YO~ (11)
+                                             |    \-100-+                          
+                                             |          \----- A_NAGASAKI_OH1~ (29)
+                                        /-100+                                     
+                                        |    |---------------- A_HUMAN_NEW_YOR~ (9)
+                                        |    |                                     
+                                   /-100+    \---------------- A_HUMAN_NEW_YO~ (10)
+                                   |    |                                          
+                             /-100-+    \--------------------- A_UPPSALA_MG25~ (49)
+                             |     |                                               
+                        /-100+     \-------------------------- A_HUMAN_NEW_YO~ (12)
+                        |    |                                                     
+                        |    \-------------------------------- A_NICARAGUA_11~ (35)
+                        |                                                          
+                        |                               /----- A_HUMAN_CHL_PUC~ (8)
+                   /-99-+                         /-100-+                          
+                   |    |                         |     \----- A_HUMAN_NEW_YO~ (13)
+                   |    |                         |                                
+                   |    |                    /-100+----------- A_IZMIR_7_2020~ (14)
+                   |    |                    |    |                                
+              /-100+    \---------100--------+    \----------- A_USA_PV06128_~ (52)
+              |    |                         |                                     
+              |    |                         \---------------- A_KENYA_W143_2~ (15)
+              |    |                                                               
+              |    \------------------------------------------ A_NEW_YORK_CIT~ (32)
+        /-100-+                                                                    
+        |     |                                   /----------- A_PORTO_ALEGRE~ (37)
+        |     |                                   |                                
+        |     |                                   |     /----- A_SANTIAGO_PUC~ (40)
+        |     |                                   |-100-+                          
+        |     \----------------100----------------+     \----- A_USA_PV01188_~ (50)
+        |                                         |                                
+   --100+                                         |----------- A_SANTIAGO_PUC~ (41)
+        |                                         |                                
+        |                                         \----------- A_USA_PV03117_~ (51)
+        |                                                                          
+        |----------------------------------------------------- A_PELOTAS_LACE~ (36)
+        |                                                                          
+        \----------------------------------------------------- A_SINGAPORE_G2~ (46)
+                                                                                   
+   Root part of tree:
+
+   /---------------------------------------------------------- A_ARVOREZINHA_L~ (1)
+   |                                                                               
+   |                                           /-------------- A_MUWRP_UGANDA~ (27)
+   |--------------------100--------------------+                                   
+   |                                           \-------------- A_MUWRP_UGANDA~ (28)
+   |                                                                               
+   +                            /----------------------------- (70)
+   |                            |                                                  
+   |              /-----100-----+              /-------------- A_PORTO_ALEGRE~ (38)
+   |              |             \------100-----+                                   
+   |              |                            \-------------- A_SINGAPORE_G2~ (45)
+   \------85------+                                                                
+                  |------------------------------------------- (87)
+                  |                                                                
+                  \------------------------------------------- A_SINGAPORE_S2~ (48)
+                                                                                   
+
+   Phylogram (based on average branch lengths):
+
+   /----- A_ARVOREZINHA_L~ (1)
+   |                                                                               
+   |        / A_MUWRP_UGANDA~ (27)
+   |--------+                                                                      
+   |        \------ A_MUWRP_UGANDA~ (28)
+   |                                                                               
+   |                     /---- A_BAGE_LACENRS_~ (2)
+   |                     |                                                         
+   |                   /-+------ A_MEXICO_VER58~ (25)
+   |                   | |                                                         
+   |           /-------+ \---- A_SINGAPORE_C2~ (44)
+   |           |       |                                                           
+   |           |       \- A_SINGAPORE_C2~ (43)
+   |           |                                                                   
+   |           |   /---- A_BRISBANE_E1_2~ (3)
+   |           |   |                                                               
+   |           |   |                     /- A_CALIFORNIA_NH~ (4)
+   |           |   |                 /---+                                         
+   |           |   |                 |   \-- A_NEW_YORK_392~ (34)
+   |           |   |                 |                                             
+   |           |   |              /--+-- A_HANOI_HN3069_~ (6)
+   |           |   |              |  |                                             
+   |           |   |              |  \- A_SINGAPORE_NH~ (47)
+   |           |   |              |                                                
+   |           |   |              |                       /-- A_GEORGIA_NHRC0~ (5)
+   |           |   |            /-+                    /--+                        
+   |    /------+   |            | |                    |  \--- A_MEXICO_DIF26~ (20)
+   |    |      |   |            | |       /------------+                           
+   |    |      |   |            | |       |            \-- A_NETHERLANDS_~ (30)
+   |    |      |   |            | |       |                                        
+   |    |      |/--+            | \-------+/----- A_MALAYSIA_181~ (17)
+   |    |      ||  |     /------+         ||                                       
+   |    |      ||  |     |      |         \+-- A_MISSOURI_NHR~ (26)
+   |    |      ||  |     |      |          |                                       
+   |    |      ||  |     |      |          \------ A_NETHERLANDS_~ (31)
+   |    |      ||  |     |      |                                                  
+   +    |      ||  |     |      \- A_MALAYSIA_236~ (18)
+   |    |      ||  |    /+                                                         
+   |    |      ||  |    ||/---- A_MEXICO_DIF21~ (19)
+   |    |      ||  |    ||+                                                        
+   |    |      ||  |    ||\-- A_MEXICO_INDRE~ (23)
+   |    |      ||  |----+|                                                         
+   |/---+      \+  |    |\--- A_MEXICO_INDRE~ (22)
+   ||   |       |  |    |                                                          
+   ||   |       |  |    \----- A_NEW_YORK_103~ (33)
+   ||   |       |  |                                                               
+   ||   |       |  \-- A_MEXICO_JAL25~ (24)
+   ||   |       |                                                                  
+   ||   |       |/-- A_KHANHHOA_KH3~ (16)
+   ||   |       |+                                                                 
+   ||   |       |\--------------- A_QINGHAI_178_~ (39)
+   ||   |       |                                                                  
+   ||   |       |  / A_MEXICO_INDRE~ (21)
+   ||   |       \--+                                                               
+   ||   |          \- A_SINGAPORE_C2~ (42)
+   ||   |                                                                          
+   ||   |       /--- A_PORTO_ALEGRE~ (38)
+   ||   \-------+                                                                  
+   ||           \-- A_SINGAPORE_G2~ (45)
+   ||                                                                              
+   ||                               /---- A_HUMAN_CHL_OP0~ (7)
+   ||                               |                                              
+   ||                              /+   /---- A_HUMAN_NEW_YO~ (11)
+   ||                              |\---+                                          
+   ||                              |    \-- A_NAGASAKI_OH1~ (29)
+   ||                            /-+                                               
+   ||                            | |-- A_HUMAN_NEW_YOR~ (9)
+   ||                            | |                                               
+   ||                       /----+ \---- A_HUMAN_NEW_YO~ (10)
+   ||                       |    |                                                 
+   ||                /------+    \------ A_UPPSALA_MG25~ (49)
+   ||                |      |                                                      
+   \+             /--+      \--- A_HUMAN_NEW_YO~ (12)
+    |             |  |                                                             
+    |             |  \--------- A_NICARAGUA_11~ (35)
+    |             |                                                                
+    |             |       /--- A_HUMAN_CHL_PUC~ (8)
+    |           /-+    /--+                                                        
+    |           | |    |  \- A_HUMAN_NEW_YO~ (13)
+    |           | |    |                                                           
+    |           | |  /-+---- A_IZMIR_7_2020~ (14)
+    |           | |  | |                                                           
+    |      /----+ \--+ \- A_USA_PV06128_~ (52)
+    |      |    |    |                                                             
+    |      |    |    \------------ A_KENYA_W143_2~ (15)
+    |      |    |                                                                  
+    |      |    \-- A_NEW_YORK_CIT~ (32)
+    | /----+                                                                       
+    | |    | /--- A_PORTO_ALEGRE~ (37)
+    | |    | |                                                                     
+    | |    | |     /- A_SANTIAGO_PUC~ (40)
+    | |    | |-----+                                                               
+    | |    \-+     \- A_USA_PV01188_~ (50)
+    | |      |                                                                     
+    |-+      |------ A_SANTIAGO_PUC~ (41)
+    | |      |                                                                     
+    | |      \------- A_USA_PV03117_~ (51)
+    | |                                                                            
+    | |--------- A_PELOTAS_LACE~ (36)
+    | |                                                                            
+    | \--- A_SINGAPORE_G2~ (46)
+    |                                                                              
+    \-- A_SINGAPORE_S2~ (48)
+                                                                                   
+   |--------------| 0.010 expected changes per site
+
+   Calculating tree probabilities...
+
+   Credible sets of trees (782 trees sampled):
+      50 % credible set contains 391 trees
+      90 % credible set contains 704 trees
+      95 % credible set contains 743 trees
+      99 % credible set contains 775 trees
+
+   Exiting mrbayes block
+   Reached end of file
+
+   Tasks completed, exiting program because mode is noninteractive
+   To return control to the command line after completion of file processing, 
+   set mode to interactive with 'mb -i <filename>' (i is for interactive)
+   or use 'set mode=interactive'
+
