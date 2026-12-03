@@ -9,12 +9,12 @@ begin sets;
   charset PB1.fasta = results/concat_input/PB1.fasta: ;
   charset PB2.fasta = results/concat_input/PB2.fasta: ;
   charpartition mymodels =
-    TVM+F+I+R2: HA.fasta,
-    TPM2u+F+G4: M.fasta,
-    TPM2u+F+G4: NA.fasta,
+    TVM+F+G4: HA.fasta,
+    TPM2u+I: M.fasta,
+    K3Pu+F+G4: NA.fasta,
     K3Pu+F+G4: NP.fasta,
     K3Pu+F+G4: NS.fasta,
-    TPM2u+F+G4: PA.fasta,
-    GTR+F+R2: PB1.fasta,
+    HKY+F+G4: PA.fasta,
+    TIM+F+G4: PB1.fasta,
     TVM+F+G4: PB2.fasta;
 end;
