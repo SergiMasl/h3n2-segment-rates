@@ -1,0 +1,162 @@
+---
+title: "Segment-specific evolutionary rates in human seasonal H3N2 influenza A: linking molecular clock heterogeneity to positive selection on surface glycoproteins"
+author: "Sergi Maslinikov"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  bookdown::pdf_document2:
+    number_sections: true
+    fig_caption: true
+    toc: false
+bibliography: references.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo       = FALSE,    # no code in the rendered PDF
+  message    = FALSE,
+  warning    = FALSE,
+  fig.align  = "center",
+  fig.width  = 7,
+  fig.height = 4.5
+)
+
+library(readr); library(dplyr); library(stringr); library(ggplot2)
+library(ape);   library(treeio); library(ggtree); library(knitr)
+```
+
+<!-- ==========================================================================
+STRUCTURE (from the course guidelines - write as a paper, not as answers):
+  - What phylogenetic/evolutionary question? Why does it matter?
+  - What prior work exists, and why does it not answer this question?
+  - What are the methods, with exact parameters?
+  - What are the results? Reference every figure in the text.
+  - What are the conclusions and future directions?
+
+HEAVY TOOLS RUN OUTSIDE THE KNIT. Chunks below read saved files from
+results/. Shell commands are shown with eval=FALSE for the record.
+=========================================================================== -->
+
+# Introduction
+
+<!-- Your text. Cover:
+     - influenza A is segmented; surface (HA, NA) vs internal proteins
+     - antibody pressure acts on surface proteins only
+     - why rate heterogeneity across segments is expected
+     - why this matters for vaccine strain selection
+     - what prior work has shown and what it leaves open
+-->
+
+# Methods
+
+## Data acquisition
+
+<!-- Your text. Facts available to you:
+     - NCBI Virus, retrieved 2026-11-23
+     - filters: Influenza A virus taxid:11320; Host Homo sapiens taxid:9606;
+       Collection Date 2000-01-01 to 2025-12-31
+     - 878,452 records retrieved
+     - subtype from the Genotype field (489,892 H3N2 records)
+     - completeness enforced by per-segment length thresholds, because NCBI's
+       completeness flag is set on only 2,523 of 878,452 records
+     - strains with all 8 segments retained: 41,692
+     - subsampled 2 per year across 2000-2025 -> 52 strains, 416 sequences
+     - 2020 was the thinnest year (239 complete strains available) owing to
+       reduced influenza circulation during COVID-19 distancing measures
+-->
+
+```{r attrition-table}
+# attr <- read_csv("data/processed/attrition.csv")
+# kable(attr, caption = "Records retained at each filtering step.")
+```
+
+```{r sampling-table}
+# samp <- read_csv("data/processed/sampling_summary.csv")
+# kable(samp, caption = "Strains selected per collection year.")
+```
+
+## Alignment
+
+```{bash mafft-cmd, eval=FALSE, echo=TRUE}
+# commands as run
+```
+
+## Model selection and phylogenetic inference
+
+```{bash iqtree-cmd, eval=FALSE, echo=TRUE}
+# commands as run
+```
+
+```{r model-table}
+# Best-fit model per segment, from the .iqtree files.
+```
+
+## Molecular clock
+
+```{bash treetime-cmd, eval=FALSE, echo=TRUE}
+# commands as run
+```
+
+## Selection tests
+
+```{bash hyphy-cmd, eval=FALSE, echo=TRUE}
+# commands as run
+```
+
+# Results
+
+## Phylogenetic structure
+
+```{r fig-tree, fig.cap="Time-scaled maximum-likelihood phylogeny of 52 human seasonal H3N2 strains inferred from segment 4 (HA). Tips are coloured by collection year. Node support shows SH-aLRT / ultrafast bootstrap."}
+plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
+# tr <- read.tree("results/segment4_HA.treefile")
+# ggtree(tr) + ...
+```
+
+Figure \@ref(fig:fig-tree) shows ...
+
+## Substitution rates by segment
+
+```{r fig-rates, fig.cap="Per-segment substitution rates with 95\\% confidence intervals, estimated from tip-dated phylogenies. Surface glycoprotein segments (HA, NA) are shown in a contrasting colour."}
+plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
+# rates <- read_csv("results/rates_per_segment.csv")
+# ggplot(rates, aes(x = reorder(gene, rate), y = rate, colour = class)) +
+#   geom_pointrange(aes(ymin = ci_low, ymax = ci_high)) +
+#   coord_flip() + labs(x = NULL, y = "substitutions / site / year")
+```
+
+Figure \@ref(fig:fig-rates) shows ...
+
+## Surface versus internal segments
+
+```{r fig-surface-internal, fig.cap="Comparison of substitution rates between surface (HA, NA) and internal (PB2, PB1, PA, NP, M, NS) segments."}
+plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
+```
+
+Figure \@ref(fig:fig-surface-internal) shows ...
+
+<!-- NOTE: n = 2 surface vs n = 6 internal. Report effect size and confidence
+     intervals; avoid significance claims the design cannot support. -->
+
+## Positive selection
+
+```{r fig-selection, fig.cap="Positively selected codons in HA identified by MEME and FUBAR, with the classical H3 antigenic sites A--E indicated."}
+plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
+```
+
+Figure \@ref(fig:fig-selection) shows ...
+
+# Discussion
+
+<!-- Your text. Include limitations:
+     - n = 2 vs n = 6 for the surface/internal comparison
+     - reassortment violates the concatenated-tree assumption
+     - passage history largely unrecorded in GenBank; egg adaptation can
+       create artifactual HA mutations in antigenic sites
+     - 52 taxa gives wider CIs than a larger panel would
+-->
+
+# Conclusions
+
+<!-- Your text, plus future directions. -->
+
+# References
