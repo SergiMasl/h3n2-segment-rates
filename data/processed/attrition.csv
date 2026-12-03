@@ -4,8 +4,9 @@ step,records,strains
 2. host Homo sapiens,489892,NA
 "3. segment parseable, 1-8",489775,NA
 4. usable collection date in range,489775,NA
-5. full-length for its segment,473640,NA
+5. length within segment bounds,473640,NA
 6. has a strain name,459455,68525
-7. one record per strain x segment,398682,68525
-8. strains with all 8 segments,333504,41688
+6b. after 2 QC exclusions,459439,68523
+7. one record per strain x segment,398666,68523
+8. strains with all 8 segments,333488,41686
 9. after temporal subsample,416,52
