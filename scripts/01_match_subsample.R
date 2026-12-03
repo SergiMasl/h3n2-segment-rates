@@ -38,15 +38,15 @@ SEED         <- 20261123
 ## is enforced by length. Reference lengths are A/Hong Kong/1/1968-like;
 ## minimums allow terminal truncation but exclude genuine fragments.
 SEGMENTS <- tibble::tribble(
-  ~segment, ~gene, ~class,      ~ref_len, ~min_len,
-  1L, "PB2", "internal", 2341L, 2250L,
-  2L, "PB1", "internal", 2341L, 2250L,
-  3L, "PA",  "internal", 2233L, 2150L,
-  4L, "HA",  "surface",  1778L, 1650L,
-  5L, "NP",  "internal", 1565L, 1450L,
-  6L, "NA",  "surface",  1413L, 1350L,
-  7L, "M",   "internal", 1027L,  950L,
-  8L, "NS",  "internal",  890L,  820L
+  ~segment, ~gene, ~class,      ~ref_len, ~min_len, ~max_len,
+  1L, "PB2", "internal", 2341L, 2250L, 2400L,
+  2L, "PB1", "internal", 2341L, 2250L, 2400L,
+  3L, "PA",  "internal", 2233L, 2150L, 2290L,
+  4L, "HA",  "surface",  1778L, 1650L, 1830L,
+  5L, "NP",  "internal", 1565L, 1450L, 1620L,
+  6L, "NA",  "surface",  1413L, 1350L, 1480L,
+  7L, "M",   "internal", 1027L,  950L, 1080L,
+  8L, "NS",  "internal",  890L,  820L,  940L
 )
 
 dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
