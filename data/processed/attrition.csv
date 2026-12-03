@@ -1,0 +1,11 @@
+step,records,strains
+0. raw download,878452,NA
+1. subtype H3N2 (from Genotype),489892,NA
+2. host Homo sapiens,489892,NA
+"3. segment parseable, 1-8",489775,NA
+4. usable collection date in range,489775,NA
+5. full-length for its segment,473648,NA
+6. has a strain name,459462,68526
+7. one record per strain x segment,398689,68526
+8. strains with all 8 segments,333536,41692
+9. after temporal subsample,416,52
