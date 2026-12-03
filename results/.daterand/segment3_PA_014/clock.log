@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/h3n2/lib/python3.15/site-packages/treetime/treetime.py", line 61, in run
+    return self._run(**kwargs)
+           ~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/envs/h3n2/lib/python3.15/site-packages/treetime/treetime.py", line 260, in _run
+    self.reroot(root=root, clock_rate=fixed_clock_rate)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/h3n2/lib/python3.15/site-packages/treetime/treetime.py", line 603, in reroot
+    new_root = self._find_best_root(
+        covariation=use_cov, slope=slope, force_positive=force_positive and (not root.startswith('min_dev'))
+    )
+  File "/opt/anaconda3/envs/h3n2/lib/python3.15/site-packages/treetime/treetime.py", line 1224, in _find_best_root
+    return Treg.optimal_reroot(force_positive=force_positive, slope=slope, keep_node_order=self.keep_node_order)[
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/h3n2/lib/python3.15/site-packages/treetime/treeregression.py", line 439, in optimal_reroot
+    raise ValueError('Rerooting failed!')
+ValueError: Rerooting failed!
+
+ERROR: Rerooting failed! 
+ 
+ERROR in TreeTime.run: An error occurred which was not properly handled in TreeTime. If this error persists, please let us know by filing a new issue including the original command and the error above at: https://github.com/neherlab/treetime/issues 
+
+
+0.00	-TreeAnc: set-up
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	TreeTime.reroot: with method or node: least-squares
+
+0.00	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.04	TreeTime.reroot: with method or node: least-squares
+
+0.04	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.06	TreeTime.reroot: with method or node: least-squares
+
+0.06	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+TreeRegression.find_best_root: No valid root found! force_positive=True

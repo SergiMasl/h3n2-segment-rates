@@ -1,0 +1,54 @@
+
+0.00	-TreeAnc: set-up
+
+Attempting to parse dates...
+	Using column 'name' as name. This needs match the taxon names in the tree!!
+	Using column 'date' as date.
+
+0.00	TreeTime.reroot: with method or node: least-squares
+
+0.00	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.04	TreeTime.reroot: with method or node: least-squares
+
+0.04	TreeTime.reroot: rerooting will ignore covariance and shared ancestry.
+
+0.07	TreeTime.reroot: with method or node: least-squares
+
+0.07	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+0.10	###TreeTime.run: INITIAL ROUND
+
+0.84	TreeTime.reroot: with method or node: least-squares
+
+0.84	TreeTime.reroot: rerooting will account for covariance and shared ancestry.
+
+--- molecular clock model (saved as results/.daterand/segment3_PA_012/molecular_clock.txt):
+
+Root-Tip-Regression:
+ --rate:	3.972e-05 +/- 3.47e-05 (one std-dev)
+ --chi^2:	16347.91
+ --r^2:  	0.01
+
+The R^2 value indicates the fraction of variation inroot-to-tip
+distance explained by the sampling times.Higher values corresponds
+more clock-like behavior (max 1.0).
+
+The rate is the slope of the best fit of the date tothe root-to-tip
+distance and provides an estimate ofthe substitution rate. The rate
+needs to be positive!Negative rates suggest an inappropriate root.
+
+
+The estimated rate and tree correspond to a root date:
+
+--- root-date:	 1742.77 +/- 235.63 (one std-dev)
+
+
+--- new tree written to 
+	results/.daterand/segment3_PA_012/rerooted.newick
+
+--- wrote dates and root-to-tip distances to 
+	results/.daterand/segment3_PA_012/rtt.csv
+
+--- root-to-tip plot saved to  
+	results/.daterand/segment3_PA_012/root_to_tip_regression.pdf
