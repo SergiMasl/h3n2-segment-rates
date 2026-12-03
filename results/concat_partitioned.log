@@ -6,18 +6,18 @@ Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
 Host:    Sergis-MacBook-Pro.local (SSE4.2, 16 GB RAM)
 Command: iqtree3 -p results/concat_input -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 --prefix results/concat_partitioned --quiet --redo
 Seed:    20261203 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Thu Dec  3 09:57:54 2026
+Time:    Thu Dec  3 10:17:08 2026
 Kernel:  SSE2 - auto-detect threads (10 CPU cores detected)
 
 Reading 8 alignment files...
 Reading alignment file results/concat_input/HA.fasta ... Fasta format detected
-Reading fasta file: done in 0.00189495 secs using 90.82% CPU
+Reading fasta file: done in 0.00178695 secs using 93.12% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00281715 secs using 551.2% CPU
+Constructing alignment: done in 0.00258994 secs using 450.4% CPU
 Alignment has 52 sequences with 1762 columns, 335 distinct patterns
 251 parsimony-informative, 134 singleton sites, 1377 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 6.00815e-05 secs using 416.1% CPU
+Analyzing sequences: done in 2.69413e-05 secs using 400.9% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.90%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.05%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.17%    passed     95.39%
@@ -72,13 +72,13 @@ Analyzing sequences: done in 6.00815e-05 secs using 416.1% CPU
   52  A_USA_PV06128_2020|2020-01-20                          0.00%    passed     99.15%
 ****  TOTAL                                                  0.44%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/M.fasta ... Fasta format detected
-Reading fasta file: done in 0.000871897 secs using 442.7% CPU
+Reading fasta file: done in 0.000852823 secs using 374.4% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00141907 secs using 663.1% CPU
+Constructing alignment: done in 0.00140405 secs using 385% CPU
 Alignment has 52 sequences with 1027 columns, 137 distinct patterns
 72 parsimony-informative, 57 singleton sites, 898 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 6.91414e-06 secs using 72.32% CPU
+Analyzing sequences: done in 2.81334e-05 secs using 764.2% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.94%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.76%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.00%    passed     99.88%
@@ -133,13 +133,13 @@ Analyzing sequences: done in 6.91414e-06 secs using 72.32% CPU
   52  A_USA_PV06128_2020|2020-01-20                          0.00%    passed     99.74%
 ****  TOTAL                                                  0.67%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/NA.fasta ... Fasta format detected
-Reading fasta file: done in 0.00116491 secs using 807.6% CPU
+Reading fasta file: done in 0.00109911 secs using 479.1% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.002069 secs using 363.7% CPU
+Constructing alignment: done in 0.00194693 secs using 487% CPU
 Alignment has 52 sequences with 1474 columns, 281 distinct patterns
 169 parsimony-informative, 133 singleton sites, 1172 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 4.00543e-05 secs using 439.4% CPU
+Analyzing sequences: done in 1.5974e-05 secs using 613.5% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.27%    passed     99.78%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.47%    passed     99.74%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.47%    passed     99.86%
@@ -194,13 +194,13 @@ Analyzing sequences: done in 4.00543e-05 secs using 439.4% CPU
   52  A_USA_PV06128_2020|2020-01-20                          0.54%    passed     99.29%
 ****  TOTAL                                                  1.00%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/NP.fasta ... Fasta format detected
-Reading fasta file: done in 0.00128698 secs using 404.5% CPU
+Reading fasta file: done in 0.00128412 secs using 519.8% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00212193 secs using 350% CPU
+Constructing alignment: done in 0.00213408 secs using 428.5% CPU
 Alignment has 52 sequences with 1567 columns, 246 distinct patterns
 165 parsimony-informative, 97 singleton sites, 1305 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 2.90871e-05 secs using 453.8% CPU
+Analyzing sequences: done in 1.69277e-05 secs using 454.9% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.74%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.90%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.06%    passed     99.98%
@@ -255,13 +255,13 @@ Analyzing sequences: done in 2.90871e-05 secs using 453.8% CPU
   52  A_USA_PV06128_2020|2020-01-20                          0.06%    passed     98.39%
 ****  TOTAL                                                  0.55%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/NS.fasta ... Fasta format detected
-Reading fasta file: done in 0.00070405 secs using 405.2% CPU
+Reading fasta file: done in 0.000994921 secs using 436.8% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00139594 secs using 191.9% CPU
+Constructing alignment: done in 0.00120687 secs using 459.9% CPU
 Alignment has 52 sequences with 891 columns, 151 distinct patterns
 73 parsimony-informative, 68 singleton sites, 750 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 3.00407e-05 secs using 496% CPU
+Analyzing sequences: done in 3.00407e-05 secs using 462.7% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.11%    passed     99.89%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.11%    passed     99.97%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.11%    passed     99.96%
@@ -316,13 +316,13 @@ Analyzing sequences: done in 3.00407e-05 secs using 496% CPU
   52  A_USA_PV06128_2020|2020-01-20                          5.95%    passed     94.55%
 ****  TOTAL                                                  1.03%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/PA.fasta ... Fasta format detected
-Reading fasta file: done in 0.00169802 secs using 770.9% CPU
+Reading fasta file: done in 0.00162697 secs using 457.1% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00410295 secs using 569.5% CPU
+Constructing alignment: done in 0.00311112 secs using 430.2% CPU
 Alignment has 52 sequences with 2237 columns, 331 distinct patterns
 198 parsimony-informative, 151 singleton sites, 1888 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 5.72205e-05 secs using 671.1% CPU
+Analyzing sequences: done in 2.09808e-05 secs using 400.4% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.18%    passed     99.78%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.18%    passed     99.71%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.18%    passed     97.83%
@@ -377,13 +377,13 @@ Analyzing sequences: done in 5.72205e-05 secs using 671.1% CPU
   52  A_USA_PV06128_2020|2020-01-20                          0.18%    passed     98.54%
 ****  TOTAL                                                  0.68%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/PB1.fasta ... Fasta format detected
-Reading fasta file: done in 0.00184393 secs using 814.2% CPU
+Reading fasta file: done in 0.00177097 secs using 605.3% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00348997 secs using 685.3% CPU
+Constructing alignment: done in 0.00344205 secs using 519.2% CPU
 Alignment has 52 sequences with 2341 columns, 330 distinct patterns
 228 parsimony-informative, 163 singleton sites, 1950 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 3.29018e-05 secs using 714.2% CPU
+Analyzing sequences: done in 4.88758e-05 secs using 650.6% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             0.00%    passed     99.99%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     0.00%    passed     99.85%
    3  A_BRISBANE_E1_2007|2007-02-12                          0.00%    passed     99.95%
@@ -438,13 +438,13 @@ Analyzing sequences: done in 3.29018e-05 secs using 714.2% CPU
   52  A_USA_PV06128_2020|2020-01-20                          0.00%    passed     95.54%
 ****  TOTAL                                                  0.38%  0 sequences failed composition chi2 test (p-value<5%; df=3)
 Reading alignment file results/concat_input/PB2.fasta ... Fasta format detected
-Reading fasta file: done in 0.00218606 secs using 755.5% CPU
+Reading fasta file: done in 0.00181007 secs using 506.2% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00342298 secs using 777.6% CPU
+Constructing alignment: done in 0.00348401 secs using 518.2% CPU
 Alignment has 52 sequences with 2388 columns, 354 distinct patterns
 251 parsimony-informative, 183 singleton sites, 1954 constant sites
                                                      Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 1.78814e-05 secs using 497.7% CPU
+Analyzing sequences: done in 2.09808e-05 secs using 490.9% CPU
    1  A_ARVOREZINHA_LACENRS-2055_2013|2013-07-03             1.97%    passed     98.21%
    2  A_BAGE_LACENRS-294_2011|2011-06-16                     1.97%    passed     96.46%
    3  A_BRISBANE_E1_2007|2007-02-12                          1.97%    passed     99.99%
@@ -513,14 +513,14 @@ Degree of missing data: 0.000
 Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.006 seconds
 Measuring multi-threading efficiency up to 10 CPU cores
 Increase to 10 rounds for branch lengths
-52 trees examined
-Threads: 1 / Time: 10.115 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -72923
-Threads: 2 / Time: 5.747 sec / Speedup: 1.760 / Efficiency: 88% / LogL: -72923
-Threads: 3 / Time: 4.410 sec / Speedup: 2.294 / Efficiency: 76% / LogL: -72923
-Threads: 4 / Time: 3.806 sec / Speedup: 2.658 / Efficiency: 66% / LogL: -72923
-Threads: 5 / Time: 3.435 sec / Speedup: 2.945 / Efficiency: 59% / LogL: -72923
-Threads: 6 / Time: 3.441 sec / Speedup: 2.939 / Efficiency: 49% / LogL: -72923
-Determining AUTO threadcount: done in 30.9572 secs using 285.3% CPU
+53 trees examined
+Threads: 1 / Time: 10.107 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -73369
+Threads: 2 / Time: 5.734 sec / Speedup: 1.763 / Efficiency: 88% / LogL: -73369
+Threads: 3 / Time: 4.407 sec / Speedup: 2.293 / Efficiency: 76% / LogL: -73369
+Threads: 4 / Time: 3.798 sec / Speedup: 2.661 / Efficiency: 67% / LogL: -73369
+Threads: 5 / Time: 3.457 sec / Speedup: 2.924 / Efficiency: 58% / LogL: -73369
+Threads: 6 / Time: 3.471 sec / Speedup: 2.912 / Efficiency: 49% / LogL: -73369
+Determining AUTO threadcount: done in 30.9736 secs using 286.7% CPU
 BEST NUMBER OF THREADS: 5
 
 Perform fast likelihood tree search using GTR+I+G model...
@@ -528,7 +528,7 @@ Estimate model parameters (epsilon = 5.000)
 Initial log-likelihood: -45430.010
 Current log-likelihood at step 1: -43356.964
 Current log-likelihood at step 2: -43355.389
-Parameters optimization took 1 rounds (0.331 sec)
+Parameters optimization took 1 rounds (0.332 sec)
 
 Perform nearest neighbor interchange...
 Estimate model parameters (epsilon = 1.000)
@@ -537,7 +537,7 @@ Current log-likelihood at step 1: -43354.483
 Partition-specific rates:  1.403 0.726 1.076 0.928 0.867 0.858 0.928 1.074
 Parameters optimization took 0 rounds (0.029 sec)
 
-Time for fast ML tree search: 0.407 seconds
+Time for fast ML tree search: 0.408 seconds
 
 NOTE: ModelFinder requires 34 MB RAM!
 Selecting individual models for 8 charsets using BIC...
@@ -547,8 +547,8 @@ Partition information was printed to results/concat_partitioned.best_scheme.nex
 Partition information in Raxml format was printed to results/concat_partitioned.best_scheme
 
 All model information printed to results/concat_partitioned.model.gz
-CPU time for ModelFinder: 112.599 seconds (0h:1m:52s)
-Wall-clock time for ModelFinder: 36.741 seconds (0h:0m:36s)
+CPU time for ModelFinder: 112.947 seconds (0h:1m:52s)
+Wall-clock time for ModelFinder: 36.758 seconds (0h:0m:36s)
 Generating 1000 samples for ultrafast bootstrap (seed: 20261203)...
 
 NOTE: 22 MB RAM (0 GB) is required!
@@ -557,50 +557,50 @@ Initial log-likelihood: -43391.836
 Current log-likelihood at step 1: -43390.486
 Current log-likelihood at step 2: -43390.482
 Partition-specific rates:  1.404 0.722 1.074 0.930 0.868 0.859 0.926 1.076
-Parameters optimization took 1 rounds (0.056 sec)
+Parameters optimization took 1 rounds (0.054 sec)
 
 Wrote distance file to... 
 Computing ML distances based on estimated model parameters...
-Calculating distance matrix: done in 0.000141144 secs using 338.7% CPU
-Computing ML distances took 0.000199 sec (of wall-clock time) 0.000703 sec (of CPU time)
-Setting up auxiliary I and S matrices: done in 8.29697e-05 secs using 312.2% CPU
-Constructing RapidNJ tree: done in 0.00125098 secs using 482.2% CPU
-Computing RapidNJ tree took 0.001363 sec (of wall-clock time) 0.007528 sec (of CPU time)
-Log-likelihood of RapidNJ tree: -66711.825
+Calculating distance matrix: done in 0.000156879 secs using 396.5% CPU
+Computing ML distances took 0.000218 sec (of wall-clock time) 0.000846 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 7.70092e-05 secs using 315.5% CPU
+Constructing RapidNJ tree: done in 0.00133204 secs using 447.6% CPU
+Computing RapidNJ tree took 0.001430 sec (of wall-clock time) 0.008206 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -66603.119
 --------------------------------------------------------------------
 |             INITIALIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Generating 98 parsimony trees... 0.946 second
-Computing log-likelihood of 98 initial trees ... 0.864 seconds
+Generating 98 parsimony trees... 0.931 second
+Computing log-likelihood of 98 initial trees ... 0.818 seconds
 Current best score: -43390.482
 
 Do NNI search on 20 best initial trees
 Estimate model parameters (epsilon = 0.100)
 Initial log-likelihood: -43390.358
 Current log-likelihood at step 1: -43390.351
-Parameters optimization took 0 rounds (0.022 sec)
+Parameters optimization took 0 rounds (0.021 sec)
 
 BETTER TREE FOUND at iteration 1: -43390.351
-Iteration 10 / LogL: -43403.184 / Time: 0h:0m:39s
-Iteration 20 / LogL: -43390.413 / Time: 0h:0m:41s
+Iteration 10 / LogL: -43403.186 / Time: 0h:0m:39s
+Iteration 20 / LogL: -43390.389 / Time: 0h:0m:41s
 Finish initializing candidate tree set (4)
-Current best tree score: -43390.351 / CPU time: 4.404
+Current best tree score: -43390.351 / CPU time: 4.232
 Number of iterations: 20
 --------------------------------------------------------------------
 |               OPTIMIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Iteration 30 / LogL: -43403.319 / Time: 0h:0m:43s (0h:0m:15s left)
-Iteration 40 / LogL: -43403.200 / Time: 0h:0m:44s (0h:0m:12s left)
-Iteration 50 / LogL: -43403.184 / Time: 0h:0m:46s (0h:0m:9s left)
-Log-likelihood cutoff on original alignment: -43444.317
-Iteration 60 / LogL: -43390.352 / Time: 0h:0m:47s (0h:0m:7s left)
-Iteration 70 / LogL: -43390.351 / Time: 0h:0m:49s (0h:0m:5s left)
-Iteration 80 / LogL: -43403.184 / Time: 0h:0m:50s (0h:0m:3s left)
-Iteration 90 / LogL: -43390.363 / Time: 0h:0m:52s (0h:0m:1s left)
-Iteration 100 / LogL: -43403.205 / Time: 0h:0m:53s (0h:0m:0s left)
-Log-likelihood cutoff on original alignment: -43444.317
+Iteration 30 / LogL: -43403.189 / Time: 0h:0m:42s (0h:0m:14s left)
+Iteration 40 / LogL: -43390.487 / Time: 0h:0m:44s (0h:0m:11s left)
+Iteration 50 / LogL: -43390.363 / Time: 0h:0m:45s (0h:0m:9s left)
+Log-likelihood cutoff on original alignment: -43435.477
+Iteration 60 / LogL: -43416.649 / Time: 0h:0m:47s (0h:0m:7s left)
+Iteration 70 / LogL: -43390.360 / Time: 0h:0m:48s (0h:0m:5s left)
+Iteration 80 / LogL: -43403.198 / Time: 0h:0m:50s (0h:0m:3s left)
+Iteration 90 / LogL: -43403.192 / Time: 0h:0m:51s (0h:0m:1s left)
+Iteration 100 / LogL: -43393.895 / Time: 0h:0m:53s (0h:0m:0s left)
+Log-likelihood cutoff on original alignment: -43435.477
 NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.999
-TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:0m:54s
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:0m:53s
 
 --------------------------------------------------------------------
 |                    FINALIZING TREE SEARCH                        |
@@ -610,26 +610,26 @@ Estimate model parameters (epsilon = 0.010)
 Initial log-likelihood: -43390.351
 Current log-likelihood at step 1: -43390.350
 Partition-specific rates:  1.407 0.722 1.073 0.931 0.865 0.858 0.926 1.076
-Parameters optimization took 0 rounds (0.021 sec)
+Parameters optimization took 0 rounds (0.022 sec)
 
 Partition information was printed to results/concat_partitioned.best_model.nex
 BEST SCORE FOUND : -43390.350
 
 Testing tree branches by SH-like aLRT with 1000 replicates...
-1.327 sec.
+1.594 sec.
 Creating bootstrap support values...
 Split supports printed to NEXUS file results/concat_partitioned.splits.nex
 Total tree length: 0.272
 
 Total number of iterations: 102
-CPU time used for tree search: 80.507 sec (0h:1m:20s)
-Wall-clock time used for tree search: 17.094 sec (0h:0m:17s)
-Total CPU time used: 201.319 sec (0h:3m:21s)
-Total wall-clock time used: 55.527 sec (0h:0m:55s)
+CPU time used for tree search: 78.819 sec (0h:1m:18s)
+Wall-clock time used for tree search: 16.396 sec (0h:0m:16s)
+Total CPU time used: 200.429 sec (0h:3m:20s)
+Total wall-clock time used: 55.107 sec (0h:0m:55s)
 
 Computing bootstrap consensus tree...
 Reading input file results/concat_partitioned.splits.nex...
-52 taxa and 149 splits.
+52 taxa and 151 splits.
 Consensus tree written to results/concat_partitioned.contree
 Reading input trees file results/concat_partitioned.contree
 Log-likelihood of consensus tree: -43390.350
@@ -645,4 +645,4 @@ Ultrafast bootstrap approximation results written to:
   Consensus tree:                results/concat_partitioned.contree
   Screen log file:               results/concat_partitioned.log
 
-Date and Time: Thu Dec  3 09:58:50 2026
+Date and Time: Thu Dec  3 10:18:03 2026

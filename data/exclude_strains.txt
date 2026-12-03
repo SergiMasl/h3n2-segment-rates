@@ -13,3 +13,11 @@
 
 A/HUMAN/CHL/PUC_MVL_0120_25/2025
 A/KUNMING/1-VA10/2005
+
+# A/FREDERICO WESTPHALEN/LACENRS-2130/2012 - chimeric PB2. Divergence from
+#   consensus is 0.01-0.06 across the first 1800 columns, then a contiguous
+#   block at ~1801-2300 running 0.15-0.21, which is 8-15x the other 51
+#   sequences in those same windows. Overall p-distance is only 2.2x, so 03b
+#   does not catch it; found by 03c_chimera_scan.R.
+
+A/FREDERICO WESTPHALEN/LACENRS-2130/2012
