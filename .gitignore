@@ -36,3 +36,6 @@ paper_files/
 .Spotlight-V100
 .Trashes
 Thumbs.db
+
+# Date-randomization working files (168 TreeTime runs)
+results/.daterand/
