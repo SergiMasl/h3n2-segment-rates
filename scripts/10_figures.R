@@ -47,8 +47,11 @@ theme_pub <- function(base = 10) {
 }
 
 save_fig <- function(p, name, w, h) {
+  ## The built-in pdf device, not cairo_pdf: R needs XQuartz for cairo and
+  ## without it cairo_pdf fails with a warning rather than an error, so no
+  ## PDF is written and the script appears to succeed.
   ggsave(file.path(FIG, paste0(name, ".pdf")), p, width = w, height = h,
-         device = grDevices::cairo_pdf)
+         device = "pdf")
   ggsave(file.path(FIG, paste0(name, ".png")), p, width = w, height = h, dpi = 200)
   cat(sprintf("  %-28s %4.1f x %4.1f in\n", paste0(name, ".pdf/.png"), w, h))
 }
@@ -69,6 +72,9 @@ f1 <- function() {
   if (!requireNamespace("ggtree", quietly = TRUE)) {
     cat("  fig1  skipped (ggtree not installed)\n"); return(invisible())
   }
+  ## %<+% is an infix operator; ggtree:: cannot reach it, the package must
+  ## be attached.
+  suppressPackageStartupMessages(library(ggtree))
 
   txt <- gsub("\\[[^]]*\\]", "", readLines(nex, warn = FALSE))
   tmp <- tempfile(fileext = ".nex"); writeLines(txt, tmp)
@@ -88,11 +94,11 @@ f1 <- function() {
                     year = as.numeric(yr[tr$tip.label]),
                     stringsAsFactors = FALSE)
 
-  p <- ggtree::ggtree(tr, size = 0.3, colour = "grey35") %<+% dat +
-    ggtree::geom_tippoint(aes(colour = year), size = 1.6) +
+  p <- ggtree(tr, size = 0.3, colour = "grey35") %<+% dat +
+    geom_tippoint(aes(colour = year), size = 1.6) +
     scale_colour_gradient(low = YEAR_LO, high = YEAR_HI,
                           name = NULL, breaks = seq(2000, 2025, 5)) +
-    ggtree::theme_tree2() +
+    theme_tree2() +
     labs(x = "Year") +
     theme(legend.position = "right",
           legend.key.height = unit(1.2, "cm"),
@@ -193,8 +199,14 @@ f4 <- function() {
              Biostrings::translate(Biostrings::subseq(dna[1], 1,
                Biostrings::width(dna[1]) - Biostrings::width(dna[1]) %% 3),
                if.fuzzy.codon = "X")))
-    hit <- regexpr("QKLPGND", aa, fixed = TRUE)
-    if (hit > 0) offset <- as.integer(hit) - 1L
+    for (motif in c("QKLPGND", "QKLPGN", "QKIPGN", "QNLPGN")) {
+      hit <- regexpr(motif, aa, fixed = TRUE)
+      if (hit[1] > 0) { offset <- as.integer(hit[1]) - 1L; break }
+    }
+    if (is.na(offset))
+      cat(sprintf("        HA translation begins: %s\n", substr(aa, 1, 40)))
+  } else {
+    cat("        Biostrings unavailable; cannot derive H3 numbering\n")
   }
   if (is.na(offset)) {
     cat("  fig4  could not locate the HA1 N-terminus; plotting ORF numbering\n")
@@ -255,7 +267,14 @@ f5 <- function() {
     cat("  fig5  skipped (no date_randomization*.csv)\n"); return(invisible())
   }
   dr$rate <- suppressWarnings(as.numeric(dr$rate))
+  ## A shuffled replicate can return a rate of 0 or a negative slope, which a
+  ## log axis cannot show. Drop them and say how many, rather than letting
+  ## ggplot discard them silently.
   rnd <- dr[dr$replicate > 0 & !is.na(dr$rate), ]
+  n_drop <- sum(rnd$rate <= 0)
+  if (n_drop) cat(sprintf("        %d of %d shuffled replicates had rate <= 0 (not plotted)\n",
+                          n_drop, nrow(rnd)))
+  rnd <- rnd[rnd$rate > 0, ]
   obs <- sm[, c("gene", "obs_rate")]
 
   ord <- obs$gene[order(obs$obs_rate)]
@@ -296,6 +315,11 @@ f6 <- function() {
   save_fig(p, "fig6_ml_vs_bayes_rf", 6.0, 3.2)
 }
 
-f2(); f3(); f4(); f5(); f6(); f1()
+## Each figure is wrapped so one failure cannot stop the rest.
+for (fn in list(f1 = f1, f2 = f2, f3 = f3, f4 = f4, f5 = f5, f6 = f6)) {
+  r <- try(fn(), silent = TRUE)
+  if (inherits(r, "try-error"))
+    cat("  FAILED:", trimws(sub("^Error[^:]*:", "", as.character(r))), "\n")
+}
 
 cat("\n  figures/ written. Look at the PNGs before we move them into paper.Rmd.\n\n")
