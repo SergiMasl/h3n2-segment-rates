@@ -66,20 +66,34 @@ suppressPackageStartupMessages({library(ape); library(Biostrings)})
 a <- commandArgs(trailingOnly = TRUE)
 aln_in <- a[1]; tree_in <- a[2]; aln_out <- a[3]; tree_out <- a[4]
 
-safe <- function(x) gsub("_+", "_", gsub("[^A-Za-z0-9_]", "_", x))
+## 02_fetch_sequences.R and 07a_extract_cds.R sanitise strain names by
+## slightly different rules, so labels can disagree on strains carrying
+## parentheses or spaces. Match on a canonical form that discards every
+## non-alphanumeric character, then adopt the tree's labels for both files.
+canon <- function(x) toupper(gsub("[^A-Za-z0-9]", "", x))
+safe  <- function(x) gsub("_+", "_", gsub("[^A-Za-z0-9]", "_", x))
 
 dna <- readDNAStringSet(aln_in)
-names(dna) <- safe(names(dna))
-if (anyDuplicated(names(dna))) stop("Duplicate labels after sanitisation")
+tr  <- read.tree(tree_in)
 
-tr <- read.tree(tree_in)
-tr$tip.label <- safe(tr$tip.label)
+dk <- canon(names(dna))
+tk <- canon(tr$tip.label)
 
-miss <- setdiff(tr$tip.label, names(dna))
-if (length(miss)) stop("Tips absent from the alignment: ",
-                       paste(head(miss, 5), collapse = ", "))
+if (anyDuplicated(dk)) stop("Alignment labels collide once canonicalised")
+if (anyDuplicated(tk)) stop("Tree labels collide once canonicalised")
 
-dna <- dna[tr$tip.label]
+idx <- match(tk, dk)
+if (any(is.na(idx))) {
+  bad <- tr$tip.label[is.na(idx)]
+  stop("Tips with no alignment match: ", paste(head(bad, 5), collapse = ", "),
+       "\n  alignment labels look like: ",
+       paste(head(names(dna), 2), collapse = ", "))
+}
+
+dna <- dna[idx]
+tr$tip.label  <- safe(tr$tip.label)
+names(dna)    <- tr$tip.label
+
 writeXStringSet(dna, aln_out)
 write.tree(tr, tree_out)
 RSCRIPT
