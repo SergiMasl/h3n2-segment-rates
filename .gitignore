@@ -44,3 +44,6 @@ results/.daterand/
 results/mrbayes/*.ckp
 results/mrbayes/*.ckp~
 *~
+
+# HyPhy FUBAR caches (regenerable)
+results/hyphy/input/*.cache
