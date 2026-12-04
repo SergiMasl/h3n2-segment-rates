@@ -39,3 +39,8 @@ Thumbs.db
 
 # Date-randomization working files (168 TreeTime runs)
 results/.daterand/
+
+# MrBayes checkpoints and editor backups
+results/mrbayes/*.ckp
+results/mrbayes/*.ckp~
+*~
