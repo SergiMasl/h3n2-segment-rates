@@ -1,0 +1,9 @@
+"segment","gene","n_tips","rf","rf_max","rf_norm","bayes_polytomies","bayes_is_binary"
+1,"PB2",52,9,98,0.0918,1,FALSE
+2,"PB1",52,12,98,0.1224,1,FALSE
+3,"PA",52,14,98,0.1429,1,FALSE
+4,"HA",52,6,98,0.0612,1,FALSE
+5,"NP",52,17,98,0.1735,1,FALSE
+6,"NA",52,15,98,0.1531,1,FALSE
+7,"M",52,18,98,0.1837,1,FALSE
+8,"NS",52,23,98,0.2347,1,FALSE
