@@ -140,21 +140,32 @@ f3 <- function() {
   m <- merge(r[, c("gene", "class", "rate", "ci_low", "ci_high")],
              s[, c("gene", "dnds", "fubar_sites", "n_codons")], by = "gene")
 
+  ## The lower cluster crowds, so nudge those four labels apart by hand
+  ## rather than taking a dependency on ggrepel.
+  nud <- c(PB2 = 0.012, NP = 0.012, PB1 = -0.013, PA = 0.012,
+           M = 0.012, NS = 0.013, HA = 0.013, `NA` = 0.013)
+  m$ny <- m$dnds + unname(nud[m$gene])
+  m$nx <- ifelse(m$gene %in% c("PB2", "PB1"), m$rate + 1.1e-4, m$rate)
+
   p <- ggplot(m, aes(x = rate, y = dnds, colour = class)) +
+    annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0.22, ymax = 0.44,
+             fill = "grey95", colour = NA) +
     geom_errorbarh(aes(xmin = ci_low, xmax = ci_high), height = 0,
                    linewidth = 0.4, alpha = 0.6) +
     geom_point(aes(size = fubar_sites)) +
-    geom_text(aes(label = gene), vjust = -1.1, size = 3, show.legend = FALSE) +
-    scale_colour_manual(values = CLASS_COL) +
+    geom_text(aes(x = nx, y = ny, label = gene), size = 3,
+              show.legend = FALSE) +
+    scale_colour_manual(values = CLASS_COL, name = NULL) +
     scale_size_continuous(range = c(2, 6), breaks = c(0, 2, 10),
-                          name = "selected sites") +
+                          name = "selected\nsites") +
     scale_x_continuous(limits = c(0, NA),
                        labels = function(x) format(x, scientific = TRUE)) +
-    expand_limits(y = c(0.05, 0.42)) +
+    coord_cartesian(ylim = c(0.07, 0.42)) +
     labs(x = expression("substitution rate (site"^-1~"year"^-1*")"),
          y = "dN/dS (summed FUBAR beta / alpha)") +
     theme_pub() +
-    theme(legend.position = "right", legend.title = element_text(size = 8))
+    theme(legend.position = "right",
+          legend.title = element_text(size = 8, colour = "grey30"))
   save_fig(p, "fig3_rate_vs_dnds", 6.5, 4.2)
 }
 
@@ -163,6 +174,7 @@ f3 <- function() {
 f4 <- function() {
   st <- rd(file.path(RES, "selected_sites.csv"))
   s  <- rd(file.path(RES, "selection_summary.csv"))
+  cds <- "data/processed/cds/segment4_HA_cds.fasta"
   if (is.null(st) || is.null(s)) {
     cat("  fig4  skipped (no selected_sites.csv)\n"); return(invisible())
   }
@@ -170,17 +182,68 @@ f4 <- function() {
   if (!nrow(ha)) { cat("  fig4  skipped (no HA FUBAR sites)\n"); return(invisible()) }
   ncod <- s$n_codons[s$gene == "HA"][1]
 
+  ## H3 numbering is the mature-protein numbering: position 1 is the first
+  ## residue after the signal peptide. Rather than assume a 16-residue signal
+  ## peptide, locate the HA1 N-terminal motif QKLPGND in the translated ORF
+  ## and derive the offset. Printed so it can be checked.
+  offset <- NA_integer_
+  if (file.exists(cds) && requireNamespace("Biostrings", quietly = TRUE)) {
+    dna <- Biostrings::readDNAStringSet(cds)
+    aa  <- suppressWarnings(as.character(
+             Biostrings::translate(Biostrings::subseq(dna[1], 1,
+               Biostrings::width(dna[1]) - Biostrings::width(dna[1]) %% 3),
+               if.fuzzy.codon = "X")))
+    hit <- regexpr("QKLPGND", aa, fixed = TRUE)
+    if (hit > 0) offset <- as.integer(hit) - 1L
+  }
+  if (is.na(offset)) {
+    cat("  fig4  could not locate the HA1 N-terminus; plotting ORF numbering\n")
+    offset <- 0L
+  } else {
+    cat(sprintf("        signal peptide %d residues -> H3 number = ORF - %d\n",
+                offset, offset))
+  }
+
+  HA1_END_ORF <- 329L + offset          # H3 329 is the last HA1 residue
+  KOEL7 <- c(145, 155, 156, 158, 159, 189, 193)
+
+  ha$h3    <- ha$codon - offset
+  ha$chain <- ifelse(ha$codon <= HA1_END_ORF, "HA1", "HA2")
+  ha$lab   <- ifelse(ha$chain == "HA1", as.character(ha$h3),
+                     paste0("HA2 ", ha$codon - HA1_END_ORF))
+  ha$koel  <- ha$chain == "HA1" & ha$h3 %in% KOEL7
+  ha$lab[ha$koel] <- paste0(ha$lab[ha$koel], "*")
+
   p <- ggplot(ha, aes(x = codon, y = statistic)) +
-    geom_segment(aes(xend = codon, y = 0.9, yend = statistic),
-                 colour = "#D55E00", linewidth = 0.5) +
-    geom_point(colour = "#D55E00", size = 2) +
-    geom_text(aes(label = codon), vjust = -0.9, size = 2.6, colour = "grey25") +
+    annotate("rect", xmin = 1, xmax = HA1_END_ORF, ymin = -Inf, ymax = Inf,
+             fill = "grey96", colour = NA) +
+    geom_vline(xintercept = HA1_END_ORF, linetype = "22",
+               colour = "grey55", linewidth = 0.4) +
+    geom_segment(aes(xend = codon, y = 0.895, yend = statistic,
+                     colour = koel), linewidth = 0.5) +
+    geom_point(aes(colour = koel, shape = koel), size = 2.2) +
+    geom_text(aes(label = lab), vjust = -1.0, size = 2.6, colour = "grey20") +
+    scale_colour_manual(values = c(`FALSE` = "#D55E00", `TRUE` = "#0072B2"),
+                        labels = c("positively selected",
+                                   "Koel-7 antigenic position"),
+                        name = NULL) +
+    scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 17),
+                       labels = c("positively selected",
+                                  "Koel-7 antigenic position"),
+                       name = NULL) +
+    annotate("text", x = HA1_END_ORF / 2, y = 0.898, label = "HA1",
+             size = 3, colour = "grey45") +
+    annotate("text", x = (HA1_END_ORF + ncod) / 2, y = 0.898, label = "HA2",
+             size = 3, colour = "grey45") +
     scale_x_continuous(limits = c(1, ncod), expand = expansion(mult = 0.02)) +
-    scale_y_continuous(limits = c(0.9, 1.01), breaks = c(0.9, 0.95, 1.0)) +
-    labs(x = "codon position in HA", y = "posterior Prob(beta > alpha)") +
+    scale_y_continuous(limits = c(0.893, 1.005), breaks = c(0.9, 0.95, 1.0)) +
+    labs(x = "codon position in the HA open reading frame",
+         y = "posterior Prob(beta > alpha)") +
     theme_pub()
-  save_fig(p, "fig4_ha_selected_sites", 6.5, 3.0)
-  cat("        (antigenic sites A-E not yet marked -- needs H3 numbering)\n")
+
+  save_fig(p, "fig4_ha_selected_sites", 6.8, 3.4)
+  cat(sprintf("        %d of %d sites are Koel-7 antigenic positions\n",
+              sum(ha$koel), nrow(ha)))
 }
 
 ## ---- Figure 5: date-randomization test -----------------------------------
@@ -199,18 +262,23 @@ f5 <- function() {
   rnd$gene <- factor(rnd$gene, levels = ord)
   obs$gene <- factor(obs$gene, levels = ord)
 
+  rnd$what <- "dates shuffled (20 replicates)"
+  obs$what <- "observed"
+
   p <- ggplot() +
-    geom_jitter(data = rnd, aes(x = rate, y = gene), width = 0, height = 0.18,
-                colour = "grey65", size = 0.9, alpha = 0.8) +
-    geom_point(data = obs, aes(x = obs_rate, y = gene),
-               colour = "#D55E00", size = 2.6, shape = 18) +
+    geom_jitter(data = rnd, aes(x = rate, y = gene, colour = what),
+                width = 0, height = 0.18, size = 0.9, alpha = 0.8) +
+    geom_point(data = obs, aes(x = obs_rate, y = gene, colour = what),
+               size = 2.8, shape = 18) +
+    scale_colour_manual(values = c("dates shuffled (20 replicates)" = "grey60",
+                                   "observed" = "#D55E00"), name = NULL) +
+    guides(colour = guide_legend(override.aes = list(
+      size = c(1.8, 2.8), shape = c(16, 18)))) +
     scale_x_log10(labels = function(x) format(x, scientific = TRUE)) +
     labs(x = expression("substitutions site"^-1~"year"^-1~"(log scale)"),
          y = NULL) +
-    theme_pub() +
-    theme(legend.position = "none")
-  save_fig(p, "fig5_date_randomization", 6.0, 3.6)
-  cat("        grey = 20 shuffled-date replicates, orange diamond = observed\n")
+    theme_pub()
+  save_fig(p, "fig5_date_randomization", 6.2, 3.8)
 }
 
 ## ---- Optional: ML vs Bayesian topology -----------------------------------
