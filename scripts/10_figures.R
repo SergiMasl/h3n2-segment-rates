@@ -105,9 +105,12 @@ f1 <- function() {
           panel.grid.major.x = element_line(linewidth = 0.25, colour = "grey90"))
 
   ## Convert the x axis from "years since root" to calendar years.
-  p <- p + scale_x_continuous(
-    breaks = seq(0, ceiling(max(dep)), by = 5),
-    labels = function(b) round(root_year + b))
+  ## ggtree's x is years since the root; relabel on round calendar years.
+  yr_breaks <- seq(ceiling(root_year / 5) * 5,
+                   floor(root_year + max(dep)), by = 5)
+  p <- p + scale_x_continuous(breaks = yr_breaks - root_year,
+                              labels = yr_breaks)
+  cat(sprintf("        inferred root date %.1f\n", root_year))
 
   save_fig(p, "fig1_ha_timetree", 6.5, 7.0)
 }
@@ -199,9 +202,14 @@ f4 <- function() {
              Biostrings::translate(Biostrings::subseq(dna[1], 1,
                Biostrings::width(dna[1]) - Biostrings::width(dna[1]) %% 3),
                if.fuzzy.codon = "X")))
-    for (motif in c("QKLPGND", "QKLPGN", "QKIPGN", "QNLPGN")) {
-      hit <- regexpr(motif, aa, fixed = TRUE)
-      if (hit[1] > 0) { offset <- as.integer(hit[1]) - 1L; break }
+    ## Anchor on motifs with a known position in the MATURE HA1 sequence.
+    ## QKLPGNDNSTATLCLGHHAVPNG... is HA1 residue 1 onward, but position 5
+    ## varies between strains (this panel's reference has QKLPVND), so the
+    ## conserved ATLCLGHHA block at HA1 residues 11-19 is the reliable anchor.
+    anchors <- list(c("ATLCLGHHA", 11), c("CLGHHA", 13), c("QKLP", 1))
+    for (a in anchors) {
+      hit <- regexpr(a[1], aa, fixed = TRUE)
+      if (hit[1] > 0) { offset <- as.integer(hit[1]) - as.integer(a[2]); break }
     }
     if (is.na(offset))
       cat(sprintf("        HA translation begins: %s\n", substr(aa, 1, 40)))
