@@ -16,144 +16,449 @@ knitr::opts_chunk$set(
   message    = FALSE,
   warning    = FALSE,
   fig.align  = "center",
-  fig.width  = 7,
-  fig.height = 4.5
+  fig.pos    = "htbp",
+  out.width  = "\\textwidth"
 )
 
-library(readr); library(dplyr); library(stringr); library(ggplot2)
-library(ape);   library(treeio); library(ggtree); library(knitr)
+library(ggplot2); library(ape); library(knitr)
+
+## Segment 6's gene is literally called "NA". read.csv turns that into a
+## missing value by default, which silently drops neuraminidase from every
+## table and figure, so na.strings = "" everywhere.
+rd <- function(p) if (file.exists(p))
+  utils::read.csv(p, stringsAsFactors = FALSE, na.strings = "") else NULL
+
+## Okabe-Ito blue and vermillion. Validated colourblind-safe: worst adjacent
+## pair dE 21.9 under protanopia, 31.2 under normal vision. Gene names appear
+## as axis or direct labels in every figure, so identity is never colour-alone.
+CLASS_COL <- c(surface = "#D55E00", internal = "#0072B2")
+YEAR_LO   <- "#9ECAE1"; YEAR_HI <- "#08306B"
+
+theme_pub <- function(base = 10) {
+  theme_minimal(base_size = base) +
+    theme(panel.grid.minor = element_blank(),
+          panel.grid.major = element_line(linewidth = 0.25, colour = "grey88"),
+          axis.title = element_text(colour = "grey20"),
+          axis.text  = element_text(colour = "grey25"),
+          legend.position = "top", legend.title = element_blank(),
+          legend.key.size = unit(0.8, "lines"),
+          plot.title = element_blank())
+}
+
+rates   <- rd("results/rates_per_segment.csv")
+sel     <- rd("results/selection_summary.csv")
+sites   <- rd("results/selected_sites.csv")
+aln     <- rd("results/alignment_stats.csv")
+models  <- rd("results/model_selection.csv")
+drand   <- rd("results/date_randomization_summary.csv")
+conv    <- rd("results/mrbayes_convergence.csv")
+topo    <- rd("results/topology_comparison.csv")
+attr_t  <- rd("data/processed/attrition.csv")
 ```
 
-<!-- ==========================================================================
-STRUCTURE (from the course guidelines - write as a paper, not as answers):
-  - What phylogenetic/evolutionary question? Why does it matter?
-  - What prior work exists, and why does it not answer this question?
-  - What are the methods, with exact parameters?
-  - What are the results? Reference every figure in the text.
-  - What are the conclusions and future directions?
+<!-- ===========================================================================
+     WRITING NOTES - delete before submitting.
 
-HEAVY TOOLS RUN OUTSIDE THE KNIT. Chunks below read saved files from
-results/. Shell commands are shown with eval=FALSE for the record.
-=========================================================================== -->
+     Captions below are minimal descriptive stubs. The rubric wants each
+     figure to have a STANDALONE caption: a reader should understand the
+     panel without the body text. Expand each one to state what is plotted,
+     what the colours and shapes mean, what n is, and what the reader should
+     take from it.
+
+     Every figure must also be referred to in the text with \@ref(fig:label).
+     The labels are: fig-tree, fig-rates, fig-rate-dnds, fig-ha-sites,
+     fig-daterand, fig-rf.
+     Tables: tab-attrition, tab-models, tab-rates, tab-daterand,
+     tab-selection, tab-convergence.
+============================================================================ -->
 
 # Introduction
 
-<!-- Your text. Cover:
-     - influenza A is segmented; surface (HA, NA) vs internal proteins
-     - antibody pressure acts on surface proteins only
+<!-- Cover:
+     - influenza A is segmented; HA/NA surface vs six internal proteins
+     - antibody pressure acts on the surface proteins
      - why rate heterogeneity across segments is expected
-     - why this matters for vaccine strain selection
-     - what prior work has shown and what it leaves open
--->
+     - why it matters for vaccine strain selection
+     - what prior work shows and what it leaves open
+     Needs citations: antigenic drift, H3 antigenic sites, vaccine strain
+     selection, prior segment rate estimates, NS1 as interferon antagonist. -->
 
 # Methods
 
-## Data acquisition
+## Data acquisition and curation
 
-<!-- Your text. Facts available to you:
-     - NCBI Virus, retrieved 2026-11-23
-     - filters: Influenza A virus taxid:11320; Host Homo sapiens taxid:9606;
-       Collection Date 2000-01-01 to 2025-12-31
-     - 878,452 records retrieved
-     - subtype from the Genotype field (489,892 H3N2 records)
-     - completeness enforced by per-segment length thresholds, because NCBI's
+<!-- Facts available:
+     - NCBI Virus, retrieved 2026-11-23 [@ncbivirus]
+     - filters: Influenza A taxid:11320; host Homo sapiens taxid:9606;
+       collection date 2000-01-01 to 2025-12-31
+     - 878,452 records; subtype from the Genotype field
+     - completeness enforced by per-segment length bounds, because NCBI's
        completeness flag is set on only 2,523 of 878,452 records
-     - strains with all 8 segments retained: 41,692
-     - subsampled 2 per year across 2000-2025 -> 52 strains, 416 sequences
-     - 2020 was the thinnest year (239 complete strains available) owing to
-       reduced influenza circulation during COVID-19 distancing measures
--->
+     - 2 strains per year, 2000-2025 -> 52 strains, 416 sequences
+     - 2020 was the thinnest year (239 complete strains) owing to reduced
+       influenza circulation during COVID-19 distancing measures -->
 
-```{r attrition-table}
-# attr <- read_csv("data/processed/attrition.csv")
-# kable(attr, caption = "Records retained at each filtering step.")
+```{r tab-attrition}
+if (!is.null(attr_t)) kable(attr_t, booktabs = TRUE,
+  caption = "Records and strains retained at each filtering step.")
 ```
 
-```{r sampling-table}
-# samp <- read_csv("data/processed/sampling_summary.csv")
-# kable(samp, caption = "Strains selected per collection year.")
-```
+### Sequence-level quality control
+
+<!-- This subsection is a genuine contribution; do not undersell it.
+     Three records passed every metadata filter and were removed only after
+     inspecting the sequences:
+       1. an NP record 1778 bp against ~1565 bp, 5' NP and 3' H3 HA
+          -> caught by a per-segment maximum length
+       2. A/HUMAN/CHL/PUC_MVL_0120_25/2025, annotated H3N2 but H1N1pdm09:
+          HA translates to the H1 HA1 N-terminus DTLCIGYHANNS; HA and NA at
+          p-distance ~0.48 -> caught by a median-pairwise-distance screen
+       3. A/FREDERICO WESTPHALEN/LACENRS-2130/2012, PB2 with a contiguous
+          ~500 bp block at 15-21% divergence against 0.01-0.06 elsewhere
+          -> caught by a sliding-window screen; overall distance only 2.2x
+     State that neither Organism_Name nor Genotype reliably gives subtype. -->
 
 ## Alignment
 
 ```{bash mafft-cmd, eval=FALSE, echo=TRUE}
-# commands as run
+mafft --localpair --maxiterate 1000 --thread 4 --preservecase \
+      data/processed/segment${N}_${GENE}.fasta \
+    > data/processed/segment${N}_${GENE}_aligned.fasta
 ```
+
+<!-- Also describe the codon alignments used for selection analysis:
+     CDS pulled from GenBank annotations (longest CDS per record, which
+     selects PB1 over PB1-F2, PA over PA-X, M1 over M2, NS1 over NEP);
+     proteins aligned with MAFFT and the alignment projected back onto
+     codons, so no gap can fall inside a codon; terminal stops stripped.
+     M and NS therefore represent M1 and NS1 only -- the overlapping
+     products are in different frames and cannot share a codon alignment. -->
 
 ## Model selection and phylogenetic inference
 
 ```{bash iqtree-cmd, eval=FALSE, echo=TRUE}
-# commands as run
+iqtree3 -s data/processed/segment${N}_${GENE}_aligned.fasta \
+        -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 \
+        --prefix results/segment${N}_${GENE}
+
+iqtree3 -p results/concat_input -m MFP -B 1000 --alrt 1000 \
+        -T AUTO --seed 20261203 --prefix results/concat_partitioned
 ```
 
-```{r model-table}
-# Best-fit model per segment, from the .iqtree files.
+```{r tab-models}
+if (!is.null(models) && !is.null(aln)) {
+  m <- merge(models[, c("segment", "gene", "aln_length", "best_model_BIC",
+                        "log_likelihood")],
+             aln[, c("segment", "gap_fraction")], by = "segment")
+  m <- m[order(m$segment), ]
+  names(m) <- c("Segment", "Gene", "Alignment (bp)", "Best model (BIC)",
+                "log L", "Gap fraction")
+  kable(m, booktabs = TRUE, row.names = FALSE, digits = 4,
+        caption = "Alignment length, best-fit substitution model selected by ModelFinder, and log-likelihood for each segment.")
+}
+```
+
+## Bayesian inference
+
+```{bash mrbayes-cmd, eval=FALSE, echo=TRUE}
+# lset nst=6 rates=invgamma;   GTR+I+G contains every model ModelFinder
+#                              selected as a special case; MrBayes offers
+#                              only nst = 1, 2 or 6.
+# mcmcp ngen=10000000 samplefreq=1000 nruns=2 nchains=4
+#       stoprule=yes stopval=0.005;
 ```
 
 ## Molecular clock
 
 ```{bash treetime-cmd, eval=FALSE, echo=TRUE}
-# commands as run
+treetime --aln data/processed/segment${N}_${GENE}_aligned.fasta \
+         --tree results/segment${N}_${GENE}.treefile \
+         --dates results/dates.csv --outdir results/treetime/segment${N}_${GENE} \
+         --clock-filter 0 --reroot least-squares --covariation --confidence
 ```
 
-## Selection tests
+<!-- Say why the clock filter is disabled: TreeTime's default would remove
+     different tips in different segments, and the comparison requires
+     identical taxa throughout. Say that dates were converted to decimal
+     years so month- and year-resolution records are not forced to 1 January.
+     Describe the date-randomization test: 20 replicates per segment with
+     collection dates shuffled among tips. -->
+
+## Selection analysis
 
 ```{bash hyphy-cmd, eval=FALSE, echo=TRUE}
-# commands as run
+hyphy CPU=4 fubar  --alignment ${ALN} --tree ${TREE} --output ${OUT}.fubar.json
+hyphy CPU=4 meme   --alignment ${ALN} --tree ${TREE} --output ${OUT}.meme.json
+hyphy CPU=4 busted --alignment ${ALN} --tree ${TREE} --output ${OUT}.busted.json
+hyphy CPU=4 busted --alignment ${ALN} --tree ${TREE} --srv No \
+                   --output ${OUT}.bustednosrv.json
 ```
+
+<!-- Note that HyPhy 2.5 runs BUSTED with synonymous rate variation by
+     default [@wisotsky2020], and that the --srv No run is a sensitivity
+     analysis, not the primary result. -->
+
+## Software
+
+<!-- MAFFT 7.526 [@katoh2013]; IQ-TREE 3.1.4 [@wong2026] with ModelFinder
+     [@kalyaanamoorthy2017] and UFBoot2 [@hoang2018]; MrBayes 3.2.10
+     [@ronquist2012]; TreeTime 0.12.1 [@sagulenko2018]; HyPhy 2.5.104 with
+     FUBAR [@murrell2013], MEME [@murrell2012] and BUSTED [@murrell2015];
+     R with ape [@paradis2019] and ggtree [@yu2017]. -->
 
 # Results
 
 ## Phylogenetic structure
 
-```{r fig-tree, fig.cap="Time-scaled maximum-likelihood phylogeny of 52 human seasonal H3N2 strains inferred from segment 4 (HA). Tips are coloured by collection year. Node support shows SH-aLRT / ultrafast bootstrap."}
-plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
-# tr <- read.tree("results/segment4_HA.treefile")
-# ggtree(tr) + ...
+```{r fig-tree, fig.cap="Time-scaled maximum-likelihood phylogeny of 52 human seasonal H3N2 strains inferred from segment 4 (HA). Tip colour indicates collection year.", fig.width=6.5, fig.height=7.5}
+nex <- "results/treetime/segment4_HA/timetree.nexus"
+if (file.exists(nex) && requireNamespace("ggtree", quietly = TRUE)) {
+  suppressPackageStartupMessages(library(ggtree))
+  txt <- gsub("\\[[^]]*\\]", "", readLines(nex, warn = FALSE))
+  tmp <- tempfile(fileext = ".nex"); writeLines(txt, tmp)
+  tr  <- ape::read.nexus(tmp); unlink(tmp)
+
+  d  <- rd("results/dates.csv"); yr <- setNames(d$date, d$name)
+  dep <- ape::node.depth.edgelength(tr)[seq_len(ape::Ntip(tr))]
+  names(dep) <- tr$tip.label
+  cm <- intersect(names(yr), names(dep))
+  root_year <- stats::median(yr[cm] - dep[cm])
+
+  dat <- data.frame(label = tr$tip.label,
+                    year = as.numeric(yr[tr$tip.label]))
+  yb <- seq(ceiling(root_year / 5) * 5, floor(root_year + max(dep)), by = 5)
+
+  ggtree(tr, size = 0.3, colour = "grey35") %<+% dat +
+    geom_tippoint(aes(colour = year), size = 1.6) +
+    scale_colour_gradient(low = YEAR_LO, high = YEAR_HI, name = NULL,
+                          breaks = seq(2000, 2025, 5)) +
+    scale_x_continuous(breaks = yb - root_year, labels = yb) +
+    theme_tree2() + labs(x = "Year") +
+    theme(legend.position = "right",
+          legend.key.height = unit(1.2, "cm"),
+          panel.grid.major.x = element_line(linewidth = 0.25, colour = "grey90"))
+}
 ```
 
 Figure \@ref(fig:fig-tree) shows ...
 
 ## Substitution rates by segment
 
-```{r fig-rates, fig.cap="Per-segment substitution rates with 95\\% confidence intervals, estimated from tip-dated phylogenies. Surface glycoprotein segments (HA, NA) are shown in a contrasting colour."}
-plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
-# rates <- read_csv("results/rates_per_segment.csv")
-# ggplot(rates, aes(x = reorder(gene, rate), y = rate, colour = class)) +
-#   geom_pointrange(aes(ymin = ci_low, ymax = ci_high)) +
-#   coord_flip() + labs(x = NULL, y = "substitutions / site / year")
+```{r tab-rates}
+if (!is.null(rates)) {
+  r <- rates[order(-rates$rate),
+             c("gene", "class", "aln_length", "rate", "ci_low", "ci_high", "r2")]
+  names(r) <- c("Gene", "Class", "Alignment (bp)", "Rate",
+                "CI lower", "CI upper", "$R^2$")
+  kable(r, booktabs = TRUE, row.names = FALSE, digits = c(0,0,0,6,6,6,2),
+        escape = FALSE,
+        caption = "Substitution rates per site per year with 95 percent confidence intervals, from tip-dated root-to-tip regression.")
+}
+```
+
+```{r fig-rates, fig.cap="Per-segment substitution rates with 95 percent confidence intervals. Surface glycoprotein segments are shown in a contrasting colour.", fig.width=6, fig.height=3.6}
+if (!is.null(rates)) {
+  r <- rates; r$gene <- factor(r$gene, levels = r$gene[order(r$rate)])
+  ggplot(r, aes(x = rate, y = gene, colour = class)) +
+    geom_errorbarh(aes(xmin = ci_low, xmax = ci_high), height = 0,
+                   linewidth = 0.6) +
+    geom_point(size = 2.4) +
+    scale_colour_manual(values = CLASS_COL) +
+    scale_x_continuous(limits = c(0, NA),
+                       labels = function(x) format(x, scientific = TRUE)) +
+    labs(x = expression("substitutions site"^-1~"year"^-1), y = NULL) +
+    theme_pub()
+}
 ```
 
 Figure \@ref(fig:fig-rates) shows ...
 
-## Surface versus internal segments
-
-```{r fig-surface-internal, fig.cap="Comparison of substitution rates between surface (HA, NA) and internal (PB2, PB1, PA, NP, M, NS) segments."}
-plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
+```{r tab-daterand}
+if (!is.null(drand)) {
+  d <- drand[order(drand$segment),
+             c("gene", "obs_rate", "rand_mean", "rand_max", "ratio", "verdict")]
+  names(d) <- c("Gene", "Observed", "Randomised mean", "Randomised max",
+                "Observed / randomised", "Result")
+  kable(d, booktabs = TRUE, row.names = FALSE, digits = c(0,6,7,7,1,0),
+        caption = "Date-randomization test. Twenty replicates per segment with collection dates shuffled among tips.")
+}
 ```
 
-Figure \@ref(fig:fig-surface-internal) shows ...
+```{r fig-daterand, fig.cap="Observed substitution rate against 20 date-randomized replicates per segment, on a log scale.", fig.width=6.2, fig.height=3.8}
+dr <- rd("results/date_randomization.csv")
+if (!is.null(dr) && !is.null(drand)) {
+  dr$rate <- suppressWarnings(as.numeric(dr$rate))
+  rnd <- dr[dr$replicate > 0 & !is.na(dr$rate) & dr$rate > 0, ]
+  obs <- drand[, c("gene", "obs_rate")]
+  ord <- obs$gene[order(obs$obs_rate)]
+  rnd$gene <- factor(rnd$gene, levels = ord)
+  obs$gene <- factor(obs$gene, levels = ord)
+  rnd$what <- "dates shuffled (20 replicates)"; obs$what <- "observed"
 
-<!-- NOTE: n = 2 surface vs n = 6 internal. Report effect size and confidence
-     intervals; avoid significance claims the design cannot support. -->
-
-## Positive selection
-
-```{r fig-selection, fig.cap="Positively selected codons in HA identified by MEME and FUBAR, with the classical H3 antigenic sites A--E indicated."}
-plot.new(); text(0.5, 0.5, "placeholder", cex = 1.2)
+  ggplot() +
+    geom_jitter(data = rnd, aes(x = rate, y = gene, colour = what),
+                width = 0, height = 0.18, size = 0.9, alpha = 0.8) +
+    geom_point(data = obs, aes(x = obs_rate, y = gene, colour = what),
+               size = 2.8, shape = 18) +
+    scale_colour_manual(values = c("dates shuffled (20 replicates)" = "grey60",
+                                   "observed" = "#D55E00"), name = NULL) +
+    guides(colour = guide_legend(override.aes =
+             list(size = c(1.8, 2.8), shape = c(16, 18)))) +
+    scale_x_log10(labels = function(x) format(x, scientific = TRUE)) +
+    labs(x = expression("substitutions site"^-1~"year"^-1~"(log scale)"),
+         y = NULL) +
+    theme_pub()
+}
 ```
 
-Figure \@ref(fig:fig-selection) shows ...
+Figure \@ref(fig:fig-daterand) shows ...
+
+## Selection
+
+```{r tab-selection}
+if (!is.null(sel)) {
+  s <- sel[order(-sel$dnds),
+           c("gene", "class", "n_codons", "fubar_sites", "meme_sites",
+             "dnds", "busted_p")]
+  names(s) <- c("Gene", "Class", "Codons", "FUBAR sites", "MEME sites",
+                "dN/dS", "BUSTED $p$")
+  kable(s, booktabs = TRUE, row.names = FALSE, digits = c(0,0,0,0,0,3,3),
+        escape = FALSE,
+        caption = "Positively selected codons per segment. FUBAR sites are codons with posterior Prob(beta > alpha) above 0.9; MEME sites have p no greater than 0.05.")
+}
+```
+
+```{r fig-rate-dnds, fig.cap="Substitution rate against dN/dS for each segment. Point size indicates the number of positively selected codons identified by FUBAR.", fig.width=6.5, fig.height=4.2}
+if (!is.null(rates) && !is.null(sel)) {
+  m <- merge(rates[, c("gene", "class", "rate", "ci_low", "ci_high")],
+             sel[, c("gene", "dnds", "fubar_sites")], by = "gene")
+  nud <- c(PB2 = 0.012, NP = 0.012, PB1 = -0.013, PA = 0.012,
+           M = 0.012, NS = 0.013, HA = 0.013, `NA` = 0.013)
+  m$ny <- m$dnds + unname(nud[m$gene])
+  m$nx <- ifelse(m$gene %in% c("PB2", "PB1"), m$rate + 1.1e-4, m$rate)
+
+  ggplot(m, aes(x = rate, y = dnds, colour = class)) +
+    annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0.22, ymax = 0.44,
+             fill = "grey95", colour = NA) +
+    geom_errorbarh(aes(xmin = ci_low, xmax = ci_high), height = 0,
+                   linewidth = 0.4, alpha = 0.6) +
+    geom_point(aes(size = fubar_sites)) +
+    geom_text(aes(x = nx, y = ny, label = gene), size = 3, show.legend = FALSE) +
+    scale_colour_manual(values = CLASS_COL, name = NULL) +
+    scale_size_continuous(range = c(2, 6), breaks = c(0, 2, 10),
+                          name = "selected\nsites") +
+    scale_x_continuous(limits = c(0, NA),
+                       labels = function(x) format(x, scientific = TRUE)) +
+    coord_cartesian(ylim = c(0.07, 0.42)) +
+    labs(x = expression("substitution rate (site"^-1~"year"^-1*")"),
+         y = "dN/dS (summed FUBAR beta / alpha)") +
+    theme_pub() +
+    theme(legend.position = "right",
+          legend.title = element_text(size = 8, colour = "grey30"))
+}
+```
+
+Figure \@ref(fig:fig-rate-dnds) shows ...
+
+```{r fig-ha-sites, fig.cap="Positively selected codons in HA, numbered in H3 convention. Triangles mark positions among the seven residues near the receptor binding site that drive major antigenic change.", fig.width=6.8, fig.height=3.4}
+if (!is.null(sites) && !is.null(sel)) {
+  ha <- sites[sites$gene == "HA" & sites$method == "FUBAR", ]
+  ncod <- sel$n_codons[sel$gene == "HA"][1]
+
+  offset <- 16L
+  cds <- "data/processed/cds/segment4_HA_cds.fasta"
+  if (file.exists(cds) && requireNamespace("Biostrings", quietly = TRUE)) {
+    dna <- Biostrings::readDNAStringSet(cds)
+    aa  <- suppressWarnings(as.character(Biostrings::translate(
+             Biostrings::subseq(dna[1], 1, Biostrings::width(dna[1]) -
+               Biostrings::width(dna[1]) %% 3), if.fuzzy.codon = "X")))
+    h <- regexpr("ATLCLGHHA", aa, fixed = TRUE)
+    if (h[1] > 0) offset <- as.integer(h[1]) - 11L
+  }
+  HA1_END <- 329L + offset
+  KOEL7   <- c(145, 155, 156, 158, 159, 189, 193)
+
+  ha$h3    <- ha$codon - offset
+  ha$koel  <- ha$codon <= HA1_END & ha$h3 %in% KOEL7
+  ha$lab   <- ifelse(ha$codon <= HA1_END, as.character(ha$h3),
+                     paste0("HA2 ", ha$codon - HA1_END))
+  ha$lab[ha$koel] <- paste0(ha$lab[ha$koel], "*")
+
+  ggplot(ha, aes(x = codon, y = statistic)) +
+    annotate("rect", xmin = 1, xmax = HA1_END, ymin = -Inf, ymax = Inf,
+             fill = "grey96", colour = NA) +
+    geom_vline(xintercept = HA1_END, linetype = "22", colour = "grey55",
+               linewidth = 0.4) +
+    geom_segment(aes(xend = codon, y = 0.895, yend = statistic, colour = koel),
+                 linewidth = 0.5) +
+    geom_point(aes(colour = koel, shape = koel), size = 2.2) +
+    geom_text(aes(label = lab), vjust = -1.0, size = 2.6, colour = "grey20") +
+    scale_colour_manual(values = c(`FALSE` = "#D55E00", `TRUE` = "#0072B2"),
+      labels = c("positively selected", "antigenic position"), name = NULL) +
+    scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 17),
+      labels = c("positively selected", "antigenic position"), name = NULL) +
+    annotate("text", x = 45, y = 0.898, label = "HA1", size = 3, colour = "grey45") +
+    annotate("text", x = (HA1_END + ncod) / 2, y = 0.898, label = "HA2",
+             size = 3, colour = "grey45") +
+    scale_x_continuous(limits = c(1, ncod), expand = expansion(mult = 0.02)) +
+    scale_y_continuous(limits = c(0.893, 1.005), breaks = c(0.9, 0.95, 1.0)) +
+    labs(x = "codon position in the HA open reading frame",
+         y = "posterior Prob(beta > alpha)") +
+    theme_pub()
+}
+```
+
+Figure \@ref(fig:fig-ha-sites) shows ...
+
+## Comparison of inference methods
+
+```{r tab-convergence}
+if (!is.null(conv)) {
+  c2 <- conv[order(conv$segment),
+             c("gene", "asdsf", "worst_minESS", "worst_avgESS", "max_PSRF")]
+  names(c2) <- c("Gene", "ASDSF", "Worst min ESS", "Worst avg ESS", "Max PSRF")
+  kable(c2, booktabs = TRUE, row.names = FALSE, digits = c(0,5,1,1,4),
+        caption = "MrBayes convergence diagnostics. Values are for the worst-mixing parameter in each analysis, not the average.")
+}
+```
+
+```{r fig-rf, fig.cap="Robinson-Foulds distance between the maximum-likelihood and Bayesian consensus topologies for each segment, normalised by its maximum for an unrooted tree of 52 taxa.", fig.width=6, fig.height=3.2}
+if (!is.null(topo)) {
+  t2 <- topo; t2$gene <- factor(t2$gene, levels = t2$gene[order(t2$rf_norm)])
+  ggplot(t2, aes(x = 100 * rf_norm, y = gene)) +
+    geom_col(fill = "#0072B2", width = 0.6) +
+    labs(x = "normalised Robinson-Foulds distance (%)", y = NULL) +
+    theme_pub()
+}
+```
+
+Figure \@ref(fig:fig-rf) shows ...
 
 # Discussion
 
-<!-- Your text. Include limitations:
-     - n = 2 vs n = 6 for the surface/internal comparison
+<!-- Points the results support:
+     - HA is the fastest segment and separates from all six internal segments
+       on 95% CI; NA overlaps four of six, so the surface/internal dichotomy
+       explains less than hypothesised
+     - dN/dS splits the genome into two groups with no overlap, and the
+       boundary is not surface/internal: NS1 has the highest dN/dS in the
+       genome and is the only internal segment with positively selected sites
+     - two of HA's ten selected codons are at positions that drive major
+       antigenic change [@koel2013]
+     - the two measures differ in magnitude for a reason: synonymous change
+       dominates whole-segment nucleotide rates and accumulates everywhere,
+       while selection acts on specific residues in specific proteins
+
+     Limitations to state plainly:
+     - n = 2 surface vs n = 6 internal. The exact Wilcoxon floor at this
+       design is p = 0.0714, so perfect separation cannot reach p < 0.05
+     - BUSTED finds no significant gene-wide episodic selection under either
+       SRV specification after correction for eight tests
      - reassortment violates the concatenated-tree assumption
-     - passage history largely unrecorded in GenBank; egg adaptation can
+     - passage history is largely unrecorded in GenBank; egg adaptation can
        create artifactual HA mutations in antigenic sites
-     - 52 taxa gives wider CIs than a larger panel would
--->
+     - MrBayes nuisance parameters did not reach the ESS target
+     - 52 taxa gives wider intervals than a larger panel would -->
 
 # Conclusions
 
