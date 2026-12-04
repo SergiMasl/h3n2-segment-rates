@@ -1,0 +1,108 @@
+
+Analysis Description
+--------------------
+BUSTED (branch-site unrestricted statistical test of episodic
+diversification) uses a random effects branch-site model fitted jointly
+to all or a subset of tree branches in order to test for alignment-wide
+evidence of episodic diversifying selection. Assuming there is evidence
+of positive selection (i.e. there is an omega > 1), BUSTED will also
+perform a quick evidence-ratio style analysis to explore which
+individual sites may have been subject to selection. Version 2.0 adds
+support for synonymous rate variation, and relaxes the test statistic to
+0.5 (chi^2_0 + chi^2_2). Version 2.1 adds a grid search for the initial
+starting point. Version 2.2 changes the grid search to LHC, and adds an
+initial search phase to use adaptive Nedler-Mead. Version 3.0 implements
+the option for branch-site variation in synonymous substitution rates.
+Version 3.1 adds HMM auto-correlation option for SRV, and binds SRV
+distributions for multiple branch sets. Version 4.0 adds support for
+multiple hits (MH), ancestral state reconstruction saved to JSON, and
+profiling of branch-site level support for selection / multiple hits.
+Version 4.2 adds calculation of MH-attributable fractions of
+substitutions. Version 4.5 adds an 'error absorption' component. Version
+4.6 adds support for MSS-type models. Version 4.7 adds user configurable
+options for the error class. 
+
+- __Requirements__: in-frame codon alignment and a phylogenetic tree (optionally annotated
+with {})
+
+- __Citation__: *Gene-wide identification of episodic selection*, Mol Biol Evol.
+32(5):1365-71, *Synonymous Site-to-Site Substitution Rate Variation
+Dramatically Inflates False Positive Rates of Selection Analyses: Ignore
+at Your Own Peril*, Mol Biol Evol. 37(8):2430-2439
+
+- __Written by__: Sergei L Kosakovsky Pond
+
+- __Contact Information__: spond@temple.edu
+
+- __Analysis Version__: 4.7
+
+
+>code => Universal
+/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment2_PB1.nwk
+results/hyphy/input/segment2_PB1.nwk
+
+>Loaded a multiple sequence alignment with **52** sequences, **758** codons, and **1** partitions from `/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment2_PB1.fasta`
+
+>branches => All
+
+>srv => Yes
+The number omega rate classes to include in the model (permissible range = [1,10], default value = 3, integer): 
+>rates => 3
+
+>multiple-hits => None
+
+>mss => No
+The number alpha rate classes to include in the model [1-10, default 3] (permissible range = [1,10], default value = 3, integer): 
+>syn-rates => 3
+
+>error-sink => No
+The number of points in the initial distributional guess for likelihood fitting (permissible range = [1,10000], default value = 250, integer): 
+>grid-size => 250
+The number of initial random guesses to 'seed' rate values optimization (permissible range = [1,25], default value = 1, integer): 
+>starting-points => 1
+
+
+### Branches to test for selection in the BUSTED analysis
+* Selected 101 branches to test in the BUSTED analysis: `A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03, A_BAGE_LACENRS_294_2011_2011_06_16, A_MEXICO_VER58_2012_2012_01_17, A_SINGAPORE_C2011_825_2011_2011_10_28, Node9, Node7, A_SINGAPORE_C2010_241_2010_2010_03_29, Node6, A_BRISBANE_E1_2007_2007_02_12, A_CALIFORNIA_NHRC0010_2005_2005_02_08, A_NEW_YORK_392_2004_2004_12_21, Node24, A_HANOI_HN3069_2004_2004_01_18, A_SINGAPORE_NHRC0003_2003_2003_09_30, Node27, Node23, A_GEORGIA_NHRC0001_2002_2002_02_02, A_MEXICO_DIF2662_2003_2003_12_15, Node32, A_NETHERLANDS_118_2001_2001_03_14, Node31, A_MALAYSIA_18128_2001_2001_02_15, A_MISSOURI_NHRC0001_2000_2000_02_07, A_NETHERLANDS_3_2000_2000_01_06, Node38, Node36, Node30, Node22, A_MALAYSIA_23606_2002_2002_11_18, Node21, A_MEXICO_INDRE29_2006_2006_01_16, Node20, A_MEXICO_DIF2112_2005_2005_01_11, A_MEXICO_INDRE499_2008_2008_01_02, Node43, Node19, A_NEW_YORK_1039_2006_2006_03_12, Node18, Node16, A_MEXICO_JAL25206_2009_2009_05_22, Node15, A_KHANHHOA_KH363_2008_2008_09_23, A_QINGHAI_178_2010_2010_03_15, Node48, Node14, A_MEXICO_INDRE2362_2007_2007_01_05, A_SINGAPORE_C2009_496_2009_2009_06_30, Node51, Node13, Node5, A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11, A_SINGAPORE_G2_26_1_2014_2014_03_06, Node54, Node4, A_SINGAPORE_S2012_181_2012_2012_03_06, Node3, A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20, A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30, A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10, Node69, Node67, A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20, A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18, Node72, Node66, A_UPPSALA_MG25_2023_2023_12_18, Node65, A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19, Node64, A_NICARAGUA_11177_04AV1_2019_2019_10_07, Node63, A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15, A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11, Node81, A_USA_PV06128_2020_2020_01_20, Node80, A_IZMIR_7_2020_2020_02_03, Node79, A_KENYA_W143_2021_2021_10_14, Node78, Node62, A_NEW_YORK_CITY_PV00109_2017_2017_02_18, Node61, A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22, A_SANTIAGO_PUC_MVL_012_2018_2018_02_27, A_USA_PV01188_2018_2018_02_12, Node92, A_SANTIAGO_PUC_MVL_188_2017_2017_06_27, Node91, Node89, A_USA_PV03117_2019_2019_02_19, Node88, Node60, A_SINGAPORE_G2_8_1_2013_2013_12_09, Node59, A_PELOTAS_LACENRS_1787_2015_2015_07_16, Node58, Node2, A_MUWRP_UGANDA_566_2015_2015_08_03, A_MUWRP_UGANDA_579_2016_2016_08_31, Node99`
+
+
+### Obtaining branch lengths and nucleotide substitution biases under the nucleotide GTR model
+
+>kill-zero-lengths => Yes
+
+### Deleted 12 zero-length internal branches: `Node14, Node16, Node20, Node27, Node3, Node38, Node59, Node72, Node80, Node89, Node9, Node91`
+* Log(L) = -6748.50, AIC-c = 13715.19 (109 estimated parameters)
+* 1 partition. Total tree length by partition (subs/site)  0.231
+
+### Obtaining the global omega estimate based on relative GTR branch lengths and nucleotide substitution biases
+* Log(L) = -6259.77, AIC-c = 12728.09 (104 estimated parameters)
+* 1 partition. Total tree length by partition (subs/site)  0.239
+* non-synonymous/synonymous rate ratio for *test* =   0.0439
+
+### Improving branch lengths, nucleotide substitution biases, and global dN/dS ratios under a full codon model
+* Log(L) = -6247.96, AIC-c = 12704.47 (104 estimated parameters)
+* non-synonymous/synonymous rate ratio for *test* =   0.0407
+
+### Performing the full (dN/dS > 1 allowed) branch-site model fit
+* Log(L) = -6246.37, AIC-c = 12719.39 (113 estimated parameters)
+* For *test* branches, the following rate distribution for branch-site combinations was inferred
+
+|          Selection mode           |     dN/dS     |Proportion, %|               Notes               |
+|-----------------------------------|---------------|-------------|-----------------------------------|
+|        Negative selection         |     0.040     |    0.000    |       Not supported by data       |
+|        Negative selection         |     0.041     |   100.000   |       Collapsed rate class        |
+|      Diversifying selection       |     9.000     |    0.000    |       Not supported by data       |
+
+* The following rate distribution for site-to-site **synonymous** rate variation was inferred
+
+|               Rate                | Proportion, % |               Notes               |
+|-----------------------------------|---------------|-----------------------------------|
+|               0.886               |    10.884     |                                   |
+|               0.897               |    82.111     |       Collapsed rate class        |
+|               2.388               |     7.004     |                                   |
+
+
+### No evidence for episodic diversifying positive selection under the unconstrained model, skipping constrained model fitting
+----
+## Branch-site unrestricted statistical test of episodic diversification [BUSTED]
+Likelihood ratio test for episodic diversifying positive selection, **p =   0.5000**.
