@@ -1,0 +1,84 @@
+
+Analysis Description
+--------------------
+MEME (Mixed Effects Model of Evolution) estimates a site-wise synonymous
+(&alpha;) and a two-category mixture of non-synonymous (&beta;-, with
+proportion p-, and &beta;+ with proportion [1-p-]) rates, and uses a
+likelihood ratio test to determine if &beta;+ > &alpha; at a site. The
+estimates aggregate information over a proportion of branches at a site,
+so the signal is derived from episodic diversification, which is a
+combination of strength of selection [effect size] and the proportion of
+the tree affected. A subset of branches can be selected for testing as
+well, in which case an additional (nuisance) parameter will be inferred
+-- the non-synonymous rate on branches NOT selected for testing.
+Multiple partitions within a NEXUS file are also supported for
+recombination - aware analysis. Version 3.0 adds a different format for
+ancestral state reconstruction, branch-site posterior storage, and
+site-level heterogeneity testing. Version 4 adds support for multiple
+hits and more than 2 rate classes on omega, as well as site-level
+imputation option. Version 4.1 fixes bugs with EBF computation for > 2
+more rates and MH reporting. 
+
+- __Requirements__: in-frame codon alignment and a phylogenetic tree
+
+- __Citation__: Detecting Individual Sites Subject to Episodic Diversifying Selection.
+_PLoS Genet_ 8(7): e1002764.
+
+- __Written by__: Sergei L. Kosakovsky Pond, Steven Weaver
+
+- __Contact Information__: spond@temple.edu
+
+- __Analysis Version__: 4.1
+
+
+>code => Universal
+/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment1_PB2.nwk
+results/hyphy/input/segment1_PB2.nwk
+
+>Loaded a multiple sequence alignment with **52** sequences, **770** codons, and **1** partitions from `/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment1_PB2.fasta`
+
+>branches => All
+
+>Select the p-value threshold to use when testing for selection (permissible range = [0,1], default value = 0.1): 
+>pvalue => 0.1
+
+>[Advanced setting, will result in MUCH SLOWER run time] Perform parametric bootstrap resampling to derive site-level null LRT distributions up to this many replicates per site. Recommended use for small to medium (<30 sequences) datasets (permissible range = [0,1000], default value = 50, integer): 
+>resample => 0
+The number omega rate classes to include in the model [2 is the strongly recommended default] (permissible range = [2,4], default value = 2, integer): 
+>rates => 2
+
+>multiple-hits => None
+
+>impute-states => No
+
+>precision => standard
+
+
+### Branches to include in the MEME analysis
+Selected 101 branches to include in the MEME analysis: `A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03, A_BAGE_LACENRS_294_2011_2011_06_16, A_MEXICO_VER58_2012_2012_01_17, A_SINGAPORE_C2011_825_2011_2011_10_28, Node12, Node10, A_SINGAPORE_C2010_241_2010_2010_03_29, Node9, A_KHANHHOA_KH363_2008_2008_09_23, Node8, A_BRISBANE_E1_2007_2007_02_12, A_CALIFORNIA_NHRC0010_2005_2005_02_08, A_NEW_YORK_392_2004_2004_12_21, Node23, A_HANOI_HN3069_2004_2004_01_18, A_SINGAPORE_NHRC0003_2003_2003_09_30, Node26, Node22, A_GEORGIA_NHRC0001_2002_2002_02_02, A_MEXICO_DIF2662_2003_2003_12_15, Node32, A_NETHERLANDS_118_2001_2001_03_14, Node31, A_MALAYSIA_18128_2001_2001_02_15, A_MISSOURI_NHRC0001_2000_2000_02_07, A_NETHERLANDS_3_2000_2000_01_06, Node38, Node36, Node30, A_MALAYSIA_23606_2002_2002_11_18, Node29, Node21, A_MEXICO_DIF2112_2005_2005_01_11, A_MEXICO_INDRE499_2008_2008_01_02, Node44, A_MEXICO_INDRE29_2006_2006_01_16, Node43, A_NEW_YORK_1039_2006_2006_03_12, Node42, Node20, Node18, A_MEXICO_JAL25206_2009_2009_05_22, Node17, Node7, A_QINGHAI_178_2010_2010_03_15, Node6, A_MEXICO_INDRE2362_2007_2007_01_05, A_SINGAPORE_C2009_496_2009_2009_06_30, Node51, Node5, A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11, A_SINGAPORE_G2_26_1_2014_2014_03_06, Node54, Node4, A_SINGAPORE_S2012_181_2012_2012_03_06, Node3, A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20, A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18, A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30, A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10, Node72, Node70, Node68, A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20, Node67, A_UPPSALA_MG25_2023_2023_12_18, Node66, A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15, A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11, Node77, Node65, A_USA_PV06128_2020_2020_01_20, Node64, A_IZMIR_7_2020_2020_02_03, Node63, A_KENYA_W143_2021_2021_10_14, Node62, A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19, A_NICARAGUA_11177_04AV1_2019_2019_10_07, Node83, Node61, A_NEW_YORK_CITY_PV00109_2017_2017_02_18, Node60, A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22, A_SANTIAGO_PUC_MVL_012_2018_2018_02_27, A_USA_PV01188_2018_2018_02_12, Node91, A_SANTIAGO_PUC_MVL_188_2017_2017_06_27, Node90, Node88, A_USA_PV03117_2019_2019_02_19, Node87, Node59, A_PELOTAS_LACENRS_1787_2015_2015_07_16, A_SINGAPORE_G2_8_1_2013_2013_12_09, Node96, Node58, Node2, A_MUWRP_UGANDA_566_2015_2015_08_03, A_MUWRP_UGANDA_579_2016_2016_08_31, Node99`
+
+
+### Obtaining branch lengths and nucleotide substitution biases under the nucleotide GTR model
+
+>kill-zero-lengths => Yes
+
+### Deleted 9 zero-length internal branches: `Node12, Node22, Node26, Node38, Node64, Node65, Node68, Node70, Node88`
+* Log(L) = -6922.66, AIC-c = 14063.53 (109 estimated parameters)
+* 1 partition. Total tree length by partition (subs/site)  0.240
+
+### Obtaining the global omega estimate based on relative GTR branch lengths and nucleotide substitution biases
+* Log(L) = -6433.48, AIC-c = 13081.54 (107 estimated parameters)
+* 1 partition. Total tree length by partition (subs/site)  0.251
+* non-synonymous/synonymous rate ratio for *test* =   0.0571
+
+>full-model => Yes
+Only analyze sites whose 1-based indices match the following list (null to skip) : 
+>limit-to-sites => null
+For sites whose 1-based indices match the following list, write out likelihood function snapshots (null string to skip) : 
+>save-lf-for-sites => null
+
+### Improving branch lengths, nucleotide substitution biases, and global dN/dS ratios under a full codon model
+* Log(L) = -6425.95
+* Log(L) = -6425.95, AIC-c = 13066.48 (107 estimated parameters)
+* 1 partition. Total tree length by partition (subs/site)  0.251
+* non-synonymous/synonymous rate ratio for *test* =   0.0546

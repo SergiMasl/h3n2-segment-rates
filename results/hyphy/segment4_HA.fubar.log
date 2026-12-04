@@ -1,0 +1,87 @@
+
+Analysis Description
+--------------------
+Perform a Fast Unbiased AppRoximate Bayesian (FUBAR) analysis of a
+coding sequence alignment to determine whether some sites have been
+subject to pervasive purifying or diversifying selection. v2.1
+introduces two more methods for estimating the posterior distribution of
+grid weights: collapsed Gibbs MCMC (faster) and 0-th order Variation
+Bayes approximation (fastest). Please note that a FUBAR analysis
+generates a cache and a results JSON file in the same directory as
+directory as the original alignment. HyPhy needs to have write
+privileges to this directory. For example if the original file is in
+/home/sergei/FUBAR/data/pol.nex then at the end of a FUBAR run, there
+will also exist FUBAR-generated files
+/home/sergei/FUBAR/data/pol.nex.FUBAR.json,
+/home/sergei/FUBAR/data/pol.nex.fubrar.cache. They also provide
+checkpointing so that a partially completed analysis can be restarted.
+
+- __Requirements__: in-frame codon alignment (possibly partitioned) and a phylogenetic tree
+(one per partition)
+
+- __Citation__: FUBAR: a fast, unconstrained bayesian approximation for inferring
+selection (2013), Mol Biol Evol. 30(5):1196-205
+
+- __Written by__: Sergei L Kosakovsky Pond
+
+- __Contact Information__: spond@temple.edu
+
+- __Analysis Version__: 2.2
+
+
+>code => Universal
+/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment4_HA.nwk
+results/hyphy/input/segment4_HA.nwk
+
+>Loaded a multiple sequence alignment with **52** sequences, **566** codons, and **1** partitions from `/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment4_HA.fasta`
+Save FUBAR cache to : 
+>cache => /Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment4_HA.fasta.FUBAR.cache
+> FUBAR will write cache and result files to _/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment4_HA.fasta.FUBAR.cache_ and _/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment4_HA.fasta.FUBAR.json_, respectively 
+
+
+> Number of grid points per dimension (total number is D^2) (permissible range = [5,50], default value = 20, integer): 
+>grid => 20
+
+>method => Variational-Bayes
+> The concentration parameter of the Dirichlet prior (permissible range = [0.001,1], default value = 0.5): 
+>concentration_parameter => 0.5
+
+>non-zero => No
+
+
+### Obtaining branch lengths and nucleotide substitution biases under the nucleotide GTR model
+
+>kill-zero-lengths => Yes
+
+### Deleted 6 zero-length internal branches: `Node38, Node42, Node44, Node69, Node92, Node99`
+* Log(L) = -6148.97, AIC-c = 12516.20 (109 estimated parameters)
+* 1 partition. Total tree length by partition (subs/site)  0.328
+* Tree length (expected substitutions/site) for partition 1 :    0.328
+
+### Computing the phylogenetic likelihood function on the grid 
+* Determining appropriate tree scaling based on the best score from a  20 x 20 rate grid
+* Best scaling achieved for 
+	* synonymous rate =  2.815
+	* non-synonymous rate =  0.571
+* Computing conditional site likelihoods on a 20 x 20 rate grid
+
+### Running an iterative zeroth order variational Bayes procedure to estimate the posterior mean of rate weights
+* Using the following settings
+	* Dirichlet alpha  : 0.5
+
+### Tabulating site-level results
+|     Codon      |   Partition    |     alpha      |      beta      |Posterior prob for positive selection|
+|:--------------:|:--------------:|:--------------:|:--------------:|:-----------------------------------:|
+|       49       |       1        |        0.683   |        4.241   |       Pos. posterior = 0.9017       |
+|       66       |       1        |        0.781   |        5.099   |       Pos. posterior = 0.9336       |
+|      160       |       1        |        0.700   |        6.433   |       Pos. posterior = 0.9689       |
+|      175       |       1        |        0.683   |        4.882   |       Pos. posterior = 0.9371       |
+|      209       |       1        |        0.645   |        5.776   |       Pos. posterior = 0.9651       |
+|      239       |       1        |        0.785   |        5.513   |       Pos. posterior = 0.9405       |
+|      241       |       1        |        0.737   |        3.783   |       Pos. posterior = 0.9017       |
+|      277       |       1        |        0.622   |        4.751   |       Pos. posterior = 0.9254       |
+|      505       |       1        |        0.710   |        5.321   |       Pos. posterior = 0.9485       |
+|      545       |       1        |        0.667   |        4.563   |       Pos. posterior = 0.9342       |
+----
+## FUBAR inferred 10 sites subject to diversifying positive selection at posterior probability >= 0.9
+Of these,  0.64 are expected to be false positives (95% confidence interval of 0-2 )

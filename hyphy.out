@@ -3,5 +3,24 @@ methods : fubar meme busted
 CPU     : 4
 
 PREPARING INPUTS
-Error: Tips absent from the alignment: A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10
-Execution halted
+  segment1_PB2
+  segment2_PB1
+  segment3_PA
+  segment4_HA
+  segment5_NP
+  segment6_NA
+  segment7_M
+  segment8_NS
+
+=== FUBAR ===
+  segment1_PB2     20:42  done     17s
+  segment2_PB1     20:42  done     20s
+  segment3_PA      20:42  done     15s
+  segment4_HA      20:42  done     18s
+  segment5_NP      20:43  done     14s
+  segment6_NA      20:43  done     15s
+  segment7_M       20:43  done     11s
+  segment8_NS  (exists, skipping)
+
+=== MEME ===
+  segment1_PB2     20:43  
