@@ -44,6 +44,14 @@ mle_table <- function(j) {
   as.data.frame(mat, stringsAsFactors = FALSE)
 }
 
+## HyPhy writes JSON incrementally, so a file belonging to a run still in
+## progress parses as truncated. Skip those rather than failing the summary.
+read_json_safe <- function(f) {
+  j <- try(fromJSON(f, simplifyVector = TRUE), silent = TRUE)
+  if (inherits(j, "try-error")) return(NULL)
+  j
+}
+
 col_like <- function(df, patterns) {
   for (p in patterns) {
     j <- which(tolower(names(df)) == tolower(p))
@@ -79,8 +87,9 @@ for (base in bases) {
   ## ---- FUBAR --------------------------------------------------------------
   f <- file.path(HY_DIR, paste0(base, ".fubar.json"))
   if (file.exists(f)) {
-    j  <- fromJSON(f, simplifyVector = TRUE)
-    tb <- mle_table(j)
+    j  <- read_json_safe(f)
+    if (is.null(j)) cat(sprintf("  %-16s fubar  (incomplete, still running)\n", base))
+    tb <- if (is.null(j)) NULL else mle_table(j)
     if (!is.null(tb)) {
       ca <- col_like(tb, "alpha")
       cb <- col_like(tb, "beta")
@@ -100,15 +109,17 @@ for (base in bases) {
             stringsAsFactors = FALSE)
       }
     }
-    cat(sprintf("  %-16s fubar  %4d codons  %3d sites pp>%.2f\n",
-                base, n_codons, fub_n, PP_CUT))
+    if (!is.null(tb))
+      cat(sprintf("  %-16s fubar  %4d codons  %3d sites pp>%.2f\n",
+                  base, n_codons, fub_n, PP_CUT))
   }
 
   ## ---- MEME ---------------------------------------------------------------
   f <- file.path(HY_DIR, paste0(base, ".meme.json"))
   if (file.exists(f)) {
-    j  <- fromJSON(f, simplifyVector = TRUE)
-    tb <- mle_table(j)
+    j  <- read_json_safe(f)
+    if (is.null(j)) cat(sprintf("  %-16s meme   (incomplete, still running)\n", base))
+    tb <- if (is.null(j)) NULL else mle_table(j)
     if (!is.null(tb)) {
       cpv <- col_like(tb, c("p-value", "p value", "pvalue"))
       if (is.na(n_codons)) n_codons <- nrow(tb)
@@ -122,22 +133,25 @@ for (base in bases) {
             stringsAsFactors = FALSE)
       }
     }
-    cat(sprintf("  %-16s meme   %4s codons  %3d sites p<=%.2f\n",
-                base, n_codons, meme_n, P_CUT))
+    if (!is.null(tb))
+      cat(sprintf("  %-16s meme   %4s codons  %3d sites p<=%.2f\n",
+                  base, n_codons, meme_n, P_CUT))
   }
 
   ## ---- BUSTED -------------------------------------------------------------
   f <- file.path(HY_DIR, paste0(base, ".busted.json"))
   if (file.exists(f)) {
-    j <- fromJSON(f, simplifyVector = TRUE)
-    tr <- j[["test results"]]
+    j <- read_json_safe(f)
+    tr <- if (is.null(j)) NULL else j[["test results"]]
     if (!is.null(tr)) {
       pv <- tr[["p-value"]]; lr <- tr[["LRT"]]
       if (!is.null(pv)) busted_p   <- as.numeric(pv)[1]
       if (!is.null(lr)) busted_lrt <- as.numeric(lr)[1]
     }
     cat(sprintf("  %-16s busted p = %s\n", base,
-                ifelse(is.na(busted_p), "NA", format.pval(busted_p, digits = 3))))
+                ifelse(is.na(busted_p),
+                       if (is.null(j)) "(incomplete)" else "NA",
+                       format.pval(busted_p, digits = 3))))
   }
 
   rows[[length(rows) + 1]] <- data.frame(
