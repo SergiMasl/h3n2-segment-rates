@@ -1,0 +1,15 @@
+"segment","gene","class","method","codon","statistic"
+4,"HA","surface","FUBAR",49,0.9017
+4,"HA","surface","FUBAR",66,0.9336
+4,"HA","surface","FUBAR",160,0.9689
+4,"HA","surface","FUBAR",175,0.9371
+4,"HA","surface","FUBAR",209,0.9651
+4,"HA","surface","FUBAR",239,0.9405
+4,"HA","surface","FUBAR",241,0.9017
+4,"HA","surface","FUBAR",277,0.9254
+4,"HA","surface","FUBAR",505,0.9485
+4,"HA","surface","FUBAR",545,0.9342
+6,"NA","surface","FUBAR",223,0.9581
+6,"NA","surface","FUBAR",388,0.9284
+8,"NS","internal","FUBAR",26,0.9639
+8,"NS","internal","FUBAR",60,0.9361
