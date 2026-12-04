@@ -1,0 +1,1606 @@
+{
+ "Evidence Ratios":{
+  },
+ "Site Log Likelihood":{
+   "unconstrained":    [
+[-3.58664726799359, -9.918589789349502, -4.445761789844936, -11.57401882798193, -11.68695262127057, -4.013759588526146, -4.6030248334071, -4.309555077360307, -4.21452443046782, -4.722237984814941, -4.045828361438533, -5.002958349906518, -5.050504397490251, -4.547426812706664, -4.045828361438533, -9.330023986364106, -5.524975264926288, -5.033106887494413, -5.186899872599527, -5.002958349906518, -4.253009424104294, -4.786966592800705, -7.468390006019516, -4.547426812706664, -4.270121547278459, -4.408436063284869, -4.83351725888394, -4.445761789844936, -4.309555077360307, -3.904016240830475, -16.08550292353379, -4.783067593161012, -4.229770121522625, -10.07544853132307, -4.253009424104294, -4.381504929107868, -4.652595166911226, -14.02040983993133, -4.445761789844936, -4.013759588526146, -15.98775827625021, -5.002958349906518, -3.58664726799359, -4.309555077360307, -4.864162826405177, -10.8150972186633, -3.957213940375325, -4.652595166911226, -4.83351725888394, -5.108125567488682, -8.032868812042565, -4.667327522952365, -5.524975264926288, -4.629703401321448, -10.41993425161669, -4.174173011239443, -3.957213940375325, -10.06485319651169, -3.975106607743967, -14.48161056751516, -12.71562884308977, -4.783067593161012, -16.32092392343602, -5.316153397731127, -4.21452443046782, -5.002958349906518, -4.731369482749382, -4.086179768331871, -17.99900317531151, -4.336818261728435, -4.013759588526146, -14.75319759508214, -4.954121794081506, -4.667327522952365, -4.408436063284869, -4.875843823737116, -4.83351725888394, -5.433040363537409, -4.783067593161012, -4.6030248334071, -4.704231565253874, -3.848419127183408, -4.786966592800705, -11.94819148118613, -3.848419127183408, -4.516261844931162, -3.848419127183408, -13.50862959343785, -9.032780132789529, -5.108125567488682, -20.50085737725269, -9.012090213419464, -3.58664726799359, -4.437102043752244, -4.253009424104294, -4.70819228495432, -4.045828361438533, -4.253009424104294, -4.667327522952365, -4.722237984814941, -25.51690066654292, -9.597367051337136, -11.85187431413037, -3.957213940375325, -14.55531037962232, -4.013759588526146, -3.945228987111469, -7.69493412372126, -5.316153397731127, -15.49181441367195, -4.516261844931162, -4.786966592800705, -8.494645702296882, -7.868575375944225, -3.945228987111469, -15.00099481140933, -9.645687656205778, -9.797453659871291, -9.775396266786158, -11.34581943425304, -4.229770121522625, -4.475910417901703, -4.70819228495432, -4.445761789844936, -16.81283902300883, -4.336818261728435, -5.742996792896052, -3.58664726799359, -5.033106887494413, -5.002958349906518, -3.945228987111469, -5.254597652419011, -3.848419127183408, -14.96834545476137, -3.58664726799359, -4.516261844931162, -4.229770121522625, -4.524250502586789, -10.47576615915401, -8.229194275532956, -4.309555077360307, -4.086179768331871, -4.70819228495432, -9.836235023661166, -10.77433622272946, -4.667327522952365, -9.770477829839621, -5.211091948228736, -4.70819228495432, -4.652595166911226, -5.211091948228736, -8.440329108631644, -8.871576712626473, -3.975106607743967, -9.275277703903949, -9.00388739334814, -5.607700866454833, -8.168034440670199, -9.867252767038391, -15.38936934615356, -16.64523363571271, -4.303949525568688, -4.538880726894819, -13.17428657933961, -3.58664726799359, -14.11762181183297, -4.70819228495432, -4.652595166911226, -4.731369482749382, -3.848419127183408, -5.108125567488682, -15.71429583524899, -3.945228987111469, -20.28959108775955, -4.303949525568688, -4.013759588526146, -4.381504929107868, -10.20037011321657, -3.58664726799359, -13.85833456416629, -5.166397512023207, -10.64722613569791, -4.869904064536541, -4.174173011239443, -8.892311258550269, -4.229770121522625, -9.503817824911211, -4.229770121522625, -3.58664726799359, -4.013759588526146, -8.931779278774492, -3.58664726799359, -4.229770121522625, -11.48524468247516, -5.524975264926288, -10.48472222405469, -8.459026415632575, -9.268130056319412, -4.70819228495432, -9.139228121797917, -4.013759588526146, -4.786966592800705, -3.58664726799359, -9.559636093033502, -10.67616898413643, -4.229770121522625, -4.336818261728435, -14.59532100079253, -4.786966592800705, -12.76157446155868, -13.76164662184235, -3.58664726799359, -4.086179768331871, -4.408436063284869, -4.70819228495432, -3.58664726799359, -9.509456953872633, -19.1301054065198, -11.67122155085203, -4.516261844931162, -4.174173011239443, -4.303949525568688, -4.629703401321448, -14.8722487532914, -5.607700866454833, -15.9582330181473, -4.174173011239443, -4.475910417901703, -10.41243946521459, -9.496886983426695, -3.904016240830475, -3.904016240830475, -4.445761789844936, -4.445761789844936, -4.309555077360307, -3.848419127183408, -5.166397512023207, -4.408436063284869, -13.57490742762466, -4.722237984814941, -4.408436063284869, -8.508538141661187, -5.495736612319976, -3.58664726799359, -8.698851828966607, -8.268773426208199, -4.408436063284869, -3.58664726799359, -10.06389084671488, -5.495736612319976, -5.316153397731127, -8.828959899316466] 
+    ]
+  },
+ "analysis":{
+   "authors":"Sergei L Kosakovsky Pond",
+   "citation":"*Gene-wide identification of episodic selection*, Mol Biol Evol. 32(5):1365-71, *Synonymous Site-to-Site Substitution Rate Variation Dramatically Inflates False Positive Rates of Selection Analyses: Ignore at Your Own Peril*, Mol Biol Evol. 37(8):2430-2439",
+   "contact":"spond@temple.edu",
+   "info":"BUSTED (branch-site unrestricted statistical test of episodic diversification) uses a random effects branch-site model fitted  jointly to all or a subset of tree branches in order to test for alignment-wide evidence of episodic diversifying selection. Assuming there is evidence of positive selection (i.e. there is an omega > 1),  BUSTED will also perform a quick evidence-ratio style analysis to explore which individual sites may have been subject to selection.\n                               \nVersion 2.0 adds support for synonymous rate variation, and relaxes the test statistic to 0.5 (chi^2_0 + chi^2_2).\nVersion 2.1 adds a grid search for the initial starting point.\nVersion 2.2 changes the grid search to LHC, and adds an initial search phase to use adaptive Nedler-Mead. \nVersion 3.0 implements the option for branch-site variation in synonymous substitution rates. \nVersion 3.1 adds HMM auto-correlation option for SRV, and binds SRV distributions for multiple branch sets.\nVersion 4.0 adds support for multiple hits (MH), ancestral state reconstruction saved to JSON, and profiling of branch-site level support for selection / multiple hits.\nVersion 4.2 adds calculation of MH-attributable fractions of substitutions.\nVersion 4.5 adds an 'error absorption' component. \nVersion 4.6 adds support for MSS-type models.\nVersion 4.7 adds user configurable options for the error class.\n\n",
+   "requirements":"in-frame codon alignment and a phylogenetic tree (optionally annotated with {})",
+   "settings":{
+     "error-sink":0,
+     "mss":"No",
+     "multiple-hit":"None",
+     "srv":"No"
+    },
+   "version":"4.7"
+  },
+ "background":0,
+ "branch attributes":{
+   "0":{
+     "A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03",
+       "unconstrained":0
+      },
+     "A_BAGE_LACENRS_294_2011_2011_06_16":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_BAGE_LACENRS_294_2011_2011_06_16",
+       "unconstrained":0
+      },
+     "A_BRISBANE_E1_2007_2007_02_12":{
+       "MG94xREV with separate rates for branch sets":0.002704923402540171,
+       "Nucleotide GTR":0.002652848443524345,
+       "original name":"A_BRISBANE_E1_2007_2007_02_12",
+       "unconstrained":0.002704671543389485
+      },
+     "A_CALIFORNIA_NHRC0010_2005_2005_02_08":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_CALIFORNIA_NHRC0010_2005_2005_02_08",
+       "unconstrained":0
+      },
+     "A_GEORGIA_NHRC0001_2002_2002_02_02":{
+       "MG94xREV with separate rates for branch sets":0.004056241427357143,
+       "Nucleotide GTR":0.003984629580417577,
+       "original name":"A_GEORGIA_NHRC0001_2002_2002_02_02",
+       "unconstrained":0.004055863745120373
+      },
+     "A_HANOI_HN3069_2004_2004_01_18":{
+       "MG94xREV with separate rates for branch sets":0.001343778339314778,
+       "Nucleotide GTR":0.001325553887419044,
+       "original name":"A_HANOI_HN3069_2004_2004_01_18",
+       "unconstrained":0.00134365321825923
+      },
+     "A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20",
+       "unconstrained":0
+      },
+     "A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15":{
+       "MG94xREV with separate rates for branch sets":0.001354718457996757,
+       "Nucleotide GTR":0.001325422885070934,
+       "original name":"A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15",
+       "unconstrained":0.001354592318291673
+      },
+     "A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20":{
+       "MG94xREV with separate rates for branch sets":0.002726923712929752,
+       "Nucleotide GTR":0.002654211624426802,
+       "original name":"A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20",
+       "unconstrained":0.002726669805299781
+      },
+     "A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18":{
+       "MG94xREV with separate rates for branch sets":0.001361988101473633,
+       "Nucleotide GTR":0.00132764982965757,
+       "original name":"A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18",
+       "unconstrained":0.00136186128488202
+      },
+     "A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30":{
+       "MG94xREV with separate rates for branch sets":0.001356271347750422,
+       "Nucleotide GTR":0.0013255752378914,
+       "original name":"A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30",
+       "unconstrained":0.001356145063453624
+      },
+     "A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19":{
+       "MG94xREV with separate rates for branch sets":0.004099142120890878,
+       "Nucleotide GTR":0.003988171577301815,
+       "original name":"A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19",
+       "unconstrained":0.004098760444111325
+      },
+     "A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11":{
+       "MG94xREV with separate rates for branch sets":0.001361867135143226,
+       "Nucleotide GTR":0.001330219671014138,
+       "original name":"A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11",
+       "unconstrained":0.001361740329814948
+      },
+     "A_IZMIR_7_2020_2020_02_03":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_IZMIR_7_2020_2020_02_03",
+       "unconstrained":0
+      },
+     "A_KENYA_W143_2021_2021_10_14":{
+       "MG94xREV with separate rates for branch sets":0.004145602635098159,
+       "Nucleotide GTR":0.003996348901773257,
+       "original name":"A_KENYA_W143_2021_2021_10_14",
+       "unconstrained":0.004145216632316024
+      },
+     "A_KHANHHOA_KH363_2008_2008_09_23":{
+       "MG94xREV with separate rates for branch sets":0.002709731478280625,
+       "Nucleotide GTR":0.002652736003603177,
+       "original name":"A_KHANHHOA_KH363_2008_2008_09_23",
+       "unconstrained":0.002709479171443349
+      },
+     "A_MALAYSIA_18128_2001_2001_02_15":{
+       "MG94xREV with separate rates for branch sets":0.00538972419244271,
+       "Nucleotide GTR":0.005307364876464706,
+       "original name":"A_MALAYSIA_18128_2001_2001_02_15",
+       "unconstrained":0.005389222347785477
+      },
+     "A_MALAYSIA_23606_2002_2002_11_18":{
+       "MG94xREV with separate rates for branch sets":0.002710842594391076,
+       "Nucleotide GTR":0.002658415426521901,
+       "original name":"A_MALAYSIA_23606_2002_2002_11_18",
+       "unconstrained":0.002710590184096243
+      },
+     "A_MEXICO_DIF2112_2005_2005_01_11":{
+       "MG94xREV with separate rates for branch sets":0.001350250438273873,
+       "Nucleotide GTR":0.00132686735885967,
+       "original name":"A_MEXICO_DIF2112_2005_2005_01_11",
+       "unconstrained":0.001350124714592266
+      },
+     "A_MEXICO_DIF2662_2003_2003_12_15":{
+       "MG94xREV with separate rates for branch sets":0.002677751422644764,
+       "Nucleotide GTR":0.002647195532482842,
+       "original name":"A_MEXICO_DIF2662_2003_2003_12_15",
+       "unconstrained":0.002677502093514582
+      },
+     "A_MEXICO_INDRE2362_2007_2007_01_05":{
+       "MG94xREV with separate rates for branch sets":0.0013121261488623,
+       "Nucleotide GTR":0.001320114936070885,
+       "original name":"A_MEXICO_INDRE2362_2007_2007_01_05",
+       "unconstrained":0.00131200397498589
+      },
+     "A_MEXICO_INDRE29_2006_2006_01_16":{
+       "MG94xREV with separate rates for branch sets":0.001349702309174889,
+       "Nucleotide GTR":0.001326867247931058,
+       "original name":"A_MEXICO_INDRE29_2006_2006_01_16",
+       "unconstrained":0.001349576636530345
+      },
+     "A_MEXICO_INDRE499_2008_2008_01_02":{
+       "MG94xREV with separate rates for branch sets":0.001350680522719691,
+       "Nucleotide GTR":0.001326845827615695,
+       "original name":"A_MEXICO_INDRE499_2008_2008_01_02",
+       "unconstrained":0.001350554758992327
+      },
+     "A_MEXICO_JAL25206_2009_2009_05_22":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_MEXICO_JAL25206_2009_2009_05_22",
+       "unconstrained":0
+      },
+     "A_MEXICO_VER58_2012_2012_01_17":{
+       "MG94xREV with separate rates for branch sets":0.004059638530486704,
+       "Nucleotide GTR":0.00398036875868739,
+       "original name":"A_MEXICO_VER58_2012_2012_01_17",
+       "unconstrained":0.004059260531940994
+      },
+     "A_MISSOURI_NHRC0001_2000_2000_02_07":{
+       "MG94xREV with separate rates for branch sets":0.001335754852197992,
+       "Nucleotide GTR":0.00132314959120429,
+       "original name":"A_MISSOURI_NHRC0001_2000_2000_02_07",
+       "unconstrained":0.001335630478220409
+      },
+     "A_MUWRP_UGANDA_566_2015_2015_08_03":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_MUWRP_UGANDA_566_2015_2015_08_03",
+       "unconstrained":0
+      },
+     "A_MUWRP_UGANDA_579_2016_2016_08_31":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_MUWRP_UGANDA_579_2016_2016_08_31",
+       "unconstrained":0
+      },
+     "A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10",
+       "unconstrained":0
+      },
+     "A_NETHERLANDS_118_2001_2001_03_14":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_NETHERLANDS_118_2001_2001_03_14",
+       "unconstrained":0
+      },
+     "A_NETHERLANDS_3_2000_2000_01_06":{
+       "MG94xREV with separate rates for branch sets":0.004029890202042233,
+       "Nucleotide GTR":0.003976394245357449,
+       "original name":"A_NETHERLANDS_3_2000_2000_01_06",
+       "unconstrained":0.004029514973404415
+      },
+     "A_NEW_YORK_1039_2006_2006_03_12":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_NEW_YORK_1039_2006_2006_03_12",
+       "unconstrained":0
+      },
+     "A_NEW_YORK_392_2004_2004_12_21":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_NEW_YORK_392_2004_2004_12_21",
+       "unconstrained":0
+      },
+     "A_NEW_YORK_CITY_PV00109_2017_2017_02_18":{
+       "MG94xREV with separate rates for branch sets":0.001352790655162892,
+       "Nucleotide GTR":0.001325699123307531,
+       "original name":"A_NEW_YORK_CITY_PV00109_2017_2017_02_18",
+       "unconstrained":0.001352664694958194
+      },
+     "A_NICARAGUA_11177_04AV1_2019_2019_10_07":{
+       "MG94xREV with separate rates for branch sets":0.001363467090413146,
+       "Nucleotide GTR":0.001329947339308437,
+       "original name":"A_NICARAGUA_11177_04AV1_2019_2019_10_07",
+       "unconstrained":0.001363340136110817
+      },
+     "A_PELOTAS_LACENRS_1787_2015_2015_07_16":{
+       "MG94xREV with separate rates for branch sets":0.001354389588498028,
+       "Nucleotide GTR":0.001326913420059026,
+       "original name":"A_PELOTAS_LACENRS_1787_2015_2015_07_16",
+       "unconstrained":0.001354263479414433
+      },
+     "A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22":{
+       "MG94xREV with separate rates for branch sets":0.001352329203764491,
+       "Nucleotide GTR":0.001326361672671884,
+       "original name":"A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22",
+       "unconstrained":0.001352203286526165
+      },
+     "A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11":{
+       "MG94xREV with separate rates for branch sets":0.001348092674535633,
+       "Nucleotide GTR":0.001322430801677674,
+       "original name":"A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11",
+       "unconstrained":0.001347967151766399
+      },
+     "A_QINGHAI_178_2010_2010_03_15":{
+       "MG94xREV with separate rates for branch sets":0.008216408416714055,
+       "Nucleotide GTR":0.007997116286321078,
+       "original name":"A_QINGHAI_178_2010_2010_03_15",
+       "unconstrained":0.008215643375588029
+      },
+     "A_SANTIAGO_PUC_MVL_012_2018_2018_02_27":{
+       "MG94xREV with separate rates for branch sets":0.001351842044978734,
+       "Nucleotide GTR":0.001326672241491275,
+       "original name":"A_SANTIAGO_PUC_MVL_012_2018_2018_02_27",
+       "unconstrained":0.001351716173100441
+      },
+     "A_SANTIAGO_PUC_MVL_188_2017_2017_06_27":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_SANTIAGO_PUC_MVL_188_2017_2017_06_27",
+       "unconstrained":0
+      },
+     "A_SINGAPORE_C2009_496_2009_2009_06_30":{
+       "MG94xREV with separate rates for branch sets":0.004130214610678759,
+       "Nucleotide GTR":0.003999098116766475,
+       "original name":"A_SINGAPORE_C2009_496_2009_2009_06_30",
+       "unconstrained":0.004129830040696846
+      },
+     "A_SINGAPORE_C2010_241_2010_2010_03_29":{
+       "MG94xREV with separate rates for branch sets":0.00406777407801218,
+       "Nucleotide GTR":0.003984696260253578,
+       "original name":"A_SINGAPORE_C2010_241_2010_2010_03_29",
+       "unconstrained":0.004067395321954368
+      },
+     "A_SINGAPORE_C2011_825_2011_2011_10_28":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_SINGAPORE_C2011_825_2011_2011_10_28",
+       "unconstrained":0
+      },
+     "A_SINGAPORE_G2_26_1_2014_2014_03_06":{
+       "MG94xREV with separate rates for branch sets":0.002751291948310721,
+       "Nucleotide GTR":0.002663484512725957,
+       "original name":"A_SINGAPORE_G2_26_1_2014_2014_03_06",
+       "unconstrained":0.002751035771720728
+      },
+     "A_SINGAPORE_G2_8_1_2013_2013_12_09":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_SINGAPORE_G2_8_1_2013_2013_12_09",
+       "unconstrained":0
+      },
+     "A_SINGAPORE_NHRC0003_2003_2003_09_30":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_SINGAPORE_NHRC0003_2003_2003_09_30",
+       "unconstrained":0
+      },
+     "A_SINGAPORE_S2012_181_2012_2012_03_06":{
+       "MG94xREV with separate rates for branch sets":0.001356127398947624,
+       "Nucleotide GTR":0.001327077480542524,
+       "original name":"A_SINGAPORE_S2012_181_2012_2012_03_06",
+       "unconstrained":0.00135600112805412
+      },
+     "A_UPPSALA_MG25_2023_2023_12_18":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_UPPSALA_MG25_2023_2023_12_18",
+       "unconstrained":0
+      },
+     "A_USA_PV01188_2018_2018_02_12":{
+       "MG94xREV with separate rates for branch sets":0,
+       "Nucleotide GTR":1e-06,
+       "original name":"A_USA_PV01188_2018_2018_02_12",
+       "unconstrained":0
+      },
+     "A_USA_PV03117_2019_2019_02_19":{
+       "MG94xREV with separate rates for branch sets":0.002723782408251791,
+       "Nucleotide GTR":0.002655196672414757,
+       "original name":"A_USA_PV03117_2019_2019_02_19",
+       "unconstrained":0.002723528793113043
+      },
+     "A_USA_PV06128_2020_2020_01_20":{
+       "MG94xREV with separate rates for branch sets":0.001361569802866723,
+       "Nucleotide GTR":0.001327628240392546,
+       "original name":"A_USA_PV06128_2020_2020_01_20",
+       "unconstrained":0.001361443025223462
+      },
+     "Node14":{
+       "MG94xREV with separate rates for branch sets":0.004131936200792874,
+       "Nucleotide GTR":0.00399593301743892,
+       "unconstrained":0.004131551470511343
+      },
+     "Node18":{
+       "MG94xREV with separate rates for branch sets":0.004079066692082423,
+       "Nucleotide GTR":0.00398353594555444,
+       "unconstrained":0.004078686884553769
+      },
+     "Node23":{
+       "MG94xREV with separate rates for branch sets":0.001349082744754799,
+       "Nucleotide GTR":0.001326626003191572,
+       "unconstrained":0.00134895712979875
+      },
+     "Node24":{
+       "MG94xREV with separate rates for branch sets":0.001352805514547702,
+       "Nucleotide GTR":0.001325269288377261,
+       "unconstrained":0.001352679552959418
+      },
+     "Node25":{
+       "MG94xREV with separate rates for branch sets":0.004263385239064786,
+       "Nucleotide GTR":0.004021461381848339,
+       "unconstrained":0.004262988269381885
+      },
+     "Node26":{
+       "MG94xREV with separate rates for branch sets":0.001209762137748252,
+       "Nucleotide GTR":0.001304457167796685,
+       "unconstrained":0.00120964949512618
+      },
+     "Node3":{
+       "MG94xREV with separate rates for branch sets":0.004203357391664958,
+       "Nucleotide GTR":0.004015380139699798,
+       "unconstrained":0.004202966011257728
+      },
+     "Node30":{
+       "MG94xREV with separate rates for branch sets":0.001345067647712284,
+       "Nucleotide GTR":0.001325739127257499,
+       "unconstrained":0.001344942406607467
+      },
+     "Node33":{
+       "MG94xREV with separate rates for branch sets":0.01129632178114657,
+       "Nucleotide GTR":0.01074391180914205,
+       "unconstrained":0.01129526996503701
+      },
+     "Node34":{
+       "MG94xREV with separate rates for branch sets":0.002762649868894984,
+       "Nucleotide GTR":0.002664925666876332,
+       "unconstrained":0.002762392634753353
+      },
+     "Node35":{
+       "MG94xREV with separate rates for branch sets":0.001352727498700577,
+       "Nucleotide GTR":0.001330011118329789,
+       "unconstrained":0.001352601544376465
+      },
+     "Node39":{
+       "MG94xREV with separate rates for branch sets":0.001274375486918784,
+       "Nucleotide GTR":0.001313772847990857,
+       "unconstrained":0.001274256828058609
+      },
+     "Node4":{
+       "MG94xREV with separate rates for branch sets":0.001320776854803391,
+       "Nucleotide GTR":0.00132018829468079,
+       "unconstrained":0.001320653875447822
+      },
+     "Node53":{
+       "MG94xREV with separate rates for branch sets":0.004175697488413865,
+       "Nucleotide GTR":0.004008062691990429,
+       "unconstrained":0.004175308683458398
+      },
+     "Node61":{
+       "MG94xREV with separate rates for branch sets":0.002716361809755645,
+       "Nucleotide GTR":0.002653595372593979,
+       "unconstrained":0.002716108885559068
+      },
+     "Node63":{
+       "MG94xREV with separate rates for branch sets":0.002742881821745999,
+       "Nucleotide GTR":0.002662930994492149,
+       "unconstrained":0.002742626428234493
+      },
+     "Node64":{
+       "MG94xREV with separate rates for branch sets":0.001359533700375395,
+       "Nucleotide GTR":0.00132360213000381,
+       "unconstrained":0.001359407112316456
+      },
+     "Node65":{
+       "MG94xREV with separate rates for branch sets":0.002750813266606648,
+       "Nucleotide GTR":0.002661607339656319,
+       "unconstrained":0.002750557134587385
+      },
+     "Node7":{
+       "MG94xREV with separate rates for branch sets":0.004083117995041124,
+       "Nucleotide GTR":0.003985302711221036,
+       "unconstrained":0.00408273781029011
+      },
+     "Node70":{
+       "MG94xREV with separate rates for branch sets":0.001359124165911451,
+       "Nucleotide GTR":0.001325815664911074,
+       "unconstrained":0.001358997615984821
+      },
+     "Node79":{
+       "MG94xREV with separate rates for branch sets":0.002735222168529881,
+       "Nucleotide GTR":0.002657956601418876,
+       "unconstrained":0.002734967488219255
+      },
+     "Node8":{
+       "MG94xREV with separate rates for branch sets":0.001346138683647774,
+       "Nucleotide GTR":0.001326008857176544,
+       "unconstrained":0.001346013342817318
+      },
+     "Node80":{
+       "MG94xREV with separate rates for branch sets":0.002730817891957239,
+       "Nucleotide GTR":0.002657320712273275,
+       "unconstrained":0.002730563621734912
+      },
+     "Node82":{
+       "MG94xREV with separate rates for branch sets":0.001359738377363483,
+       "Nucleotide GTR":0.001326255447684823,
+       "unconstrained":0.001359611770246778
+      },
+     "Node90":{
+       "MG94xREV with separate rates for branch sets":0.001352368580822111,
+       "Nucleotide GTR":0.001326913402064609,
+       "unconstrained":0.00135224265991734
+      },
+     "Node91":{
+       "MG94xREV with separate rates for branch sets":0.001351412519566107,
+       "Nucleotide GTR":0.001326693655902303,
+       "unconstrained":0.001351286687681511
+      },
+     "Node98":{
+       "MG94xREV with separate rates for branch sets":0.001354389573022542,
+       "Nucleotide GTR":0.001325343866561367,
+       "unconstrained":0.001354263463940404
+      }
+    },
+   "attributes":{
+     "MG94xREV with separate rates for branch sets":{
+       "attribute type":"branch length",
+       "display order":1
+      },
+     "Nucleotide GTR":{
+       "attribute type":"branch length",
+       "display order":0
+      },
+     "original name":{
+       "attribute type":"node label",
+       "display order":0
+      },
+     "unconstrained":{
+       "attribute type":"branch length",
+       "display order":0
+      }
+    }
+  },
+ "data partitions":{
+   "0":{
+     "coverage":      [
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251] 
+      ],
+     "name":"busted.filter.default"
+    }
+  },
+ "fits":{
+   "MG94xREV with separate rates for branch sets":{
+     "AIC-c":3676.319360681771,
+     "Equilibrium frequencies":      [
+[0.02536734395045024],
+      [0.01882981984611954],
+      [0.03083896638525757],
+      [0.02831685110930465],
+      [0.01990702025317042],
+      [0.01477669896274651],
+      [0.0242008753307919],
+      [0.02222164565750424],
+      [0.01558264497073257],
+      [0.01156677648625989],
+      [0.01894375167477064],
+      [0.0173944674060982],
+      [0.02385540351280295],
+      [0.01770752789018711],
+      [0.02900090716927533],
+      [0.02662911461065418],
+      [0.01591273477769611],
+      [0.0118117974711255],
+      [0.01934504037416892],
+      [0.01776293735449892],
+      [0.01248751679015664],
+      [0.009269306709576472],
+      [0.01518101821299053],
+      [0.01393946304991585],
+      [0.009774870283566543],
+      [0.007255747658023087],
+      [0.01188326600861228],
+      [0.0109114122067008],
+      [0.01496430646644092],
+      [0.0111077925791361],
+      [0.01819204032549388],
+      [0.01670423356075051],
+      [0.02393040030972479],
+      [0.01776319694950339],
+      [0.02909208043927918],
+      [0.02671283142137976],
+      [0.01877937889605948],
+      [0.01393966676706582],
+      [0.02283000678521233],
+      [0.02096289139153238],
+      [0.01469995963165594],
+      [0.01091157167064778],
+      [0.01787067506281969],
+      [0.01640915063932037],
+      [0.02250410436056935],
+      [0.01670447768341442],
+      [0.02735813884423674],
+      [0.02512069745146438],
+      [0.007768006273053782],
+      [0.01168176216489607],
+      [0.008212391805559648],
+      [0.006095942031080946],
+      [0.009983767923394428],
+      [0.009167261517939828],
+      [0.004771728728078848],
+      [0.007815007421598741],
+      [0.007175869606359834],
+      [0.00984124785303621],
+      [0.007305018786974486],
+      [0.01196396092241992],
+      [0.01098550761674221] 
+      ],
+     "Log Likelihood":-1743.473232497085,
+     "Rate Distributions":{
+       "non-synonymous/synonymous rate ratio for *test*":        [
+[0.0292304680123597, 1] 
+        ]
+      },
+     "display order":1,
+     "estimated parameters":94
+    },
+   "Nucleotide GTR":{
+     "AIC-c":3965.201155265477,
+     "Equilibrium frequencies":      [
+[0.2886904761904761],
+      [0.2153159340659341],
+      [0.2676536426536427],
+      [0.2283399470899471] 
+      ],
+     "Log Likelihood":-1873.29472589048,
+     "Rate Distributions":{
+       "Substitution rate from nucleotide A to nucleotide C":0.1854325139097654,
+       "Substitution rate from nucleotide A to nucleotide G":1,
+       "Substitution rate from nucleotide A to nucleotide T":0.1162108954748184,
+       "Substitution rate from nucleotide C to nucleotide G":0,
+       "Substitution rate from nucleotide C to nucleotide T":1.017327180392921,
+       "Substitution rate from nucleotide G to nucleotide T":0.02075079862221344
+      },
+     "display order":0,
+     "estimated parameters":109
+    },
+   "Unconstrained model":{
+     "AIC-c":3684.438552462913,
+     "Log Likelihood":-1743.473255470211,
+     "Rate Distributions":{
+       "Test":{
+         "0":{
+           "omega":0.02225801235798907,
+           "proportion":0.144528096151589
+          },
+         "1":{
+           "omega":0.03036098253917983,
+           "proportion":0.855471903848411
+          },
+         "2":{
+           "omega":9.049030240231625,
+           "proportion":0
+          }
+        }
+      },
+     "display order":2,
+     "estimated parameters":98
+    }
+  },
+ "input":{
+   "file name":"/Users/sergimaslinikov/Documents/GitHub/h3n2-segment-rates/results/hyphy/input/segment7_M.fasta",
+   "number of sequences":52,
+   "number of sites":252,
+   "partition count":1,
+   "trees":{
+     "0":"(A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03:1e-06,((A_QINGHAI_178_2010_2010_03_15:0.0059430851,(A_MEXICO_INDRE29_2006_2006_01_16:0.0009840275999999999,A_MEXICO_INDRE499_2008_2008_01_02:0.0009759555,A_BRISBANE_E1_2007_2007_02_12:0.0019588602,(((((A_HANOI_HN3069_2004_2004_01_18:0.0009776050000000001,A_SINGAPORE_NHRC0003_2003_2003_09_30:0.0009979380999999999)Node30:0.0009778638000000001,A_CALIFORNIA_NHRC0010_2005_2005_02_08:0.0009776050000000001,A_NEW_YORK_392_2004_2004_12_21:0.0009979380999999999)Node26:0.000882869,(((A_GEORGIA_NHRC0001_2002_2002_02_02:0.0030106678,A_MEXICO_DIF2662_2003_2003_12_15:0.0059563473)Node35:0.0010048844,A_NETHERLANDS_118_2001_2001_03_14:0.0009917056)Node34:0.002013503,(A_MISSOURI_NHRC0001_2000_2000_02_07:0.0019971413,A_MALAYSIA_18128_2001_2001_02_15:0.0040098809,A_NETHERLANDS_3_2000_2000_01_06:0.0029980549)Node39:0.0009514951)Node33:0.0137321995)Node25:0.0030884771,A_MALAYSIA_23606_2002_2002_11_18:0.0030413822)Node24:0.0019858204,A_NEW_YORK_1039_2006_2006_03_12:0.0009759555)Node23:0.0009840275999999999,A_MEXICO_DIF2112_2005_2005_01_11:0.0009762071999999999,A_MEXICO_JAL25206_2009_2009_05_22:0.0059430851)Node18:0.0029468736,A_KHANHHOA_KH363_2008_2008_09_23:0.0040222371,((A_BAGE_LACENRS_294_2011_2011_06_16:1e-06,A_MEXICO_VER58_2012_2012_01_17:0.0059398898,A_SINGAPORE_C2010_241_2010_2010_03_29:0.0029629861)Node8:0.0009761961,A_SINGAPORE_C2011_825_2011_2011_10_28:0.0009803234999999999)Node7:0.0029780178,(A_MEXICO_INDRE2362_2007_2007_01_05:0.0009548082,A_SINGAPORE_C2009_496_2009_2009_06_30:0.0040034181)Node14:0.0019588602)Node4:0.0009346813,(A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11:0.0019721828,A_SINGAPORE_G2_26_1_2014_2014_03_06:0.0019783282)Node53:0.0061451407)Node3:0.003030461,A_PELOTAS_LACENRS_1787_2015_2015_07_16:0.0009784309000000001,A_USA_PV03117_2019_2019_02_19:0.0039717043,A_SINGAPORE_S2012_181_2012_2012_03_06:0.0009791608,((((A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20:0.0019795554,A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18:0.0009788258000000001,A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20:0.0019580699,(A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30:0.0019798394,A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10:0.0009735128)Node70:0.0029899198,A_IZMIR_7_2020_2020_02_03:1e-06,A_USA_PV06128_2020_2020_01_20:0.0009762679)Node65:0.00197823,A_KENYA_W143_2021_2021_10_14:0.0039771878)Node64:0.0009609293,((A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19:0.0009791608,(A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15:0.0019745892,A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11:0.0009848547000000001)Node82:0.0019623156,A_UPPSALA_MG25_2023_2023_12_18:0.0029799353)Node80:0.0040736475,A_NICARAGUA_11177_04AV1_2019_2019_10_07:0.0030393985)Node79:0.002968209)Node63:0.0019831324,A_NEW_YORK_CITY_PV00109_2017_2017_02_18:0.0019606599,((A_SANTIAGO_PUC_MVL_012_2018_2018_02_27:0.0009748173,A_USA_PV01188_2018_2018_02_12:1e-06)Node91:0.0009783896000000001,A_SANTIAGO_PUC_MVL_188_2017_2017_06_27:0.0009783928000000001)Node90:0.0009786924999999999,A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22:0.0019617413,A_SINGAPORE_G2_8_1_2013_2013_12_09:0.0009794709)Node61:0.0019577369,(A_MUWRP_UGANDA_566_2015_2015_08_03:0.0009761111,A_MUWRP_UGANDA_579_2016_2016_08_31:1e-06)Node98:0.0019576385)"
+    }
+  },
+ "runtime":"2.5.104",
+ "substitutions":{
+   "0":{
+     "0":{
+       "root":"ATG"
+      },
+     "1":{
+       "A_KHANHHOA_KH363_2008_2008_09_23":"AGT",
+       "root":"AGC"
+      },
+     "10":{
+       "root":"GTT"
+      },
+     "100":{
+       "A_KHANHHOA_KH363_2008_2008_09_23":"AGA",
+       "A_NICARAGUA_11177_04AV1_2019_2019_10_07":"CGG",
+       "Node33":"AGA",
+       "Node91":"AGA",
+       "root":"AGG"
+      },
+     "101":{
+       "A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11":"AAG",
+       "root":"AAA"
+      },
+     "102":{
+       "A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22":"CTA",
+       "root":"CTT"
+      },
+     "103":{
+       "root":"AAG"
+      },
+     "104":{
+       "Node14":"AGA",
+       "Node8":"AGA",
+       "root":"AGG"
+      },
+     "105":{
+       "root":"GAG"
+      },
+     "106":{
+       "root":"ATA"
+      },
+     "107":{
+       "Node33":"ACA",
+       "root":"ACG"
+      },
+     "108":{
+       "root":"TTC"
+      },
+     "109":{
+       "Node61":"CAC",
+       "Node64":"CAT",
+       "root":"CAT"
+      },
+     "11":{
+       "root":"CTC"
+      },
+     "110":{
+       "root":"GGG"
+      },
+     "111":{
+       "root":"GCC"
+      },
+     "112":{
+       "A_KENYA_W143_2021_2021_10_14":"AAG",
+       "root":"AAA"
+      },
+     "113":{
+       "A_QINGHAI_178_2010_2010_03_15":"GAG",
+       "root":"GAA"
+      },
+     "114":{
+       "root":"ATA"
+      },
+     "115":{
+       "A_SINGAPORE_G2_26_1_2014_2014_03_06":"GCC",
+       "Node33":"GCA",
+       "root":"GCT"
+      },
+     "116":{
+       "A_GEORGIA_NHRC0001_2002_2002_02_02":"CTT",
+       "root":"CTC"
+      },
+     "117":{
+       "A_BRISBANE_E1_2007_2007_02_12":"AGC",
+       "root":"AGT"
+      },
+     "118":{
+       "A_SINGAPORE_C2010_241_2010_2010_03_29":"TAC",
+       "root":"TAT"
+      },
+     "119":{
+       "A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19":"TCA",
+       "root":"TCT"
+      },
+     "12":{
+       "root":"TCT"
+      },
+     "120":{
+       "root":"GCT"
+      },
+     "121":{
+       "root":"GGT"
+      },
+     "122":{
+       "root":"GCA"
+      },
+     "123":{
+       "root":"CTT"
+      },
+     "124":{
+       "A_MALAYSIA_18128_2001_2001_02_15":"GCT",
+       "A_SINGAPORE_C2009_496_2009_2009_06_30":"ACC",
+       "root":"GCC"
+      },
+     "125":{
+       "root":"AGT"
+      },
+     "126":{
+       "root":"TGC"
+      },
+     "127":{
+       "root":"ATG"
+      },
+     "128":{
+       "root":"GGC"
+      },
+     "129":{
+       "root":"CTC"
+      },
+     "13":{
+       "root":"ATC"
+      },
+     "130":{
+       "root":"ATA"
+      },
+     "131":{
+       "root":"TAC"
+      },
+     "132":{
+       "root":"AAT"
+      },
+     "133":{
+       "A_USA_PV03117_2019_2019_02_19":"AGA",
+       "Node30":"AGA",
+       "root":"AGG"
+      },
+     "134":{
+       "root":"ATG"
+      },
+     "135":{
+       "root":"GGG"
+      },
+     "136":{
+       "root":"GCT"
+      },
+     "137":{
+       "root":"GTA"
+      },
+     "138":{
+       "A_SANTIAGO_PUC_MVL_012_2018_2018_02_27":"ACT",
+       "root":"ACC"
+      },
+     "139":{
+       "Node33":"ACC",
+       "root":"ACT"
+      },
+     "14":{
+       "root":"GTT"
+      },
+     "140":{
+       "root":"GAA"
+      },
+     "141":{
+       "root":"GTG"
+      },
+     "142":{
+       "root":"GCA"
+      },
+     "143":{
+       "A_SINGAPORE_C2010_241_2010_2010_03_29":"TTC",
+       "root":"TTT"
+      },
+     "144":{
+       "A_SINGAPORE_S2012_181_2012_2012_03_06":"GGT",
+       "root":"GGC"
+      },
+     "145":{
+       "root":"CTG"
+      },
+     "146":{
+       "Node4":"GTA",
+       "root":"GTG"
+      },
+     "147":{
+       "root":"TGT"
+      },
+     "148":{
+       "root":"GCA"
+      },
+     "149":{
+       "root":"ACA"
+      },
+     "15":{
+       "Node53":"CCG",
+       "root":"CCA"
+      },
+     "150":{
+       "root":"TGT"
+      },
+     "151":{
+       "Node25":"GAA",
+       "root":"GAG"
+      },
+     "152":{
+       "A_MEXICO_VER58_2012_2012_01_17":"CAA",
+       "root":"CAG"
+      },
+     "153":{
+       "root":"ATT"
+      },
+     "154":{
+       "A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19":"GCC",
+       "root":"GCT"
+      },
+     "155":{
+       "Node3":"GAC",
+       "root":"GAT"
+      },
+     "156":{
+       "root":"TCC"
+      },
+     "157":{
+       "A_QINGHAI_178_2010_2010_03_15":"CAA",
+       "root":"CAG"
+      },
+     "158":{
+       "A_SINGAPORE_G2_26_1_2014_2014_03_06":"CAT",
+       "root":"CAC"
+      },
+     "159":{
+       "A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20":"AGA",
+       "A_SINGAPORE_C2009_496_2009_2009_06_30":"CGG",
+       "root":"AGG"
+      },
+     "16":{
+       "root":"TCA"
+      },
+     "160":{
+       "A_HANOI_HN3069_2004_2004_01_18":"TCC",
+       "Node34":"TCC",
+       "root":"TCT"
+      },
+     "161":{
+       "root":"CAT"
+      },
+     "162":{
+       "root":"AGG"
+      },
+     "163":{
+       "A_NETHERLANDS_3_2000_2000_01_06":"CAG",
+       "Node18":"CAA",
+       "root":"CAG"
+      },
+     "164":{
+       "root":"ATG"
+      },
+     "165":{
+       "A_NETHERLANDS_3_2000_2000_01_06":"GTA",
+       "Node70":"GTA",
+       "root":"GTG"
+      },
+     "166":{
+       "root":"GCA"
+      },
+     "167":{
+       "root":"ACA"
+      },
+     "168":{
+       "root":"ACC"
+      },
+     "169":{
+       "root":"AAT"
+      },
+     "17":{
+       "root":"GGC"
+      },
+     "170":{
+       "root":"CCA"
+      },
+     "171":{
+       "A_KENYA_W143_2021_2021_10_14":"TTG",
+       "Node90":"CTA",
+       "root":"TTA"
+      },
+     "172":{
+       "root":"ATA"
+      },
+     "173":{
+       "Node18":"AGA",
+       "Node25":"AAA",
+       "root":"AAA"
+      },
+     "174":{
+       "root":"CAT"
+      },
+     "175":{
+       "root":"GAG"
+      },
+     "176":{
+       "root":"AAC"
+      },
+     "177":{
+       "A_MEXICO_DIF2112_2005_2005_01_11":"AGG",
+       "root":"AGA"
+      },
+     "178":{
+       "root":"ATG"
+      },
+     "179":{
+       "A_BRISBANE_E1_2007_2007_02_12":"GTC",
+       "A_QINGHAI_178_2010_2010_03_15":"GTC",
+       "root":"GTT"
+      },
+     "18":{
+       "root":"CCC"
+      },
+     "180":{
+       "root":"TTG"
+      },
+     "181":{
+       "Node7":"GCA",
+       "root":"GCC"
+      },
+     "182":{
+       "root":"AGC"
+      },
+     "183":{
+       "root":"ACT"
+      },
+     "184":{
+       "A_KENYA_W143_2021_2021_10_14":"ACG",
+       "root":"ACA"
+      },
+     "185":{
+       "root":"GCT"
+      },
+     "186":{
+       "Node39":"AAA",
+       "root":"AAG"
+      },
+     "187":{
+       "root":"GCT"
+      },
+     "188":{
+       "root":"ATG"
+      },
+     "189":{
+       "root":"GAG"
+      },
+     "19":{
+       "root":"CTC"
+      },
+     "190":{
+       "Node53":"CAG",
+       "root":"CAA"
+      },
+     "191":{
+       "root":"ATG"
+      },
+     "192":{
+       "root":"GCT"
+      },
+     "193":{
+       "Node80":"GGC",
+       "root":"GGA"
+      },
+     "194":{
+       "root":"TCA"
+      },
+     "195":{
+       "Node82":"AGC",
+       "root":"AGT"
+      },
+     "196":{
+       "Node14":"GAA",
+       "root":"GAG"
+      },
+     "197":{
+       "Node80":"CAA",
+       "root":"CAG"
+      },
+     "198":{
+       "root":"GCA"
+      },
+     "199":{
+       "Node79":"GCA",
+       "root":"GCG"
+      },
+     "2":{
+       "root":"CTT"
+      },
+     "20":{
+       "root":"AAA"
+      },
+     "200":{
+       "root":"GAG"
+      },
+     "201":{
+       "root":"GCC"
+      },
+     "202":{
+       "root":"ATG"
+      },
+     "203":{
+       "Node26":"GAA",
+       "root":"GAG"
+      },
+     "204":{
+       "A_USA_PV03117_2019_2019_02_19":"ATA",
+       "root":"ATT"
+      },
+     "205":{
+       "root":"GCT"
+      },
+     "206":{
+       "root":"AGT"
+      },
+     "207":{
+       "A_MISSOURI_NHRC0001_2000_2000_02_07":"AAG",
+       "root":"CAG"
+      },
+     "208":{
+       "root":"GCC"
+      },
+     "209":{
+       "A_MEXICO_VER58_2012_2012_01_17":"AGA",
+       "A_QINGHAI_178_2010_2010_03_15":"AGA",
+       "root":"AGG"
+      },
+     "21":{
+       "root":"GCC"
+      },
+     "210":{
+       "A_QINGHAI_178_2010_2010_03_15":"CAA",
+       "Node23":"CAA",
+       "root":"CAG"
+      },
+     "211":{
+       "root":"ATG"
+      },
+     "212":{
+       "root":"GTG"
+      },
+     "213":{
+       "root":"CAG"
+      },
+     "214":{
+       "root":"GCA"
+      },
+     "215":{
+       "root":"ATG"
+      },
+     "216":{
+       "A_MEXICO_DIF2662_2003_2003_12_15":"AGG",
+       "root":"AGA"
+      },
+     "217":{
+       "A_SINGAPORE_C2010_241_2010_2010_03_29":"ACC",
+       "Node33":"ACC",
+       "root":"GCC"
+      },
+     "218":{
+       "Node25":"GTT",
+       "root":"ATT"
+      },
+     "219":{
+       "root":"GGG"
+      },
+     "22":{
+       "Node33":"GAA",
+       "root":"GAG"
+      },
+     "220":{
+       "root":"ACT"
+      },
+     "221":{
+       "root":"CAT"
+      },
+     "222":{
+       "root":"CCT"
+      },
+     "223":{
+       "A_MALAYSIA_18128_2001_2001_02_15":"AGT",
+       "Node24":"AGC",
+       "root":"AGT"
+      },
+     "224":{
+       "root":"TCC"
+      },
+     "225":{
+       "Node63":"AGC",
+       "Node98":"AGC",
+       "root":"AGT"
+      },
+     "226":{
+       "root":"ACT"
+      },
+     "227":{
+       "root":"GGT"
+      },
+     "228":{
+       "Node14":"TTA",
+       "root":"CTA"
+      },
+     "229":{
+       "A_MALAYSIA_23606_2002_2002_11_18":"AGG",
+       "root":"AGA"
+      },
+     "23":{
+       "root":"ATC"
+      },
+     "230":{
+       "root":"GAT"
+      },
+     "231":{
+       "root":"GAT"
+      },
+     "232":{
+       "root":"CTT"
+      },
+     "233":{
+       "root":"CTT"
+      },
+     "234":{
+       "root":"GAA"
+      },
+     "235":{
+       "root":"AAT"
+      },
+     "236":{
+       "root":"TTG"
+      },
+     "237":{
+       "root":"CAG"
+      },
+     "238":{
+       "A_MEXICO_INDRE29_2006_2006_01_16":"GCC",
+       "root":"ACC"
+      },
+     "239":{
+       "root":"TAT"
+      },
+     "24":{
+       "root":"GCG"
+      },
+     "240":{
+       "root":"CAG"
+      },
+     "241":{
+       "A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19":"AAG",
+       "root":"AAA"
+      },
+     "242":{
+       "root":"CGA"
+      },
+     "243":{
+       "root":"ATG"
+      },
+     "244":{
+       "A_MALAYSIA_18128_2001_2001_02_15":"GGA",
+       "root":"GGG"
+      },
+     "245":{
+       "A_MALAYSIA_18128_2001_2001_02_15":"GTA",
+       "root":"GTG"
+      },
+     "246":{
+       "root":"CAG"
+      },
+     "247":{
+       "root":"ATG"
+      },
+     "248":{
+       "A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15":"CAG",
+       "root":"CAA"
+      },
+     "249":{
+       "root":"CGA"
+      },
+     "25":{
+       "root":"CAG"
+      },
+     "250":{
+       "root":"TTC"
+      },
+     "251":{
+       "A_MEXICO_DIF2662_2003_2003_12_15":"AAA",
+       "root":"AAG"
+      },
+     "26":{
+       "root":"AGA"
+      },
+     "27":{
+       "root":"CTT"
+      },
+     "28":{
+       "root":"GAA"
+      },
+     "29":{
+       "root":"GAT"
+      },
+     "3":{
+       "Node63":"CTT",
+       "root":"CTA"
+      },
+     "30":{
+       "A_MEXICO_INDRE499_2008_2008_01_02":"GTT",
+       "A_USA_PV06128_2020_2020_01_20":"GTT",
+       "root":"GTC"
+      },
+     "31":{
+       "root":"TTT"
+      },
+     "32":{
+       "root":"GCT"
+      },
+     "33":{
+       "A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30":"GGA",
+       "root":"GGG"
+      },
+     "34":{
+       "root":"AAA"
+      },
+     "35":{
+       "root":"AAC"
+      },
+     "36":{
+       "root":"ACA"
+      },
+     "37":{
+       "A_GEORGIA_NHRC0001_2002_2002_02_02":"GAC",
+       "A_NETHERLANDS_3_2000_2000_01_06":"GAC",
+       "root":"GAT"
+      },
+     "38":{
+       "root":"CTT"
+      },
+     "39":{
+       "root":"GAG"
+      },
+     "4":{
+       "Node35":"ACA",
+       "root":"ACC"
+      },
+     "40":{
+       "A_GEORGIA_NHRC0001_2002_2002_02_02":"GCA",
+       "A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20":"GCC",
+       "root":"GCT"
+      },
+     "41":{
+       "root":"CTC"
+      },
+     "42":{
+       "root":"ATG"
+      },
+     "43":{
+       "root":"GAA"
+      },
+     "44":{
+       "root":"TGG"
+      },
+     "45":{
+       "A_SINGAPORE_C2010_241_2010_2010_03_29":"YTA",
+       "Node79":"TTA",
+       "root":"CTA"
+      },
+     "46":{
+       "root":"AAG"
+      },
+     "47":{
+       "root":"ACA"
+      },
+     "48":{
+       "root":"AGA"
+      },
+     "49":{
+       "root":"CCA"
+      },
+     "5":{
+       "root":"GAG"
+      },
+     "50":{
+       "Node33":"ATC",
+       "root":"ATT"
+      },
+     "51":{
+       "root":"CTG"
+      },
+     "52":{
+       "root":"TCA"
+      },
+     "53":{
+       "root":"CCT"
+      },
+     "54":{
+       "Node61":"TTG",
+       "root":"CTG"
+      },
+     "55":{
+       "root":"ACT"
+      },
+     "56":{
+       "root":"AAG"
+      },
+     "57":{
+       "A_MEXICO_INDRE2362_2007_2007_01_05":"GGA",
+       "root":"GGG"
+      },
+     "58":{
+       "root":"ATT"
+      },
+     "59":{
+       "A_MALAYSIA_23606_2002_2002_11_18":"TTA",
+       "Node3":"TTG",
+       "root":"TTA"
+      },
+     "6":{
+       "root":"GTC"
+      },
+     "60":{
+       "A_QINGHAI_178_2010_2010_03_15":"GGA",
+       "Node53":"GGA",
+       "root":"GGG"
+      },
+     "61":{
+       "root":"TTT"
+      },
+     "62":{
+       "A_SINGAPORE_C2009_496_2009_2009_06_30":"GTA",
+       "Node3":"GTG",
+       "root":"GTT"
+      },
+     "63":{
+       "root":"TTC"
+      },
+     "64":{
+       "root":"ACG"
+      },
+     "65":{
+       "root":"CTC"
+      },
+     "66":{
+       "root":"ACC"
+      },
+     "67":{
+       "root":"GTG"
+      },
+     "68":{
+       "A_NEW_YORK_CITY_PV00109_2017_2017_02_18":"CCA",
+       "Node7":"CCA",
+       "root":"CCC"
+      },
+     "69":{
+       "root":"AGT"
+      },
+     "7":{
+       "root":"GAA"
+      },
+     "70":{
+       "root":"GAG"
+      },
+     "71":{
+       "Node34":"CGG",
+       "Node65":"CGG",
+       "root":"CGA"
+      },
+     "72":{
+       "root":"GGA"
+      },
+     "73":{
+       "root":"CTG"
+      },
+     "74":{
+       "root":"CAG"
+      },
+     "75":{
+       "root":"CGT"
+      },
+     "76":{
+       "root":"AGA"
+      },
+     "77":{
+       "root":"CGC"
+      },
+     "78":{
+       "root":"TTT"
+      },
+     "79":{
+       "root":"GTC"
+      },
+     "8":{
+       "root":"ACG"
+      },
+     "80":{
+       "root":"CAA"
+      },
+     "81":{
+       "root":"AAT"
+      },
+     "82":{
+       "root":"GCC"
+      },
+     "83":{
+       "A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11":"CTA",
+       "root":"CTC"
+      },
+     "84":{
+       "root":"AAT"
+      },
+     "85":{
+       "root":"GGG"
+      },
+     "86":{
+       "root":"AAT"
+      },
+     "87":{
+       "A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18":"GGG",
+       "Node33":"GGG",
+       "root":"GGA"
+      },
+     "88":{
+       "Node18":"GAT",
+       "root":"GAC"
+      },
+     "89":{
+       "root":"CCA"
+      },
+     "9":{
+       "root":"TAT"
+      },
+     "90":{
+       "A_MEXICO_VER58_2012_2012_01_17":"AAC",
+       "A_PELOTAS_LACENRS_1787_2015_2015_07_16":"AAC",
+       "Node65":"AAC",
+       "root":"AAT"
+      },
+     "91":{
+       "Node7":"AAT",
+       "root":"AAC"
+      },
+     "92":{
+       "root":"ATG"
+      },
+     "93":{
+       "root":"GAC"
+      },
+     "94":{
+       "root":"AAA"
+      },
+     "95":{
+       "root":"GCA"
+      },
+     "96":{
+       "root":"GTT"
+      },
+     "97":{
+       "root":"AAA"
+      },
+     "98":{
+       "root":"CTG"
+      },
+     "99":{
+       "root":"TAT"
+      }
+    }
+  },
+ "test results":{
+   "LRT":0,
+   "p-value":0.5
+  },
+ "tested":{
+   "0":{
+     "A_ARVOREZINHA_LACENRS_2055_2013_2013_07_03":"test",
+     "A_BAGE_LACENRS_294_2011_2011_06_16":"test",
+     "A_BRISBANE_E1_2007_2007_02_12":"test",
+     "A_CALIFORNIA_NHRC0010_2005_2005_02_08":"test",
+     "A_GEORGIA_NHRC0001_2002_2002_02_02":"test",
+     "A_HANOI_HN3069_2004_2004_01_18":"test",
+     "A_HUMAN_CHL_OP01D0_G1_24_2024_2024_04_20":"test",
+     "A_HUMAN_CHL_PUC_MVL_0032_2022_2022_06_15":"test",
+     "A_HUMAN_NEW_YORK_CITY_PV100258_2023_2023_12_20":"test",
+     "A_HUMAN_NEW_YORK_CITY_PV151880_2024_2024_03_18":"test",
+     "A_HUMAN_NEW_YORK_CITY_PV307307_2025_2025_11_30":"test",
+     "A_HUMAN_NEW_YORK_CITY_PV42501_2021_2021_11_19":"test",
+     "A_HUMAN_NEW_YORK_CITY_PV60542_2022_2022_04_11":"test",
+     "A_IZMIR_7_2020_2020_02_03":"test",
+     "A_KENYA_W143_2021_2021_10_14":"test",
+     "A_KHANHHOA_KH363_2008_2008_09_23":"test",
+     "A_MALAYSIA_18128_2001_2001_02_15":"test",
+     "A_MALAYSIA_23606_2002_2002_11_18":"test",
+     "A_MEXICO_DIF2112_2005_2005_01_11":"test",
+     "A_MEXICO_DIF2662_2003_2003_12_15":"test",
+     "A_MEXICO_INDRE2362_2007_2007_01_05":"test",
+     "A_MEXICO_INDRE29_2006_2006_01_16":"test",
+     "A_MEXICO_INDRE499_2008_2008_01_02":"test",
+     "A_MEXICO_JAL25206_2009_2009_05_22":"test",
+     "A_MEXICO_VER58_2012_2012_01_17":"test",
+     "A_MISSOURI_NHRC0001_2000_2000_02_07":"test",
+     "A_MUWRP_UGANDA_566_2015_2015_08_03":"test",
+     "A_MUWRP_UGANDA_579_2016_2016_08_31":"test",
+     "A_NAGASAKI_OH1_2025H3N2SUBCLADE_K_2025_12_10":"test",
+     "A_NETHERLANDS_118_2001_2001_03_14":"test",
+     "A_NETHERLANDS_3_2000_2000_01_06":"test",
+     "A_NEW_YORK_1039_2006_2006_03_12":"test",
+     "A_NEW_YORK_392_2004_2004_12_21":"test",
+     "A_NEW_YORK_CITY_PV00109_2017_2017_02_18":"test",
+     "A_NICARAGUA_11177_04AV1_2019_2019_10_07":"test",
+     "A_PELOTAS_LACENRS_1787_2015_2015_07_16":"test",
+     "A_PORTO_ALEGRE_LACENRS_1013_2016_2016_04_22":"test",
+     "A_PORTO_ALEGRE_LACENRS_1406_2014_2014_07_11":"test",
+     "A_QINGHAI_178_2010_2010_03_15":"test",
+     "A_SANTIAGO_PUC_MVL_012_2018_2018_02_27":"test",
+     "A_SANTIAGO_PUC_MVL_188_2017_2017_06_27":"test",
+     "A_SINGAPORE_C2009_496_2009_2009_06_30":"test",
+     "A_SINGAPORE_C2010_241_2010_2010_03_29":"test",
+     "A_SINGAPORE_C2011_825_2011_2011_10_28":"test",
+     "A_SINGAPORE_G2_26_1_2014_2014_03_06":"test",
+     "A_SINGAPORE_G2_8_1_2013_2013_12_09":"test",
+     "A_SINGAPORE_NHRC0003_2003_2003_09_30":"test",
+     "A_SINGAPORE_S2012_181_2012_2012_03_06":"test",
+     "A_UPPSALA_MG25_2023_2023_12_18":"test",
+     "A_USA_PV01188_2018_2018_02_12":"test",
+     "A_USA_PV03117_2019_2019_02_19":"test",
+     "A_USA_PV06128_2020_2020_01_20":"test",
+     "Node14":"test",
+     "Node18":"test",
+     "Node23":"test",
+     "Node24":"test",
+     "Node25":"test",
+     "Node26":"test",
+     "Node3":"test",
+     "Node30":"test",
+     "Node33":"test",
+     "Node34":"test",
+     "Node35":"test",
+     "Node39":"test",
+     "Node4":"test",
+     "Node53":"test",
+     "Node61":"test",
+     "Node63":"test",
+     "Node64":"test",
+     "Node65":"test",
+     "Node7":"test",
+     "Node70":"test",
+     "Node79":"test",
+     "Node8":"test",
+     "Node80":"test",
+     "Node82":"test",
+     "Node90":"test",
+     "Node91":"test",
+     "Node98":"test"
+    }
+  },
+ "timers":{
+   "Overall":{
+     "order":0,
+     "timer":17
+    },
+   "Preliminary model fitting":{
+     "order":1,
+     "timer":3
+    },
+   "Unconstrained BUSTED model fitting":{
+     "order":2,
+     "timer":14
+    }
+  }
+}

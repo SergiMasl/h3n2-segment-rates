@@ -82,3 +82,17 @@ The number of initial random guesses to 'seed' rate values optimization (permiss
 * non-synonymous/synonymous rate ratio for *test* =   0.0543
 
 ### Performing the full (dN/dS > 1 allowed) branch-site model fit
+* Log(L) = -6425.95, AIC-c = 13074.53 (111 estimated parameters)
+* For *test* branches, the following rate distribution for branch-site combinations was inferred
+
+|          Selection mode           |     dN/dS     |Proportion, %|               Notes               |
+|-----------------------------------|---------------|-------------|-----------------------------------|
+|        Negative selection         |     0.044     |    0.542    |                                   |
+|        Negative selection         |     0.054     |   99.458    |                                   |
+|      Diversifying selection       |     9.323     |    0.000    |       Not supported by data       |
+
+
+### No evidence for episodic diversifying positive selection under the unconstrained model, skipping constrained model fitting
+----
+## Branch-site unrestricted statistical test of episodic diversification [BUSTED]
+Likelihood ratio test for episodic diversifying positive selection, **p =   0.5000**.
