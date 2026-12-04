@@ -112,7 +112,8 @@ echo
 ## ---- Run -------------------------------------------------------------------
 
 for method in $METHODS; do
-  echo "=== ${method^^} ==="
+  ## ${method^^} is bash 4; macOS ships bash 3.2.
+  echo "=== $(printf '%s' "$method" | tr '[:lower:]' '[:upper:]') ==="
   for aln in "${alns[@]}"; do
     base="$(basename "$aln" _codon_aligned.fasta)"
     [ -n "$ONLY" ] && [ "$ONLY" != "$base" ] && continue
