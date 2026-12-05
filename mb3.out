@@ -14,4 +14,4 @@ PREPARING NEXUS
   segment8_NS.nex
 
 RUNNING  (this is the slow stage)
-  segment1_PB2     20:08  
+  segment1_PB2     20:08  scripts/05_mrbayes.sh: line 131: 22732 Terminated: 15          ( cd "$MB_DIR" && mb "${base}.nex" > "${base}.log" 2>&1 )
