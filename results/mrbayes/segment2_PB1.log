@@ -291,3 +291,39 @@
 
       Average standard deviation of split frequencies: 0.026228
 
+      100000 -- (-6893.595) [-6871.857] (-6882.999) (-6916.934) * (-6908.629) (-6895.721) [-6887.651] (-6887.297) -- 4:53:42
+
+      Average standard deviation of split frequencies: 0.026380
+
+
+   Ctrl-C detected
+   Do you really want to stop the run (y/n)?Error in function: ConfirmAbortRun at line: 15974 in file: mcmc.c   Mcmc run continued ...
+
+
+      Average standard deviation of split frequencies: 0.026105
+
+      110000 -- [-6879.623] (-6900.642) (-6902.729) (-6898.698) * (-6898.333) (-6899.073) (-6870.649) [-6900.509] -- 4:47:42
+
+      Average standard deviation of split frequencies: 0.022382
+
+
+      Average standard deviation of split frequencies: 0.021132
+
+      120000 -- (-6897.598) (-6899.945) [-6888.597] (-6879.912) * [-6878.910] (-6896.856) (-6897.215) (-6893.936) -- 4:34:26
+
+      Average standard deviation of split frequencies: 0.020843
+
+
+      Average standard deviation of split frequencies: 0.019090
+
+      130000 -- (-6888.856) [-6891.919] (-6904.695) (-6895.470) * (-6899.258) [-6898.279] (-6914.480) (-6892.253) -- 4:24:27
+
+      Average standard deviation of split frequencies: 0.018318
+
+
+      Average standard deviation of split frequencies: 0.017698
+
+      140000 -- (-6918.709) [-6885.821] (-6888.800) (-6888.229) * (-6917.854) (-6903.661) (-6898.239) [-6889.963] -- 4:15:53
+
+      Average standard deviation of split frequencies: 0.017030
+

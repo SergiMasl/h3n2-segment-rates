@@ -15,4 +15,4 @@ PREPARING NEXUS
 
 RUNNING  (this is the slow stage)
   segment1_PB2     08:02  done 43356s   final ASDSF 0.004855
-  segment2_PB1     20:05  
+  segment2_PB1     20:05  scripts/05_mrbayes.sh: line 131: 22174 Terminated: 15          ( cd "$MB_DIR" && mb "${base}.nex" > "${base}.log" 2>&1 )
