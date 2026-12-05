@@ -181,7 +181,8 @@ treetime --aln data/processed/segment${N}_${GENE}_aligned.fasta \
      different tips in different segments, and the comparison requires
      identical taxa throughout. Say that dates were converted to decimal
      years so month- and year-resolution records are not forced to 1 January.
-     Describe the date-randomization test: 20 replicates per segment with
+     Describe the date-randomization test: 20 replicates per segment (160 total;
+     136 usable rate estimates, 121 with positive slope) with
      collection dates shuffled among tips. -->
 
 ## Selection analysis
@@ -280,11 +281,11 @@ if (!is.null(drand)) {
   names(d) <- c("Gene", "Observed", "Randomised mean", "Randomised max",
                 "Observed / randomised", "Result")
   kable(d, booktabs = TRUE, row.names = FALSE, digits = c(0,6,7,7,1,0),
-        caption = "Date-randomization test. Twenty replicates per segment with collection dates shuffled among tips.")
+        caption = "Date-randomization test. Twenty replicates per segment with collection dates shuffled among tips; rate estimates were obtained for 136 of the 160 replicates and are summarised here.")
 }
 ```
 
-```{r fig-daterand, fig.cap="Observed substitution rate against 20 date-randomized replicates per segment, on a log scale.", fig.width=6.2, fig.height=3.8}
+```{r fig-daterand, fig.cap="Observed substitution rate against date-randomized replicates, on a log scale. Twenty replicates were run per segment; 136 returned a usable rate estimate and the 121 of those with a positive slope are shown.", fig.width=6.2, fig.height=3.8}
 dr <- rd("results/date_randomization.csv")
 if (!is.null(dr) && !is.null(drand)) {
   dr$rate <- suppressWarnings(as.numeric(dr$rate))
