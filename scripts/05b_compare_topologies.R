@@ -117,10 +117,36 @@ for (f in ml_files) {
   n   <- length(shared)
   mx  <- 2 * (n - 3)
 
+  ## Split-set comparison. A split present in the Bayesian consensus but
+  ## absent from the ML tree is a genuine conflict; a split present only
+  ## in the ML tree is usually a node the majority-rule consensus left
+  ## unresolved. RF = ml_only + bi_only, so this partitions the distance.
+  bip <- function(tr) {
+    tr   <- ape::unroot(tr)
+    p    <- ape::prop.part(tr)
+    labs <- attr(p, "labels")
+    ref  <- labs[1]
+    out  <- character(0)
+    for (i in seq_along(p)) {
+      s <- labs[p[[i]]]
+      if (ref %in% s) s <- setdiff(labs, s)
+      if (length(s) > 1 && length(s) < length(labs) - 1)
+        out <- c(out, paste(sort(s), collapse = "|"))
+    }
+    unique(out)
+  }
+  sp_ml   <- bip(tml2)
+  sp_bi   <- bip(tbi2)
+  ml_only <- length(setdiff(sp_ml, sp_bi))
+  bi_only <- length(setdiff(sp_bi, sp_ml))
+  if (ml_only + bi_only != rf)
+    cat(sprintf("  %s: split partition %d+%d does not equal RF %d\n",
+                base, ml_only, bi_only, rf))
+
   topo[[length(topo) + 1]] <- data.frame(
     segment = seg, gene = gene, n_tips = n,
     rf = rf, rf_max = mx, rf_norm = round(rf / mx, 4),
-      bayes_polytomies = (n - 2) - ape::Nnode(tbi2),
+      bayes_polytomies = (n - 2) - ape::Nnode(tbi2), splits_ml_only = ml_only, splits_conflicting = bi_only,
       bayes_is_binary = ape::is.binary(tbi2),
     stringsAsFactors = FALSE)
 }
