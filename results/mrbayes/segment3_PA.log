@@ -83,7 +83,7 @@
       Successfully read matrix
       Setting default partition (does not divide up characters)
       Setting model defaults
-      Seed (for generating default start values) = 1796436714
+      Seed (for generating default start values) = 1796443090
       Setting output file names to "segment3_PA.nex.run<i>.<p|t>"
    Exiting data block
    Reading mrbayes block
@@ -96,8 +96,8 @@
       Successfully set likelihood model parameters
       Setting Statefreqpr to Dirichlet(1.00,1.00,1.00,1.00)
       Successfully set prior model parameters
-      Setting number of generations to 10000000
-      Setting sample frequency to 200
+      Setting number of generations to 3000000
+      Setting sample frequency to 500
       Setting print frequency to 10000
       Setting diagnosing frequency to 5000
       Setting number of runs to 2
@@ -107,7 +107,7 @@
       Setting chain output file names to "segment3_PA.run<i>.<p/t>"
       Successfully set chain parameters
       Running Markov chain
-      MCMC stamp = 5808317215
+      MCMC stamp = 6582227631
       Seed = 1499794590
       Swapseed = 20261203
       Model settings:
@@ -222,168 +222,2163 @@
 
       Using a relative burnin of 25.0 % for diagnostics
 
-      Chain results (10000000 generations requested):
+      Chain results (3000000 generations requested):
 
           0 -- [-12917.649] (-13257.203) (-12892.905) (-13064.950) * [-12927.410] (-13066.663) (-13576.759) (-13085.194) 
 
-      Average standard deviation of split frequencies: 0.077723
+      Average standard deviation of split frequencies: 0.101925
 
-      10000 -- (-6534.834) (-6545.880) (-6524.107) [-6510.865] * (-6516.826) (-6517.260) (-6527.401) [-6505.789] -- 2:29:51
+      10000 -- (-6534.834) (-6545.880) (-6524.107) [-6510.865] * (-6516.826) (-6517.260) (-6527.401) [-6505.789] -- 0:44:51
 
-      Average standard deviation of split frequencies: 0.044488
-
-
-      Average standard deviation of split frequencies: 0.032206
-
-      20000 -- (-6522.194) [-6529.694] (-6522.975) (-6536.936) * (-6522.345) (-6504.688) (-6533.298) [-6514.485] -- 2:29:42
-
-      Average standard deviation of split frequencies: 0.024781
+      Average standard deviation of split frequencies: 0.065239
 
 
-      Average standard deviation of split frequencies: 0.026409
+      Average standard deviation of split frequencies: 0.050971
 
-      30000 -- (-6523.160) [-6518.501] (-6526.381) (-6522.938) * (-6518.405) (-6553.024) [-6521.766] (-6536.126) -- 2:29:33
+      20000 -- (-6522.194) [-6529.694] (-6522.975) (-6536.936) * (-6522.345) (-6504.688) (-6533.298) [-6514.485] -- 0:44:42
 
-      Average standard deviation of split frequencies: 0.024750
-
-
-      Average standard deviation of split frequencies: 0.023284
-
-      40000 -- (-6507.972) [-6516.816] (-6538.004) (-6528.949) * (-6523.677) (-6534.412) (-6532.729) [-6531.724] -- 2:29:24
-
-      Average standard deviation of split frequencies: 0.020400
+      Average standard deviation of split frequencies: 0.044479
 
 
-      Average standard deviation of split frequencies: 0.019615
+      Average standard deviation of split frequencies: 0.038657
 
-      50000 -- [-6512.319] (-6518.229) (-6540.215) (-6527.671) * (-6530.587) (-6527.424) (-6525.742) [-6518.213] -- 2:29:15
+      30000 -- (-6523.160) [-6518.501] (-6526.381) (-6522.938) * (-6518.405) (-6553.024) [-6521.766] (-6536.126) -- 0:44:33
 
-      Average standard deviation of split frequencies: 0.018373
-
-
-      Average standard deviation of split frequencies: 0.018207
-
-      60000 -- (-6532.700) (-6514.045) (-6530.089) [-6515.493] * (-6539.436) [-6519.035] (-6535.725) (-6516.563) -- 2:26:20
-
-      Average standard deviation of split frequencies: 0.016895
+      Average standard deviation of split frequencies: 0.038057
 
 
-      Average standard deviation of split frequencies: 0.014602
+      Average standard deviation of split frequencies: 0.032213
 
-      70000 -- (-6535.271) (-6542.255) [-6499.161] (-6518.798) * (-6542.207) [-6505.247] (-6528.551) (-6512.168) -- 2:28:57
+      40000 -- (-6507.972) [-6516.816] (-6538.004) (-6528.949) * (-6523.677) (-6534.412) (-6532.729) [-6531.724] -- 0:44:24
 
-      Average standard deviation of split frequencies: 0.014490
-
-
-      Average standard deviation of split frequencies: 0.013663
-
-      80000 -- (-6529.854) [-6504.308] (-6518.426) (-6519.722) * (-6521.594) [-6518.897] (-6526.024) (-6526.879) -- 2:28:48
-
-      Average standard deviation of split frequencies: 0.013465
+      Average standard deviation of split frequencies: 0.029279
 
 
-      Average standard deviation of split frequencies: 0.012649
+      Average standard deviation of split frequencies: 0.029152
 
-      90000 -- [-6509.449] (-6511.863) (-6524.798) (-6510.111) * (-6514.855) (-6521.703) [-6514.276] (-6547.683) -- 2:30:29
+      50000 -- [-6512.319] (-6518.229) (-6540.215) (-6527.671) * (-6530.587) (-6527.424) (-6525.742) [-6518.213] -- 0:44:15
 
-      Average standard deviation of split frequencies: 0.012747
-
-
-      Average standard deviation of split frequencies: 0.013706
-
-      100000 -- [-6520.106] (-6546.404) (-6519.575) (-6525.281) * (-6517.488) (-6519.054) [-6518.100] (-6530.621) -- 2:33:27
-
-      Average standard deviation of split frequencies: 0.014269
+      Average standard deviation of split frequencies: 0.028100
 
 
-      Average standard deviation of split frequencies: 0.013989
+      Average standard deviation of split frequencies: 0.027358
 
-      110000 -- (-6525.924) [-6518.522] (-6518.256) (-6517.165) * (-6528.249) (-6531.693) (-6504.059) [-6507.504] -- 2:34:20
+      60000 -- (-6532.700) (-6514.045) (-6530.089) [-6515.493] * (-6539.436) [-6519.035] (-6535.725) (-6516.563) -- 0:43:17
 
-      Average standard deviation of split frequencies: 0.013856
-
-
-      Average standard deviation of split frequencies: 0.013425
-
-      120000 -- (-6524.631) [-6507.188] (-6529.960) (-6535.049) * (-6525.322) [-6510.605] (-6517.184) (-6514.919) -- 2:36:26
-
-      Average standard deviation of split frequencies: 0.013529
+      Average standard deviation of split frequencies: 0.024454
 
 
-      Average standard deviation of split frequencies: 0.012532
+      Average standard deviation of split frequencies: 0.023264
 
-      130000 -- (-6533.822) (-6526.657) (-6523.621) [-6508.898] * (-6527.989) (-6541.333) [-6509.554] (-6524.863) -- 2:38:10
+      70000 -- (-6535.271) (-6542.255) [-6499.161] (-6518.798) * (-6542.207) [-6505.247] (-6528.551) (-6512.168) -- 0:43:15
 
-      Average standard deviation of split frequencies: 0.012209
-
-
-      Average standard deviation of split frequencies: 0.011459
-
-      140000 -- (-6529.386) [-6523.429] (-6516.437) (-6521.097) * (-6520.764) [-6522.593] (-6558.935) (-6514.479) -- 2:37:17
-
-      Average standard deviation of split frequencies: 0.010948
+      Average standard deviation of split frequencies: 0.023447
 
 
-      Average standard deviation of split frequencies: 0.009724
+      Average standard deviation of split frequencies: 0.022618
 
-      Analysis stopped because convergence diagnostic hit stop value.
+      80000 -- (-6529.854) [-6504.308] (-6518.426) (-6519.722) * (-6521.594) [-6518.897] (-6526.024) (-6526.879) -- 0:43:11
 
-      Analysis completed in 2 mins 18 seconds
-      Analysis used 132.48 seconds of CPU time
+      Average standard deviation of split frequencies: 0.021487
+
+
+      Average standard deviation of split frequencies: 0.020690
+
+      90000 -- [-6509.449] (-6511.863) (-6524.798) (-6510.111) * (-6514.855) (-6521.703) [-6514.276] (-6547.683) -- 0:43:06
+
+      Average standard deviation of split frequencies: 0.020084
+
+
+      Average standard deviation of split frequencies: 0.020420
+
+      100000 -- [-6520.106] (-6546.404) (-6519.575) (-6525.281) * (-6517.488) (-6519.054) [-6518.100] (-6530.621) -- 0:43:01
+
+      Average standard deviation of split frequencies: 0.017974
+
+
+      Average standard deviation of split frequencies: 0.016952
+
+      110000 -- (-6525.924) [-6518.522] (-6518.256) (-6517.165) * (-6528.249) (-6531.693) (-6504.059) [-6507.504] -- 0:42:54
+
+      Average standard deviation of split frequencies: 0.015189
+
+
+      Average standard deviation of split frequencies: 0.014039
+
+      120000 -- (-6524.631) [-6507.188] (-6529.960) (-6535.049) * (-6525.322) [-6510.605] (-6517.184) (-6514.919) -- 0:42:48
+
+      Average standard deviation of split frequencies: 0.014837
+
+
+      Average standard deviation of split frequencies: 0.013571
+
+      130000 -- (-6533.822) (-6526.657) (-6523.621) [-6508.898] * (-6527.989) (-6541.333) [-6509.554] (-6524.863) -- 0:42:18
+
+      Average standard deviation of split frequencies: 0.014855
+
+
+      Average standard deviation of split frequencies: 0.014801
+
+      140000 -- (-6529.386) [-6523.429] (-6516.437) (-6521.097) * (-6520.764) [-6522.593] (-6558.935) (-6514.479) -- 0:42:13
+
+      Average standard deviation of split frequencies: 0.013815
+
+
+      Average standard deviation of split frequencies: 0.014194
+
+      150000 -- (-6519.178) (-6549.633) [-6522.689] (-6520.630) * (-6543.375) (-6520.698) (-6515.460) [-6499.865] -- 0:42:07
+
+      Average standard deviation of split frequencies: 0.014002
+
+
+      Average standard deviation of split frequencies: 0.013523
+
+      160000 -- [-6508.541] (-6523.137) (-6529.602) (-6513.593) * [-6507.048] (-6544.561) (-6530.171) (-6526.999) -- 0:42:00
+
+      Average standard deviation of split frequencies: 0.013929
+
+
+      Average standard deviation of split frequencies: 0.013592
+
+      170000 -- (-6530.614) [-6512.691] (-6524.134) (-6516.309) * (-6527.856) (-6519.716) (-6498.983) [-6506.375] -- 0:41:53
+
+      Average standard deviation of split frequencies: 0.013291
+
+
+      Average standard deviation of split frequencies: 0.012696
+
+      180000 -- [-6506.283] (-6531.584) (-6534.747) (-6522.014) * [-6509.802] (-6508.624) (-6523.044) (-6536.405) -- 0:41:31
+
+      Average standard deviation of split frequencies: 0.012965
+
+
+      Average standard deviation of split frequencies: 0.013838
+
+      190000 -- (-6523.997) [-6517.102] (-6528.657) (-6532.392) * (-6532.402) (-6529.837) (-6509.000) [-6505.091] -- 0:41:24
+
+      Average standard deviation of split frequencies: 0.014035
+
+
+      Average standard deviation of split frequencies: 0.014112
+
+      200000 -- (-6504.702) (-6534.091) (-6543.511) [-6517.061] * (-6541.449) (-6523.029) (-6524.280) [-6512.300] -- 0:41:32
+
+      Average standard deviation of split frequencies: 0.014192
+
+
+      Average standard deviation of split frequencies: 0.014219
+
+      210000 -- (-6530.376) (-6520.320) (-6523.852) [-6504.459] * (-6530.011) [-6512.659] (-6513.188) (-6514.383) -- 0:41:24
+
+      Average standard deviation of split frequencies: 0.013975
+
+
+      Average standard deviation of split frequencies: 0.013959
+
+      220000 -- (-6524.161) (-6535.784) (-6542.871) [-6515.803] * (-6523.264) (-6520.703) (-6518.134) [-6511.873] -- 0:41:16
+
+      Average standard deviation of split frequencies: 0.014163
+
+
+      Average standard deviation of split frequencies: 0.014085
+
+      230000 -- (-6522.672) [-6514.293] (-6515.652) (-6528.121) * (-6511.804) [-6526.479] (-6539.059) (-6511.769) -- 0:41:08
+
+      Average standard deviation of split frequencies: 0.014164
+
+
+      Average standard deviation of split frequencies: 0.014002
+
+      240000 -- (-6523.033) (-6542.428) (-6523.889) [-6507.877] * (-6515.231) (-6522.318) [-6502.569] (-6528.808) -- 0:41:01
+
+      Average standard deviation of split frequencies: 0.014051
+
+
+      Average standard deviation of split frequencies: 0.014008
+
+      250000 -- (-6519.501) (-6529.868) (-6513.740) [-6530.915] * (-6516.210) (-6527.045) (-6521.123) [-6519.790] -- 0:40:53
+
+      Average standard deviation of split frequencies: 0.013552
+
+
+      Average standard deviation of split frequencies: 0.013397
+
+      260000 -- (-6528.621) (-6526.994) [-6512.604] (-6515.567) * (-6516.297) [-6520.560] (-6511.742) (-6547.443) -- 0:40:44
+
+      Average standard deviation of split frequencies: 0.012899
+
+
+      Average standard deviation of split frequencies: 0.012513
+
+      270000 -- (-6533.113) (-6522.406) (-6539.084) [-6526.758] * [-6518.149] (-6527.619) (-6521.371) (-6520.732) -- 0:40:36
+
+      Average standard deviation of split frequencies: 0.011996
+
+
+      Average standard deviation of split frequencies: 0.011375
+
+      280000 -- (-6533.827) (-6501.130) [-6501.011] (-6529.618) * (-6527.182) (-6525.452) (-6518.715) [-6495.038] -- 0:40:28
+
+      Average standard deviation of split frequencies: 0.010891
+
+
+      Average standard deviation of split frequencies: 0.010529
+
+      290000 -- (-6523.147) (-6517.594) (-6520.684) [-6519.255] * (-6533.182) (-6518.973) [-6492.770] (-6530.087) -- 0:40:20
+
+      Average standard deviation of split frequencies: 0.010591
+
+
+      Average standard deviation of split frequencies: 0.010563
+
+      300000 -- (-6521.722) [-6525.663] (-6506.134) (-6516.027) * (-6529.958) [-6519.510] (-6537.639) (-6536.915) -- 0:40:12
+
+      Average standard deviation of split frequencies: 0.009973
+
+
+      Average standard deviation of split frequencies: 0.009354
+
+      310000 -- [-6503.279] (-6523.411) (-6514.787) (-6525.203) * [-6499.257] (-6510.676) (-6521.593) (-6530.393) -- 0:39:54
+
+      Average standard deviation of split frequencies: 0.009136
+
+
+      Average standard deviation of split frequencies: 0.009468
+
+      320000 -- [-6510.306] (-6515.077) (-6516.635) (-6526.914) * (-6522.774) (-6518.672) [-6531.478] (-6527.988) -- 0:39:46
+
+      Average standard deviation of split frequencies: 0.009154
+
+
+      Average standard deviation of split frequencies: 0.009158
+
+      330000 -- (-6529.064) (-6533.164) [-6525.882] (-6520.218) * (-6542.494) (-6523.417) (-6517.747) [-6510.439] -- 0:39:38
+
+      Average standard deviation of split frequencies: 0.008914
+
+
+      Average standard deviation of split frequencies: 0.008839
+
+      340000 -- (-6537.560) (-6526.876) [-6499.255] (-6514.367) * [-6511.681] (-6511.165) (-6531.762) (-6509.733) -- 0:39:30
+
+      Average standard deviation of split frequencies: 0.008317
+
+
+      Average standard deviation of split frequencies: 0.008447
+
+      350000 -- [-6507.202] (-6515.364) (-6535.698) (-6517.201) * (-6520.745) (-6537.906) (-6511.460) [-6504.500] -- 0:39:22
+
+      Average standard deviation of split frequencies: 0.008283
+
+
+      Average standard deviation of split frequencies: 0.008377
+
+      360000 -- (-6532.126) [-6502.657] (-6544.463) (-6519.630) * (-6535.599) (-6510.355) (-6523.686) [-6517.326] -- 0:39:14
+
+      Average standard deviation of split frequencies: 0.008435
+
+
+      Average standard deviation of split frequencies: 0.008411
+
+      370000 -- (-6515.793) (-6520.838) [-6523.030] (-6508.880) * (-6550.794) [-6513.416] (-6528.563) (-6518.089) -- 0:38:58
+
+      Average standard deviation of split frequencies: 0.008404
+
+
+      Average standard deviation of split frequencies: 0.008358
+
+      380000 -- (-6528.022) (-6533.221) (-6512.889) [-6531.293] * (-6515.229) (-6522.794) [-6505.159] (-6541.886) -- 0:38:50
+
+      Average standard deviation of split frequencies: 0.008382
+
+
+      Average standard deviation of split frequencies: 0.008549
+
+      390000 -- (-6509.512) (-6511.031) (-6525.781) [-6519.237] * [-6513.830] (-6519.237) (-6512.940) (-6515.673) -- 0:38:42
+
+      Average standard deviation of split frequencies: 0.008472
+
+
+      Average standard deviation of split frequencies: 0.008721
+
+      400000 -- [-6508.053] (-6527.478) (-6538.762) (-6515.883) * (-6524.977) (-6529.934) (-6520.651) [-6525.503] -- 0:38:34
+
+      Average standard deviation of split frequencies: 0.008636
+
+
+      Average standard deviation of split frequencies: 0.008345
+
+      410000 -- [-6515.080] (-6522.533) (-6516.847) (-6533.683) * (-6528.626) (-6537.584) (-6516.210) [-6512.143] -- 0:38:25
+
+      Average standard deviation of split frequencies: 0.008035
+
+
+      Average standard deviation of split frequencies: 0.008428
+
+      420000 -- (-6520.293) (-6525.711) (-6528.401) [-6508.443] * [-6508.714] (-6517.989) (-6530.218) (-6527.978) -- 0:38:17
+
+      Average standard deviation of split frequencies: 0.008580
+
+
+      Average standard deviation of split frequencies: 0.008704
+
+      430000 -- (-6521.153) (-6522.580) [-6502.929] (-6549.721) * (-6522.046) (-6528.339) [-6507.041] (-6540.972) -- 0:38:03
+
+      Average standard deviation of split frequencies: 0.008757
+
+
+      Average standard deviation of split frequencies: 0.008796
+
+      440000 -- (-6522.326) (-6525.019) [-6520.205] (-6517.189) * [-6520.372] (-6534.584) (-6543.365) (-6506.561) -- 0:37:54
+
+      Average standard deviation of split frequencies: 0.008648
+
+
+      Average standard deviation of split frequencies: 0.008793
+
+      450000 -- (-6540.109) [-6498.788] (-6514.363) (-6532.055) * (-6508.545) (-6530.776) (-6542.196) [-6516.588] -- 0:37:46
+
+      Average standard deviation of split frequencies: 0.008454
+
+
+      Average standard deviation of split frequencies: 0.008593
+
+      460000 -- (-6525.334) (-6541.391) (-6531.177) [-6508.925] * (-6511.542) (-6531.111) (-6528.195) [-6503.628] -- 0:37:38
+
+      Average standard deviation of split frequencies: 0.008474
+
+
+      Average standard deviation of split frequencies: 0.008272
+
+      470000 -- [-6497.431] (-6526.679) (-6531.711) (-6519.732) * (-6520.842) (-6531.924) [-6508.895] (-6519.197) -- 0:37:30
+
+      Average standard deviation of split frequencies: 0.008147
+
+
+      Average standard deviation of split frequencies: 0.008284
+
+      480000 -- [-6523.270] (-6523.676) (-6531.694) (-6541.509) * (-6539.653) (-6518.601) [-6511.096] (-6517.043) -- 0:37:21
+
+      Average standard deviation of split frequencies: 0.008250
+
+
+      Average standard deviation of split frequencies: 0.007898
+
+      490000 -- (-6525.701) (-6525.990) [-6511.642] (-6526.802) * [-6502.511] (-6513.536) (-6518.505) (-6540.919) -- 0:37:08
+
+      Average standard deviation of split frequencies: 0.007823
+
+
+      Average standard deviation of split frequencies: 0.008030
+
+      500000 -- [-6534.848] (-6522.409) (-6529.932) (-6528.033) * (-6520.869) (-6536.046) [-6511.605] (-6524.091) -- 0:37:00
+
+      Average standard deviation of split frequencies: 0.007782
+
+
+      Average standard deviation of split frequencies: 0.007594
+
+      510000 -- (-6500.169) (-6519.933) (-6525.263) [-6516.698] * (-6546.510) (-6526.019) [-6505.832] (-6517.554) -- 0:36:51
+
+      Average standard deviation of split frequencies: 0.007489
+
+
+      Average standard deviation of split frequencies: 0.007610
+
+      520000 -- (-6524.930) [-6515.490] (-6534.057) (-6530.927) * (-6537.754) (-6546.041) [-6519.828] (-6513.756) -- 0:36:43
+
+      Average standard deviation of split frequencies: 0.007770
+
+
+      Average standard deviation of split frequencies: 0.007785
+
+      530000 -- (-6510.794) [-6510.796] (-6522.172) (-6524.888) * [-6503.629] (-6527.351) (-6514.202) (-6537.072) -- 0:36:30
+
+      Average standard deviation of split frequencies: 0.007723
+
+
+      Average standard deviation of split frequencies: 0.007835
+
+      540000 -- (-6529.831) (-6532.385) (-6525.348) [-6516.009] * (-6530.038) [-6511.295] (-6514.958) (-6540.779) -- 0:36:22
+
+      Average standard deviation of split frequencies: 0.007766
+
+
+      Average standard deviation of split frequencies: 0.007885
+
+      550000 -- [-6517.511] (-6516.700) (-6549.002) (-6519.540) * (-6507.176) (-6530.139) (-6531.715) [-6512.846] -- 0:36:13
+
+      Average standard deviation of split frequencies: 0.007590
+
+
+      Average standard deviation of split frequencies: 0.007587
+
+      560000 -- (-6539.309) (-6516.615) (-6521.006) [-6518.538] * (-6548.664) (-6526.077) (-6514.118) [-6519.194] -- 0:36:05
+
+      Average standard deviation of split frequencies: 0.007392
+
+
+      Average standard deviation of split frequencies: 0.007343
+
+      570000 -- (-6532.469) [-6508.579] (-6534.637) (-6521.802) * (-6525.415) (-6528.820) (-6521.982) [-6505.669] -- 0:35:57
+
+      Average standard deviation of split frequencies: 0.007460
+
+
+      Average standard deviation of split frequencies: 0.007231
+
+      580000 -- [-6502.455] (-6524.103) (-6542.431) (-6521.087) * (-6517.857) (-6530.688) (-6526.122) [-6513.921] -- 0:35:44
+
+      Average standard deviation of split frequencies: 0.007464
+
+
+      Average standard deviation of split frequencies: 0.007519
+
+      590000 -- (-6543.053) (-6507.772) (-6521.139) [-6511.437] * (-6513.261) [-6504.926] (-6541.190) (-6519.389) -- 0:35:36
+
+      Average standard deviation of split frequencies: 0.007528
+
+
+      Average standard deviation of split frequencies: 0.007453
+
+      600000 -- (-6519.195) (-6518.940) [-6515.306] (-6538.352) * (-6540.557) (-6520.325) [-6515.160] (-6532.631) -- 0:35:28
+
+      Average standard deviation of split frequencies: 0.007338
+
+
+      Average standard deviation of split frequencies: 0.007382
+
+      610000 -- (-6530.102) (-6525.277) [-6515.226] (-6512.259) * (-6514.293) (-6545.175) (-6523.786) [-6497.617] -- 0:35:19
+
+      Average standard deviation of split frequencies: 0.007412
+
+
+      Average standard deviation of split frequencies: 0.007353
+
+      620000 -- (-6509.448) [-6521.152] (-6529.444) (-6532.077) * (-6516.687) [-6514.441] (-6524.070) (-6539.843) -- 0:35:11
+
+      Average standard deviation of split frequencies: 0.007368
+
+
+      Average standard deviation of split frequencies: 0.007329
+
+      630000 -- (-6535.570) (-6522.874) [-6513.806] (-6532.575) * (-6524.157) [-6518.354] (-6531.322) (-6522.569) -- 0:35:02
+
+      Average standard deviation of split frequencies: 0.007166
+
+
+      Average standard deviation of split frequencies: 0.007114
+
+      640000 -- (-6537.638) (-6514.934) (-6533.171) [-6514.588] * (-6531.830) (-6517.012) (-6528.032) [-6510.633] -- 0:34:50
+
+      Average standard deviation of split frequencies: 0.007258
+
+
+      Average standard deviation of split frequencies: 0.006993
+
+      650000 -- (-6515.050) [-6514.472] (-6512.171) (-6543.597) * (-6506.341) (-6520.728) (-6528.519) [-6522.173] -- 0:34:42
+
+      Average standard deviation of split frequencies: 0.006920
+
+
+      Average standard deviation of split frequencies: 0.006842
+
+      660000 -- (-6516.422) (-6507.003) [-6515.328] (-6532.933) * (-6542.188) (-6513.865) (-6528.275) [-6506.064] -- 0:34:34
+
+      Average standard deviation of split frequencies: 0.007158
+
+
+      Average standard deviation of split frequencies: 0.007167
+
+      670000 -- (-6524.575) [-6517.014] (-6508.532) (-6516.555) * (-6513.878) (-6519.747) [-6506.898] (-6536.230) -- 0:34:25
+
+      Average standard deviation of split frequencies: 0.007249
+
+
+      Average standard deviation of split frequencies: 0.007082
+
+      680000 -- [-6505.197] (-6532.837) (-6529.517) (-6525.837) * [-6525.909] (-6522.699) (-6538.012) (-6515.088) -- 0:34:17
+
+      Average standard deviation of split frequencies: 0.007294
+
+
+      Average standard deviation of split frequencies: 0.007151
+
+      690000 -- (-6513.134) (-6531.517) (-6540.441) [-6522.373] * (-6544.999) (-6522.203) (-6514.441) [-6510.146] -- 0:34:05
+
+      Average standard deviation of split frequencies: 0.007039
+
+
+      Average standard deviation of split frequencies: 0.006900
+
+      700000 -- (-6525.519) (-6532.557) [-6496.989] (-6514.750) * (-6525.590) [-6520.722] (-6526.438) (-6535.723) -- 0:33:57
+
+      Average standard deviation of split frequencies: 0.006812
+
+
+      Average standard deviation of split frequencies: 0.006719
+
+      710000 -- (-6533.452) (-6526.395) [-6519.929] (-6526.188) * (-6534.042) [-6527.494] (-6518.210) (-6533.654) -- 0:33:48
+
+      Average standard deviation of split frequencies: 0.006765
+
+
+      Average standard deviation of split frequencies: 0.006702
+
+      720000 -- (-6530.002) [-6510.828] (-6532.318) (-6515.662) * (-6521.070) [-6505.484] (-6539.974) (-6542.184) -- 0:33:40
+
+      Average standard deviation of split frequencies: 0.006865
+
+
+      Average standard deviation of split frequencies: 0.006926
+
+      730000 -- (-6514.167) (-6513.243) [-6518.924] (-6530.078) * (-6540.413) [-6503.588] (-6521.691) (-6523.317) -- 0:33:31
+
+      Average standard deviation of split frequencies: 0.007077
+
+
+      Average standard deviation of split frequencies: 0.006892
+
+      740000 -- (-6517.935) [-6515.095] (-6524.993) (-6539.614) * [-6503.613] (-6536.725) (-6518.571) (-6509.406) -- 0:33:23
+
+      Average standard deviation of split frequencies: 0.006908
+
+
+      Average standard deviation of split frequencies: 0.006964
+
+      750000 -- (-6500.396) (-6509.527) [-6505.454] (-6527.728) * (-6522.376) (-6519.194) [-6520.289] (-6555.750) -- 0:33:15
+
+      Average standard deviation of split frequencies: 0.006803
+
+
+      Average standard deviation of split frequencies: 0.006710
+
+      760000 -- (-6518.725) (-6509.680) (-6532.033) [-6514.291] * (-6520.503) (-6507.130) (-6526.937) [-6520.354] -- 0:33:03
+
+      Average standard deviation of split frequencies: 0.006591
+
+
+      Average standard deviation of split frequencies: 0.006391
+
+      770000 -- [-6528.880] (-6533.033) (-6528.142) (-6515.501) * [-6509.223] (-6502.227) (-6520.539) (-6525.631) -- 0:32:55
+
+      Average standard deviation of split frequencies: 0.006302
+
+
+      Average standard deviation of split frequencies: 0.006106
+
+      780000 -- (-6530.243) [-6516.174] (-6517.353) (-6529.264) * (-6551.008) (-6520.171) (-6517.756) [-6510.257] -- 0:32:46
+
+      Average standard deviation of split frequencies: 0.006347
+
+
+      Average standard deviation of split frequencies: 0.006241
+
+      790000 -- [-6507.427] (-6530.513) (-6540.957) (-6511.326) * (-6530.664) (-6535.679) (-6538.060) [-6529.093] -- 0:32:38
+
+      Average standard deviation of split frequencies: 0.006291
+
+
+      Average standard deviation of split frequencies: 0.006410
+
+      800000 -- (-6514.095) (-6536.830) [-6516.350] (-6534.559) * (-6524.786) (-6516.447) (-6541.703) [-6509.925] -- 0:32:29
+
+      Average standard deviation of split frequencies: 0.006341
+
+
+      Average standard deviation of split frequencies: 0.006373
+
+      810000 -- (-6529.001) (-6514.557) (-6514.469) [-6501.894] * (-6517.663) (-6533.084) [-6519.894] (-6536.890) -- 0:32:21
+
+      Average standard deviation of split frequencies: 0.006397
+
+
+      Average standard deviation of split frequencies: 0.006330
+
+      820000 -- (-6526.273) (-6511.376) [-6515.114] (-6506.692) * [-6513.753] (-6531.828) (-6514.880) (-6506.814) -- 0:32:10
+
+      Average standard deviation of split frequencies: 0.006155
+
+
+      Average standard deviation of split frequencies: 0.006242
+
+      830000 -- (-6514.748) [-6511.523] (-6543.667) (-6518.218) * (-6535.791) [-6506.276] (-6522.024) (-6523.134) -- 0:32:01
+
+      Average standard deviation of split frequencies: 0.006130
+
+
+      Average standard deviation of split frequencies: 0.006019
+
+      840000 -- [-6514.331] (-6518.740) (-6522.401) (-6523.964) * (-6530.437) (-6552.912) (-6512.773) [-6510.860] -- 0:31:53
+
+      Average standard deviation of split frequencies: 0.005879
+
+
+      Average standard deviation of split frequencies: 0.005877
+
+      850000 -- [-6507.791] (-6507.968) (-6544.975) (-6526.480) * (-6514.529) (-6518.072) [-6515.538] (-6514.079) -- 0:31:44
+
+      Average standard deviation of split frequencies: 0.005804
+
+
+      Average standard deviation of split frequencies: 0.005623
+
+      860000 -- (-6514.133) (-6534.907) (-6524.135) [-6526.160] * [-6510.939] (-6519.325) (-6516.908) (-6523.515) -- 0:31:36
+
+      Average standard deviation of split frequencies: 0.005500
+
+
+      Average standard deviation of split frequencies: 0.005719
+
+      870000 -- (-6512.946) (-6525.177) [-6521.377] (-6516.817) * (-6529.510) (-6525.152) (-6499.882) [-6522.288] -- 0:31:25
+
+      Average standard deviation of split frequencies: 0.005870
+
+
+      Average standard deviation of split frequencies: 0.005818
+
+      880000 -- [-6504.506] (-6534.821) (-6519.040) (-6534.745) * [-6517.475] (-6523.004) (-6535.124) (-6514.225) -- 0:31:16
+
+      Average standard deviation of split frequencies: 0.005689
+
+
+      Average standard deviation of split frequencies: 0.005556
+
+      890000 -- (-6521.331) [-6517.372] (-6534.609) (-6525.519) * (-6514.953) [-6524.908] (-6537.277) (-6520.400) -- 0:31:10
+
+      Average standard deviation of split frequencies: 0.005599
+
+
+      Average standard deviation of split frequencies: 0.005571
+
+      900000 -- (-6547.667) (-6531.995) [-6517.072] (-6521.829) * (-6522.937) (-6537.736) (-6511.201) [-6519.802] -- 0:31:02
+
+      Average standard deviation of split frequencies: 0.005548
+
+
+      Average standard deviation of split frequencies: 0.005614
+
+      910000 -- (-6507.889) (-6527.314) (-6532.354) [-6511.131] * (-6520.027) (-6513.744) [-6504.762] (-6530.154) -- 0:30:53
+
+      Average standard deviation of split frequencies: 0.005414
+
+
+      Average standard deviation of split frequencies: 0.005307
+
+      920000 -- (-6541.323) (-6528.470) [-6513.842] (-6528.142) * (-6532.559) (-6539.937) (-6504.772) [-6517.756] -- 0:30:44
+
+      Average standard deviation of split frequencies: 0.005427
+
+
+      Average standard deviation of split frequencies: 0.005193
+
+      930000 -- [-6510.669] (-6513.662) (-6538.769) (-6520.540) * (-6519.465) (-6536.376) (-6523.439) [-6542.590] -- 0:30:34
+
+      Average standard deviation of split frequencies: 0.005220
+
+
+      Average standard deviation of split frequencies: 0.005333
+
+      940000 -- (-6541.674) [-6519.953] (-6544.481) (-6539.137) * (-6516.152) (-6526.212) [-6501.775] (-6538.678) -- 0:30:25
+
+      Average standard deviation of split frequencies: 0.005513
+
+
+      Average standard deviation of split frequencies: 0.005549
+
+      950000 -- (-6537.658) [-6521.110] (-6519.420) (-6531.612) * [-6514.215] (-6516.088) (-6511.717) (-6515.278) -- 0:30:16
+
+      Average standard deviation of split frequencies: 0.005635
+
+
+      Average standard deviation of split frequencies: 0.005743
+
+      960000 -- (-6521.551) (-6522.817) (-6526.003) [-6511.048] * [-6513.179] (-6538.837) (-6527.616) (-6528.207) -- 0:30:08
+
+      Average standard deviation of split frequencies: 0.005821
+
+
+      Average standard deviation of split frequencies: 0.005653
+
+      970000 -- (-6531.229) (-6542.426) (-6516.052) [-6503.722] * (-6520.260) (-6513.921) (-6517.663) [-6513.858] -- 0:29:59
+
+      Average standard deviation of split frequencies: 0.005549
+
+
+      Average standard deviation of split frequencies: 0.005441
+
+      980000 -- (-6517.016) [-6504.904] (-6533.217) (-6509.675) * [-6506.393] (-6525.155) (-6550.744) (-6505.955) -- 0:29:51
+
+      Average standard deviation of split frequencies: 0.005364
+
+
+      Average standard deviation of split frequencies: 0.005239
+
+      990000 -- (-6519.702) (-6539.290) [-6505.811] (-6524.729) * (-6534.331) (-6531.737) [-6516.567] (-6512.333) -- 0:29:40
+
+      Average standard deviation of split frequencies: 0.005285
+
+
+      Average standard deviation of split frequencies: 0.005351
+
+      1000000 -- (-6518.754) [-6523.196] (-6528.544) (-6533.026) * (-6538.324) (-6521.771) [-6510.636] (-6520.503) -- 0:29:32
+
+      Average standard deviation of split frequencies: 0.005481
+
+
+      Average standard deviation of split frequencies: 0.005521
+
+      1010000 -- [-6499.520] (-6530.655) (-6541.228) (-6525.337) * (-6544.945) (-6526.638) [-6509.474] (-6518.964) -- 0:29:23
+
+      Average standard deviation of split frequencies: 0.005592
+
+
+      Average standard deviation of split frequencies: 0.005514
+
+      1020000 -- (-6526.799) [-6509.611] (-6516.663) (-6511.427) * (-6529.385) (-6516.784) (-6542.138) [-6518.144] -- 0:29:14
+
+      Average standard deviation of split frequencies: 0.005489
+
+
+      Average standard deviation of split frequencies: 0.005485
+
+      1030000 -- (-6552.579) (-6520.301) (-6525.306) [-6504.774] * [-6523.061] (-6525.636) (-6509.076) (-6544.735) -- 0:29:06
+
+      Average standard deviation of split frequencies: 0.005513
+
+
+      Average standard deviation of split frequencies: 0.005499
+
+      1040000 -- (-6530.348) (-6529.974) [-6505.960] (-6511.833) * (-6517.570) (-6536.635) (-6516.190) [-6521.536] -- 0:28:57
+
+      Average standard deviation of split frequencies: 0.005549
+
+
+      Average standard deviation of split frequencies: 0.005603
+
+      1050000 -- (-6513.598) (-6529.699) [-6509.235] (-6528.909) * (-6516.454) (-6551.336) (-6538.371) [-6512.207] -- 0:28:47
+
+      Average standard deviation of split frequencies: 0.005615
+
+
+      Average standard deviation of split frequencies: 0.005629
+
+      1060000 -- (-6531.370) (-6530.869) [-6520.983] (-6546.486) * (-6521.089) (-6549.870) (-6526.831) [-6521.372] -- 0:28:38
+
+      Average standard deviation of split frequencies: 0.005626
+
+
+      Average standard deviation of split frequencies: 0.005721
+
+      1070000 -- (-6540.989) (-6519.371) (-6514.163) [-6504.235] * (-6516.063) (-6547.569) [-6509.727] (-6515.920) -- 0:28:29
+
+      Average standard deviation of split frequencies: 0.005668
+
+
+      Average standard deviation of split frequencies: 0.005539
+
+      1080000 -- [-6507.126] (-6506.275) (-6513.838) (-6530.039) * [-6510.424] (-6558.300) (-6515.258) (-6532.735) -- 0:28:21
+
+      Average standard deviation of split frequencies: 0.005450
+
+
+      Average standard deviation of split frequencies: 0.005515
+
+      1090000 -- (-6519.089) (-6513.658) [-6496.597] (-6524.385) * (-6532.891) [-6502.385] (-6530.185) (-6543.769) -- 0:28:12
+
+      Average standard deviation of split frequencies: 0.005250
+
+
+      Average standard deviation of split frequencies: 0.005256
+
+      1100000 -- (-6517.489) (-6525.051) [-6524.272] (-6513.884) * (-6519.780) (-6520.217) (-6522.245) [-6506.623] -- 0:28:04
+
+      Average standard deviation of split frequencies: 0.005139
+
+
+      Average standard deviation of split frequencies: 0.005164
+
+      1110000 -- (-6528.227) (-6525.461) [-6512.853] (-6533.819) * (-6515.423) [-6506.941] (-6503.536) (-6518.635) -- 0:27:53
+
+      Average standard deviation of split frequencies: 0.005125
+
+
+      Average standard deviation of split frequencies: 0.005172
+
+      1120000 -- (-6545.318) (-6523.052) [-6505.455] (-6519.688) * (-6548.439) [-6509.169] (-6507.221) (-6536.423) -- 0:27:45
+
+      Average standard deviation of split frequencies: 0.005107
+
+
+      Average standard deviation of split frequencies: 0.005255
+
+      1130000 -- (-6505.886) (-6522.167) (-6533.322) [-6501.767] * (-6524.499) (-6531.097) [-6514.050] (-6535.453) -- 0:27:36
+
+      Average standard deviation of split frequencies: 0.005286
+
+
+      Average standard deviation of split frequencies: 0.005363
+
+      1140000 -- [-6519.539] (-6541.483) (-6507.817) (-6515.913) * (-6517.648) (-6538.395) (-6519.091) [-6504.602] -- 0:27:27
+
+      Average standard deviation of split frequencies: 0.005399
+
+
+      Average standard deviation of split frequencies: 0.005317
+
+      1150000 -- (-6533.266) (-6544.780) (-6528.674) [-6504.118] * [-6515.093] (-6513.153) (-6534.886) (-6539.154) -- 0:27:19
+
+      Average standard deviation of split frequencies: 0.005343
+
+
+      Average standard deviation of split frequencies: 0.005266
+
+      1160000 -- [-6517.200] (-6527.232) (-6536.538) (-6518.138) * [-6503.340] (-6520.303) (-6515.557) (-6508.540) -- 0:27:10
+
+      Average standard deviation of split frequencies: 0.005297
+
+
+      Average standard deviation of split frequencies: 0.005364
+
+      1170000 -- (-6530.202) [-6501.361] (-6515.275) (-6529.761) * (-6527.523) (-6508.553) [-6520.510] (-6529.527) -- 0:27:00
+
+      Average standard deviation of split frequencies: 0.005313
+
+
+      Average standard deviation of split frequencies: 0.005349
+
+      1180000 -- (-6523.215) (-6532.735) [-6514.823] (-6523.697) * (-6522.264) (-6553.870) (-6517.548) [-6502.889] -- 0:26:51
+
+      Average standard deviation of split frequencies: 0.005281
+
+
+      Average standard deviation of split frequencies: 0.005193
+
+      1190000 -- [-6504.320] (-6537.912) (-6530.232) (-6508.837) * (-6513.277) (-6524.108) [-6515.648] (-6540.794) -- 0:26:43
+
+      Average standard deviation of split frequencies: 0.005147
+
+
+      Average standard deviation of split frequencies: 0.004997
+
+      1200000 -- (-6523.690) (-6523.730) [-6511.328] (-6542.148) * (-6534.875) (-6522.406) [-6506.209] (-6518.433) -- 0:26:34
+
+      Average standard deviation of split frequencies: 0.004939
+
+
+      Average standard deviation of split frequencies: 0.004972
+
+      1210000 -- [-6506.589] (-6540.888) (-6518.779) (-6526.744) * (-6525.201) [-6498.986] (-6526.300) (-6523.740) -- 0:26:25
+
+      Average standard deviation of split frequencies: 0.005012
+
+
+      Average standard deviation of split frequencies: 0.005144
+
+      1220000 -- [-6510.286] (-6535.682) (-6521.937) (-6512.639) * (-6512.019) [-6509.390] (-6525.954) (-6513.631) -- 0:26:15
+
+      Average standard deviation of split frequencies: 0.005079
+
+
+      Average standard deviation of split frequencies: 0.005056
+
+      1230000 -- (-6516.978) [-6522.035] (-6515.006) (-6509.752) * (-6521.745) (-6534.712) (-6523.619) [-6505.993] -- 0:26:07
+
+      Average standard deviation of split frequencies: 0.005111
+
+
+      Average standard deviation of split frequencies: 0.005016
+
+      1240000 -- (-6514.239) (-6518.403) [-6499.410] (-6514.299) * [-6513.163] (-6545.350) (-6526.592) (-6537.539) -- 0:25:59
+
+      Average standard deviation of split frequencies: 0.004972
+
+
+      Average standard deviation of split frequencies: 0.004882
+
+      1250000 -- (-6513.897) (-6519.006) (-6506.832) [-6521.247] * (-6512.351) (-6512.508) [-6512.720] (-6534.529) -- 0:25:51
+
+      Average standard deviation of split frequencies: 0.004839
+
+
+      Average standard deviation of split frequencies: 0.004920
+
+      1260000 -- (-6522.690) [-6529.753] (-6527.667) (-6521.830) * (-6521.383) [-6518.157] (-6526.352) (-6520.100) -- 0:25:42
+
+      Average standard deviation of split frequencies: 0.004893
+
+
+      Average standard deviation of split frequencies: 0.004961
+
+      1270000 -- (-6541.104) (-6512.601) (-6520.959) [-6521.209] * [-6523.220] (-6538.306) (-6516.707) (-6524.272) -- 0:25:32
+
+      Average standard deviation of split frequencies: 0.004915
+
+
+      Average standard deviation of split frequencies: 0.004866
+
+      1280000 -- (-6526.421) [-6521.817] (-6538.217) (-6525.518) * (-6531.950) [-6525.205] (-6524.226) (-6543.427) -- 0:25:23
+
+      Average standard deviation of split frequencies: 0.004777
+
+
+      Average standard deviation of split frequencies: 0.004742
+
+      1290000 -- (-6531.604) (-6513.739) [-6510.582] (-6516.156) * (-6523.646) (-6531.068) [-6515.827] (-6544.302) -- 0:25:15
+
+      Average standard deviation of split frequencies: 0.004768
+
+
+      Average standard deviation of split frequencies: 0.004733
+
+      1300000 -- [-6534.756] (-6523.141) (-6521.340) (-6540.391) * (-6529.478) [-6519.748] (-6509.720) (-6514.886) -- 0:25:06
+
+      Average standard deviation of split frequencies: 0.004688
+
+
+      Average standard deviation of split frequencies: 0.004638
+
+      1310000 -- (-6513.484) (-6519.196) [-6517.394] (-6530.480) * (-6515.271) (-6516.084) [-6508.848] (-6525.945) -- 0:24:57
+
+      Average standard deviation of split frequencies: 0.004633
+
+
+      Average standard deviation of split frequencies: 0.004726
+
+      1320000 -- (-6523.612) [-6509.107] (-6529.804) (-6522.578) * (-6526.395) [-6501.164] (-6508.222) (-6513.205) -- 0:24:47
+
+      Average standard deviation of split frequencies: 0.004805
+
+
+      Average standard deviation of split frequencies: 0.004694
+
+      1330000 -- (-6539.681) [-6506.528] (-6544.708) (-6531.126) * (-6521.540) (-6536.253) [-6514.355] (-6526.585) -- 0:24:39
+
+      Average standard deviation of split frequencies: 0.004655
+
+
+      Average standard deviation of split frequencies: 0.004746
+
+      1340000 -- (-6520.268) (-6519.755) [-6510.319] (-6515.142) * (-6530.139) [-6512.962] (-6514.477) (-6510.252) -- 0:24:30
+
+      Average standard deviation of split frequencies: 0.004760
+
+
+      Average standard deviation of split frequencies: 0.004832
+
+      1350000 -- (-6532.787) (-6518.921) (-6536.388) [-6513.244] * [-6520.113] (-6512.591) (-6511.234) (-6542.808) -- 0:24:21
+
+      Average standard deviation of split frequencies: 0.004823
+
+
+      Average standard deviation of split frequencies: 0.004822
+
+      1360000 -- (-6531.695) (-6515.879) (-6527.100) [-6525.557] * (-6514.168) (-6528.061) (-6534.341) [-6519.253] -- 0:24:13
+
+      Average standard deviation of split frequencies: 0.004873
+
+
+      Average standard deviation of split frequencies: 0.004919
+
+      1370000 -- [-6511.698] (-6527.439) (-6526.240) (-6523.273) * (-6517.407) (-6521.476) (-6532.339) [-6512.451] -- 0:24:03
+
+      Average standard deviation of split frequencies: 0.004848
+
+
+      Average standard deviation of split frequencies: 0.004771
+
+      1380000 -- [-6510.014] (-6518.647) (-6514.755) (-6507.987) * (-6524.037) (-6524.933) [-6523.245] (-6531.461) -- 0:23:54
+
+      Average standard deviation of split frequencies: 0.004776
+
+
+      Average standard deviation of split frequencies: 0.004773
+
+      1390000 -- (-6509.565) (-6528.977) [-6511.472] (-6516.841) * (-6534.672) (-6528.824) [-6509.624] (-6512.606) -- 0:23:45
+
+      Average standard deviation of split frequencies: 0.004749
+
+
+      Average standard deviation of split frequencies: 0.004691
+
+      1400000 -- (-6519.731) (-6515.281) [-6502.840] (-6512.876) * (-6523.203) (-6523.457) (-6512.363) [-6510.003] -- 0:23:37
+
+      Average standard deviation of split frequencies: 0.004712
+
+
+      Average standard deviation of split frequencies: 0.004705
+
+      1410000 -- [-6528.601] (-6519.330) (-6528.745) (-6527.609) * (-6539.724) (-6518.842) [-6507.872] (-6522.076) -- 0:23:28
+
+      Average standard deviation of split frequencies: 0.004711
+
+
+      Average standard deviation of split frequencies: 0.004646
+
+      1420000 -- (-6512.635) (-6513.890) (-6526.130) [-6516.896] * (-6517.002) (-6518.092) (-6528.319) [-6518.841] -- 0:23:18
+
+      Average standard deviation of split frequencies: 0.004742
+
+
+      Average standard deviation of split frequencies: 0.004784
+
+      1430000 -- (-6518.818) (-6535.735) [-6513.084] (-6526.940) * (-6527.612) [-6507.938] (-6527.001) (-6523.935) -- 0:23:09
+
+      Average standard deviation of split frequencies: 0.004794
+
+
+      Average standard deviation of split frequencies: 0.004815
+
+      1440000 -- (-6529.048) (-6516.642) [-6511.715] (-6519.859) * (-6517.431) [-6504.944] (-6524.956) (-6531.342) -- 0:23:01
+
+      Average standard deviation of split frequencies: 0.004841
+
+
+      Average standard deviation of split frequencies: 0.004876
+
+      1450000 -- (-6524.233) (-6518.557) (-6521.728) [-6520.770] * [-6511.341] (-6511.918) (-6522.124) (-6516.856) -- 0:22:52
+
+      Average standard deviation of split frequencies: 0.004836
+
+
+      Average standard deviation of split frequencies: 0.004857
+
+      1460000 -- (-6515.344) [-6507.765] (-6518.271) (-6536.090) * (-6517.181) [-6509.737] (-6511.725) (-6521.555) -- 0:22:43
+
+      Average standard deviation of split frequencies: 0.004838
+
+
+      Average standard deviation of split frequencies: 0.004882
+
+      1470000 -- (-6519.794) (-6510.663) [-6510.498] (-6528.927) * (-6515.357) (-6529.738) (-6536.185) [-6500.694] -- 0:22:35
+
+      Average standard deviation of split frequencies: 0.004829
+
+
+      Average standard deviation of split frequencies: 0.004736
+
+      1480000 -- [-6506.199] (-6518.605) (-6512.089) (-6520.847) * (-6517.779) [-6506.897] (-6523.226) (-6527.426) -- 0:22:25
+
+      Average standard deviation of split frequencies: 0.004786
+
+
+      Average standard deviation of split frequencies: 0.004769
+
+      1490000 -- [-6508.527] (-6522.291) (-6528.978) (-6503.291) * [-6506.065] (-6527.814) (-6528.470) (-6528.868) -- 0:22:16
+
+      Average standard deviation of split frequencies: 0.004841
+
+
+      Average standard deviation of split frequencies: 0.004813
+
+      1500000 -- (-6532.038) (-6527.274) [-6505.874] (-6518.695) * (-6508.944) [-6527.042] (-6532.108) (-6520.245) -- 0:22:08
+
+      Average standard deviation of split frequencies: 0.004822
+
+
+      Average standard deviation of split frequencies: 0.004751
+
+      1510000 -- [-6516.919] (-6521.363) (-6538.740) (-6517.396) * [-6523.202] (-6522.809) (-6528.020) (-6520.237) -- 0:21:59
+
+      Average standard deviation of split frequencies: 0.004707
+
+
+      Average standard deviation of split frequencies: 0.004790
+
+      1520000 -- (-6544.694) (-6539.913) [-6502.636] (-6513.648) * (-6524.477) (-6526.438) [-6524.653] (-6520.706) -- 0:21:50
+
+      Average standard deviation of split frequencies: 0.004762
+
+
+      Average standard deviation of split frequencies: 0.004725
+
+      1530000 -- (-6516.320) [-6517.555] (-6518.901) (-6533.589) * (-6522.431) (-6526.522) [-6510.318] (-6536.059) -- 0:21:40
+
+      Average standard deviation of split frequencies: 0.004711
+
+
+      Average standard deviation of split frequencies: 0.004692
+
+      1540000 -- (-6539.047) (-6543.824) [-6533.137] (-6515.404) * (-6527.120) (-6537.334) (-6524.458) [-6497.123] -- 0:21:32
+
+      Average standard deviation of split frequencies: 0.004583
+
+
+      Average standard deviation of split frequencies: 0.004541
+
+      1550000 -- [-6505.436] (-6520.038) (-6515.037) (-6527.265) * (-6520.457) [-6514.731] (-6505.420) (-6532.360) -- 0:21:23
+
+      Average standard deviation of split frequencies: 0.004621
+
+
+      Average standard deviation of split frequencies: 0.004551
+
+      1560000 -- (-6524.984) (-6523.463) (-6538.581) [-6520.137] * (-6516.659) (-6525.989) (-6512.345) [-6522.321] -- 0:21:14
+
+      Average standard deviation of split frequencies: 0.004528
+
+
+      Average standard deviation of split frequencies: 0.004455
+
+      1570000 -- (-6528.255) (-6514.204) [-6509.533] (-6509.567) * [-6511.630] (-6521.091) (-6507.606) (-6531.118) -- 0:21:06
+
+      Average standard deviation of split frequencies: 0.004486
+
+
+      Average standard deviation of split frequencies: 0.004452
+
+      1580000 -- (-6531.205) (-6526.308) [-6509.697] (-6505.931) * (-6509.778) (-6533.426) (-6529.572) [-6505.800] -- 0:20:57
+
+      Average standard deviation of split frequencies: 0.004493
+
+
+      Average standard deviation of split frequencies: 0.004433
+
+      1590000 -- (-6519.152) (-6526.306) [-6511.684] (-6517.683) * [-6502.745] (-6518.856) (-6514.705) (-6519.978) -- 0:20:48
+
+      Average standard deviation of split frequencies: 0.004452
+
+
+      Average standard deviation of split frequencies: 0.004488
+
+      1600000 -- [-6503.046] (-6553.188) (-6509.392) (-6533.464) * [-6517.345] (-6524.623) (-6506.711) (-6517.665) -- 0:20:39
+
+      Average standard deviation of split frequencies: 0.004525
+
+
+      Average standard deviation of split frequencies: 0.004537
+
+      1610000 -- (-6512.074) (-6523.508) [-6513.592] (-6523.359) * (-6511.610) [-6509.947] (-6525.749) (-6529.386) -- 0:20:31
+
+      Average standard deviation of split frequencies: 0.004431
+
+
+      Average standard deviation of split frequencies: 0.004369
+
+      1620000 -- (-6513.400) (-6536.962) (-6531.624) [-6507.565] * [-6499.511] (-6537.207) (-6523.218) (-6511.263) -- 0:20:22
+
+      Average standard deviation of split frequencies: 0.004357
+
+
+      Average standard deviation of split frequencies: 0.004240
+
+      1630000 -- (-6541.412) (-6529.899) (-6522.658) [-6498.089] * (-6508.973) (-6517.876) [-6512.738] (-6533.283) -- 0:20:12
+
+      Average standard deviation of split frequencies: 0.004268
+
+
+      Average standard deviation of split frequencies: 0.004325
+
+      1640000 -- (-6520.624) (-6517.855) [-6506.547] (-6531.997) * (-6522.672) (-6536.213) (-6511.980) [-6526.370] -- 0:20:04
+
+      Average standard deviation of split frequencies: 0.004415
+
+
+      Average standard deviation of split frequencies: 0.004465
+
+      1650000 -- (-6526.855) (-6524.945) [-6530.789] (-6545.690) * (-6521.746) (-6525.445) [-6504.519] (-6514.725) -- 0:19:55
+
+      Average standard deviation of split frequencies: 0.004459
+
+
+      Average standard deviation of split frequencies: 0.004444
+
+      1660000 -- (-6532.918) [-6505.259] (-6519.419) (-6534.106) * (-6500.008) (-6536.183) (-6530.889) [-6532.027] -- 0:19:46
+
+      Average standard deviation of split frequencies: 0.004389
+
+
+      Average standard deviation of split frequencies: 0.004339
+
+      1670000 -- (-6510.989) (-6531.576) (-6512.278) [-6528.637] * (-6540.218) (-6516.537) [-6511.386] (-6507.724) -- 0:19:37
+
+      Average standard deviation of split frequencies: 0.004324
+
+
+      Average standard deviation of split frequencies: 0.004316
+
+      1680000 -- (-6519.120) (-6538.314) [-6510.931] (-6526.445) * (-6517.009) (-6518.833) [-6505.083] (-6528.663) -- 0:19:28
+
+      Average standard deviation of split frequencies: 0.004274
+
+
+      Average standard deviation of split frequencies: 0.004248
+
+      1690000 -- (-6518.313) (-6522.129) [-6509.604] (-6508.940) * (-6504.978) (-6534.580) [-6513.866] (-6531.460) -- 0:19:19
+
+      Average standard deviation of split frequencies: 0.004254
+
+
+      Average standard deviation of split frequencies: 0.004265
+
+      1700000 -- (-6542.207) [-6519.211] (-6511.627) (-6522.578) * (-6526.741) (-6523.753) (-6512.409) [-6523.739] -- 0:19:10
+
+      Average standard deviation of split frequencies: 0.004179
+
+
+      Average standard deviation of split frequencies: 0.004154
+
+      1710000 -- (-6531.621) (-6543.358) [-6525.416] (-6528.481) * (-6517.903) (-6521.000) (-6523.538) [-6500.767] -- 0:19:02
+
+      Average standard deviation of split frequencies: 0.004092
+
+
+      Average standard deviation of split frequencies: 0.004056
+
+      1720000 -- [-6524.427] (-6515.095) (-6537.317) (-6522.630) * (-6505.680) (-6547.179) (-6515.655) [-6498.788] -- 0:18:52
+
+      Average standard deviation of split frequencies: 0.004168
+
+
+      Average standard deviation of split frequencies: 0.004123
+
+      1730000 -- [-6514.665] (-6530.840) (-6523.215) (-6534.104) * (-6527.491) (-6527.695) (-6514.833) [-6504.799] -- 0:18:43
+
+      Average standard deviation of split frequencies: 0.004065
+
+
+      Average standard deviation of split frequencies: 0.004137
+
+      1740000 -- (-6527.636) (-6542.526) [-6506.640] (-6543.234) * (-6509.574) (-6522.017) (-6527.472) [-6523.037] -- 0:18:35
+
+      Average standard deviation of split frequencies: 0.004138
+
+
+      Average standard deviation of split frequencies: 0.004141
+
+      1750000 -- (-6532.425) [-6518.269] (-6526.207) (-6512.291) * (-6534.201) (-6540.560) (-6526.039) [-6506.902] -- 0:18:25
+
+      Average standard deviation of split frequencies: 0.004092
+
+
+      Average standard deviation of split frequencies: 0.004091
+
+      1760000 -- (-6541.136) (-6523.170) [-6511.181] (-6522.558) * (-6514.328) [-6513.888] (-6527.019) (-6541.428) -- 0:18:16
+
+      Average standard deviation of split frequencies: 0.004098
+
+
+      Average standard deviation of split frequencies: 0.004143
+
+      1770000 -- [-6517.047] (-6540.834) (-6523.228) (-6512.088) * (-6524.652) (-6517.005) (-6529.572) [-6524.827] -- 0:18:08
+
+      Average standard deviation of split frequencies: 0.004148
+
+
+      Average standard deviation of split frequencies: 0.004253
+
+      1780000 -- (-6521.413) (-6541.270) (-6522.499) [-6525.401] * [-6516.485] (-6513.599) (-6535.456) (-6534.993) -- 0:17:59
+
+      Average standard deviation of split frequencies: 0.004302
+
+
+      Average standard deviation of split frequencies: 0.004203
+
+      1790000 -- [-6505.495] (-6535.194) (-6526.360) (-6522.918) * (-6523.692) (-6511.890) (-6531.935) [-6507.883] -- 0:17:50
+
+      Average standard deviation of split frequencies: 0.004204
+
+
+      Average standard deviation of split frequencies: 0.004174
+
+      1800000 -- (-6544.437) (-6521.002) (-6515.675) [-6524.112] * (-6504.094) (-6531.923) (-6531.875) [-6506.485] -- 0:17:42
+
+      Average standard deviation of split frequencies: 0.004093
+
+
+      Average standard deviation of split frequencies: 0.004075
+
+      1810000 -- (-6532.371) (-6527.163) [-6516.942] (-6524.194) * (-6531.141) [-6516.933] (-6520.491) (-6519.804) -- 0:17:33
+
+      Average standard deviation of split frequencies: 0.004076
+
+
+      Average standard deviation of split frequencies: 0.004078
+
+      1820000 -- (-6518.330) (-6522.152) (-6528.955) [-6507.103] * (-6532.280) [-6512.045] (-6535.960) (-6529.014) -- 0:17:24
+
+      Average standard deviation of split frequencies: 0.004070
+
+
+      Average standard deviation of split frequencies: 0.004064
+
+      1830000 -- (-6529.363) (-6540.251) (-6530.671) [-6526.275] * (-6512.643) (-6533.903) [-6508.784] (-6528.991) -- 0:17:15
+
+      Average standard deviation of split frequencies: 0.004081
+
+
+      Average standard deviation of split frequencies: 0.004067
+
+      1840000 -- (-6519.789) (-6518.591) [-6506.320] (-6541.475) * (-6526.680) (-6521.859) [-6512.601] (-6540.278) -- 0:17:06
+
+      Average standard deviation of split frequencies: 0.004067
+
+
+      Average standard deviation of split frequencies: 0.004048
+
+      1850000 -- (-6518.192) [-6516.553] (-6537.662) (-6518.778) * [-6511.836] (-6521.331) (-6529.194) (-6520.894) -- 0:16:57
+
+      Average standard deviation of split frequencies: 0.004048
+
+
+      Average standard deviation of split frequencies: 0.004083
+
+      1860000 -- (-6523.953) (-6533.266) [-6519.167] (-6511.968) * [-6503.682] (-6511.551) (-6536.098) (-6528.350) -- 0:16:48
+
+      Average standard deviation of split frequencies: 0.004070
+
+
+      Average standard deviation of split frequencies: 0.004074
+
+      1870000 -- (-6518.867) (-6531.752) (-6513.376) [-6510.248] * (-6512.246) [-6526.513] (-6525.185) (-6523.359) -- 0:16:40
+
+      Average standard deviation of split frequencies: 0.004081
+
+
+      Average standard deviation of split frequencies: 0.004074
+
+      1880000 -- (-6517.943) (-6524.175) [-6512.606] (-6544.842) * (-6532.724) (-6515.752) [-6511.381] (-6516.298) -- 0:16:31
+
+      Average standard deviation of split frequencies: 0.004083
+
+
+      Average standard deviation of split frequencies: 0.004103
+
+      1890000 -- (-6520.852) (-6536.078) (-6542.297) [-6511.957] * (-6536.007) (-6512.493) (-6536.875) [-6524.908] -- 0:16:22
+
+      Average standard deviation of split frequencies: 0.004080
+
+
+      Average standard deviation of split frequencies: 0.004047
+
+      1900000 -- (-6531.534) (-6530.517) (-6527.918) [-6509.649] * (-6509.088) [-6525.717] (-6526.926) (-6526.848) -- 0:16:13
+
+      Average standard deviation of split frequencies: 0.004066
+
+
+      Average standard deviation of split frequencies: 0.004063
+
+      1910000 -- (-6521.939) (-6523.244) [-6517.401] (-6537.215) * [-6505.789] (-6513.354) (-6513.107) (-6523.726) -- 0:16:04
+
+      Average standard deviation of split frequencies: 0.004093
+
+
+      Average standard deviation of split frequencies: 0.004131
+
+      1920000 -- (-6521.691) [-6509.859] (-6536.601) (-6534.112) * (-6544.513) [-6509.674] (-6519.661) (-6524.704) -- 0:15:55
+
+      Average standard deviation of split frequencies: 0.004209
+
+
+      Average standard deviation of split frequencies: 0.004135
+
+      1930000 -- (-6521.587) [-6511.066] (-6529.103) (-6520.443) * (-6526.737) [-6503.187] (-6510.628) (-6516.085) -- 0:15:46
+
+      Average standard deviation of split frequencies: 0.004174
+
+
+      Average standard deviation of split frequencies: 0.004165
+
+      1940000 -- [-6512.984] (-6516.275) (-6528.042) (-6523.870) * (-6532.244) [-6500.748] (-6526.473) (-6530.395) -- 0:15:38
+
+      Average standard deviation of split frequencies: 0.004165
+
+
+      Average standard deviation of split frequencies: 0.004123
+
+      1950000 -- [-6507.474] (-6529.406) (-6524.169) (-6517.754) * (-6537.791) (-6528.071) [-6512.472] (-6525.544) -- 0:15:29
+
+      Average standard deviation of split frequencies: 0.004078
+
+
+      Average standard deviation of split frequencies: 0.004074
+
+      1960000 -- (-6518.899) [-6517.176] (-6514.352) (-6525.438) * (-6548.617) (-6514.676) (-6537.491) [-6517.674] -- 0:15:20
+
+      Average standard deviation of split frequencies: 0.004105
+
+
+      Average standard deviation of split frequencies: 0.004069
+
+      1970000 -- (-6518.191) [-6523.241] (-6538.635) (-6514.417) * (-6540.265) (-6518.301) (-6526.518) [-6511.950] -- 0:15:11
+
+      Average standard deviation of split frequencies: 0.004034
+
+
+      Average standard deviation of split frequencies: 0.004063
+
+      1980000 -- (-6520.209) [-6517.689] (-6513.922) (-6524.140) * (-6523.881) [-6508.049] (-6507.440) (-6528.634) -- 0:15:02
+
+      Average standard deviation of split frequencies: 0.004056
+
+
+      Average standard deviation of split frequencies: 0.004068
+
+      1990000 -- (-6534.583) [-6526.473] (-6518.996) (-6528.645) * (-6520.149) [-6516.248] (-6534.607) (-6532.999) -- 0:14:54
+
+      Average standard deviation of split frequencies: 0.004125
+
+
+      Average standard deviation of split frequencies: 0.004201
+
+      2000000 -- (-6549.380) (-6533.366) [-6502.664] (-6517.737) * (-6512.801) (-6536.427) (-6528.936) [-6507.331] -- 0:14:45
+
+      Average standard deviation of split frequencies: 0.004174
+
+
+      Average standard deviation of split frequencies: 0.004136
+
+      2010000 -- (-6508.508) (-6531.221) (-6533.622) [-6512.239] * (-6533.363) (-6531.009) (-6533.247) [-6516.814] -- 0:14:36
+
+      Average standard deviation of split frequencies: 0.004203
+
+
+      Average standard deviation of split frequencies: 0.004246
+
+      2020000 -- (-6518.748) (-6530.431) (-6536.331) [-6510.259] * (-6532.804) (-6514.912) (-6523.664) [-6532.284] -- 0:14:27
+
+      Average standard deviation of split frequencies: 0.004167
+
+
+      Average standard deviation of split frequencies: 0.004186
+
+      2030000 -- (-6517.462) (-6530.560) (-6534.013) [-6504.706] * (-6517.242) [-6513.113] (-6525.159) (-6528.686) -- 0:14:18
+
+      Average standard deviation of split frequencies: 0.004176
+
+
+      Average standard deviation of split frequencies: 0.004211
+
+      2040000 -- (-6524.990) (-6530.988) (-6531.191) [-6505.475] * (-6539.791) (-6535.715) [-6529.552] (-6534.011) -- 0:14:09
+
+      Average standard deviation of split frequencies: 0.004175
+
+
+      Average standard deviation of split frequencies: 0.004191
+
+      2050000 -- [-6516.524] (-6539.619) (-6517.021) (-6527.164) * (-6532.076) (-6524.691) [-6512.315] (-6536.455) -- 0:14:01
+
+      Average standard deviation of split frequencies: 0.004289
+
+
+      Average standard deviation of split frequencies: 0.004278
+
+      2060000 -- (-6557.055) (-6527.211) (-6549.718) [-6514.079] * (-6520.262) (-6528.821) [-6520.969] (-6525.702) -- 0:13:52
+
+      Average standard deviation of split frequencies: 0.004261
+
+
+      Average standard deviation of split frequencies: 0.004296
+
+      2070000 -- (-6532.535) (-6529.703) [-6515.885] (-6519.339) * (-6532.664) (-6517.365) (-6529.462) [-6516.859] -- 0:13:43
+
+      Average standard deviation of split frequencies: 0.004265
+
+
+      Average standard deviation of split frequencies: 0.004203
+
+      2080000 -- (-6513.466) (-6521.620) (-6546.886) [-6520.887] * [-6509.583] (-6545.019) (-6523.459) (-6540.304) -- 0:13:34
+
+      Average standard deviation of split frequencies: 0.004171
+
+
+      Average standard deviation of split frequencies: 0.004135
+
+      2090000 -- (-6529.654) [-6507.697] (-6530.803) (-6525.428) * [-6507.359] (-6504.167) (-6525.738) (-6525.712) -- 0:13:25
+
+      Average standard deviation of split frequencies: 0.004104
+
+
+      Average standard deviation of split frequencies: 0.004075
+
+      2100000 -- (-6533.701) (-6516.602) (-6528.898) [-6515.658] * (-6513.711) (-6521.173) (-6521.540) [-6517.035] -- 0:13:16
+
+      Average standard deviation of split frequencies: 0.004078
+
+
+      Average standard deviation of split frequencies: 0.004017
+
+      2110000 -- (-6536.504) [-6517.171] (-6522.634) (-6536.001) * (-6521.985) [-6522.478] (-6530.543) (-6514.610) -- 0:13:07
+
+      Average standard deviation of split frequencies: 0.003938
+
+
+      Average standard deviation of split frequencies: 0.003968
+
+      2120000 -- (-6532.011) (-6544.172) (-6508.684) [-6507.901] * [-6502.669] (-6520.920) (-6498.310) (-6528.292) -- 0:12:59
+
+      Average standard deviation of split frequencies: 0.003916
+
+
+      Average standard deviation of split frequencies: 0.003968
+
+      2130000 -- (-6532.294) (-6526.338) (-6531.787) [-6515.265] * (-6516.087) (-6532.414) (-6517.445) [-6522.477] -- 0:12:49
+
+      Average standard deviation of split frequencies: 0.004006
+
+
+      Average standard deviation of split frequencies: 0.003991
+
+      2140000 -- (-6519.725) (-6524.034) (-6526.399) [-6522.930] * (-6554.360) (-6520.315) [-6513.617] (-6511.389) -- 0:12:41
+
+      Average standard deviation of split frequencies: 0.004010
+
+
+      Average standard deviation of split frequencies: 0.003968
+
+      2150000 -- (-6522.767) [-6521.974] (-6516.612) (-6532.368) * [-6512.642] (-6537.258) (-6532.913) (-6533.736) -- 0:12:32
+
+      Average standard deviation of split frequencies: 0.003992
+
+
+      Average standard deviation of split frequencies: 0.004042
+
+      2160000 -- (-6531.944) [-6524.225] (-6520.228) (-6503.881) * (-6515.336) (-6522.224) (-6511.833) [-6523.795] -- 0:12:23
+
+      Average standard deviation of split frequencies: 0.003988
+
+
+      Average standard deviation of split frequencies: 0.004008
+
+      2170000 -- (-6526.637) [-6515.894] (-6532.377) (-6514.238) * [-6512.189] (-6519.705) (-6529.759) (-6537.142) -- 0:12:14
+
+      Average standard deviation of split frequencies: 0.004055
+
+
+      Average standard deviation of split frequencies: 0.004061
+
+      2180000 -- (-6531.512) [-6514.462] (-6522.731) (-6531.502) * [-6512.890] (-6524.525) (-6525.264) (-6529.544) -- 0:12:05
+
+      Average standard deviation of split frequencies: 0.004020
+
+
+      Average standard deviation of split frequencies: 0.004038
+
+      2190000 -- [-6506.037] (-6528.084) (-6525.349) (-6532.310) * (-6532.203) (-6511.983) [-6506.914] (-6526.791) -- 0:11:56
+
+      Average standard deviation of split frequencies: 0.003973
+
+
+      Average standard deviation of split frequencies: 0.004029
+
+      2200000 -- (-6537.293) (-6537.240) [-6505.141] (-6512.749) * (-6531.700) (-6529.132) [-6510.027] (-6519.452) -- 0:11:48
+
+      Average standard deviation of split frequencies: 0.004086
+
+
+      Average standard deviation of split frequencies: 0.004108
+
+      2210000 -- (-6521.701) [-6513.474] (-6530.368) (-6517.705) * [-6518.722] (-6520.145) (-6534.975) (-6535.862) -- 0:11:39
+
+      Average standard deviation of split frequencies: 0.004054
+
+
+      Average standard deviation of split frequencies: 0.004058
+
+      2220000 -- (-6532.939) (-6515.704) (-6517.683) [-6516.197] * [-6520.960] (-6526.480) (-6521.394) (-6519.664) -- 0:11:30
+
+      Average standard deviation of split frequencies: 0.004042
+
+
+      Average standard deviation of split frequencies: 0.004166
+
+      2230000 -- (-6515.453) [-6518.533] (-6517.370) (-6518.512) * (-6532.484) [-6508.715] (-6534.189) (-6514.326) -- 0:11:21
+
+      Average standard deviation of split frequencies: 0.004155
+
+
+      Average standard deviation of split frequencies: 0.004123
+
+      2240000 -- (-6529.605) (-6525.452) [-6511.471] (-6543.787) * [-6509.461] (-6530.139) (-6531.401) (-6520.053) -- 0:11:12
+
+      Average standard deviation of split frequencies: 0.004141
+
+
+      Average standard deviation of split frequencies: 0.004137
+
+      2250000 -- [-6510.791] (-6538.589) (-6527.417) (-6534.138) * [-6498.967] (-6508.445) (-6523.794) (-6544.707) -- 0:11:03
+
+      Average standard deviation of split frequencies: 0.004053
+
+
+      Average standard deviation of split frequencies: 0.004052
+
+      2260000 -- (-6534.110) (-6525.008) [-6518.865] (-6518.274) * (-6508.329) [-6502.155] (-6523.563) (-6545.950) -- 0:10:54
+
+      Average standard deviation of split frequencies: 0.004068
+
+
+      Average standard deviation of split frequencies: 0.004057
+
+      2270000 -- (-6517.693) (-6531.211) [-6512.241] (-6526.560) * (-6520.214) (-6503.259) (-6535.855) [-6508.241] -- 0:10:45
+
+      Average standard deviation of split frequencies: 0.004126
+
+
+      Average standard deviation of split frequencies: 0.004112
+
+      2280000 -- (-6528.192) [-6503.922] (-6539.440) (-6539.502) * (-6522.484) (-6515.234) [-6504.367] (-6525.970) -- 0:10:36
+
+      Average standard deviation of split frequencies: 0.004145
+
+
+      Average standard deviation of split frequencies: 0.004129
+
+      2290000 -- [-6523.897] (-6520.517) (-6529.348) (-6514.403) * (-6536.027) (-6514.689) [-6506.049] (-6545.367) -- 0:10:28
+
+      Average standard deviation of split frequencies: 0.004144
+
+
+      Average standard deviation of split frequencies: 0.004113
+
+      2300000 -- (-6528.163) (-6530.706) [-6500.901] (-6539.497) * (-6522.642) (-6516.155) [-6505.811] (-6543.582) -- 0:10:19
+
+      Average standard deviation of split frequencies: 0.004085
+
+
+      Average standard deviation of split frequencies: 0.004056
+
+      2310000 -- (-6551.495) (-6531.579) (-6518.413) [-6507.227] * [-6524.597] (-6506.517) (-6518.853) (-6529.178) -- 0:10:10
+
+      Average standard deviation of split frequencies: 0.004054
+
+
+      Average standard deviation of split frequencies: 0.004060
+
+      2320000 -- (-6527.462) [-6506.917] (-6526.817) (-6523.232) * [-6510.872] (-6517.922) (-6518.585) (-6521.323) -- 0:10:01
+
+      Average standard deviation of split frequencies: 0.003974
+
+
+      Average standard deviation of split frequencies: 0.004040
+
+      2330000 -- (-6522.145) (-6523.045) [-6506.375] (-6558.638) * (-6524.469) [-6510.213] (-6530.424) (-6519.127) -- 0:09:52
+
+      Average standard deviation of split frequencies: 0.004045
+
+
+      Average standard deviation of split frequencies: 0.004075
+
+      2340000 -- (-6520.662) (-6540.850) [-6518.417] (-6520.324) * (-6534.698) (-6518.269) [-6516.195] (-6515.210) -- 0:09:43
+
+      Average standard deviation of split frequencies: 0.004101
+
+
+      Average standard deviation of split frequencies: 0.004081
+
+      2350000 -- (-6532.060) (-6534.485) (-6531.657) [-6527.622] * (-6514.022) (-6542.598) (-6524.215) [-6517.982] -- 0:09:35
+
+      Average standard deviation of split frequencies: 0.004071
+
+
+      Average standard deviation of split frequencies: 0.004044
+
+      2360000 -- (-6549.865) [-6513.453] (-6520.568) (-6525.061) * (-6531.394) (-6526.584) (-6534.166) [-6520.662] -- 0:09:25
+
+      Average standard deviation of split frequencies: 0.004058
+
+
+      Average standard deviation of split frequencies: 0.004057
+
+      2370000 -- (-6535.393) (-6522.783) (-6513.572) [-6499.463] * (-6519.497) (-6508.377) (-6527.614) [-6519.790] -- 0:09:17
+
+      Average standard deviation of split frequencies: 0.003988
+
+
+      Average standard deviation of split frequencies: 0.003972
+
+      2380000 -- (-6526.571) (-6536.521) (-6518.223) [-6499.443] * (-6519.536) (-6515.958) (-6525.790) [-6520.814] -- 0:09:08
+
+      Average standard deviation of split frequencies: 0.004019
+
+
+      Average standard deviation of split frequencies: 0.003996
+
+      2390000 -- [-6512.749] (-6528.936) (-6517.255) (-6524.310) * [-6508.848] (-6523.513) (-6528.407) (-6528.025) -- 0:08:59
+
+      Average standard deviation of split frequencies: 0.003963
+
+
+      Average standard deviation of split frequencies: 0.003883
+
+      2400000 -- [-6494.579] (-6523.865) (-6532.552) (-6543.644) * [-6509.887] (-6526.346) (-6521.339) (-6532.757) -- 0:08:50
+
+      Average standard deviation of split frequencies: 0.003850
+
+
+      Average standard deviation of split frequencies: 0.003877
+
+      2410000 -- (-6529.173) [-6502.895] (-6509.955) (-6510.127) * (-6519.218) [-6505.823] (-6528.256) (-6532.840) -- 0:08:41
+
+      Average standard deviation of split frequencies: 0.003911
+
+
+      Average standard deviation of split frequencies: 0.003902
+
+      2420000 -- (-6528.446) (-6529.047) (-6532.105) [-6510.360] * (-6528.620) (-6531.220) (-6517.542) [-6517.963] -- 0:08:32
+
+      Average standard deviation of split frequencies: 0.003976
+
+
+      Average standard deviation of split frequencies: 0.003946
+
+      2430000 -- (-6523.452) (-6553.245) (-6502.637) [-6513.131] * [-6520.759] (-6516.962) (-6533.731) (-6538.888) -- 0:08:24
+
+      Average standard deviation of split frequencies: 0.003976
+
+
+      Average standard deviation of split frequencies: 0.003970
+
+      2440000 -- (-6547.578) (-6508.054) (-6524.789) [-6506.486] * [-6503.852] (-6538.193) (-6503.388) (-6542.872) -- 0:08:15
+
+      Average standard deviation of split frequencies: 0.003877
+
+
+      Average standard deviation of split frequencies: 0.003894
+
+      2450000 -- (-6505.848) (-6524.204) [-6519.928] (-6529.168) * (-6517.011) [-6516.481] (-6523.216) (-6542.294) -- 0:08:06
+
+      Average standard deviation of split frequencies: 0.003934
+
+
+      Average standard deviation of split frequencies: 0.003969
+
+      2460000 -- (-6539.615) (-6531.761) [-6522.116] (-6507.913) * (-6518.195) (-6543.566) [-6513.213] (-6516.806) -- 0:07:57
+
+      Average standard deviation of split frequencies: 0.003928
+
+
+      Average standard deviation of split frequencies: 0.003922
+
+      2470000 -- (-6514.815) (-6514.474) (-6524.567) [-6520.508] * (-6538.573) (-6508.188) (-6510.469) [-6523.272] -- 0:07:48
+
+      Average standard deviation of split frequencies: 0.003908
+
+
+      Average standard deviation of split frequencies: 0.003892
+
+      2480000 -- [-6516.710] (-6528.624) (-6521.003) (-6540.286) * (-6515.030) (-6526.336) (-6535.003) [-6522.828] -- 0:07:39
+
+      Average standard deviation of split frequencies: 0.003852
+
+
+      Average standard deviation of split frequencies: 0.003837
+
+      2490000 -- (-6539.841) (-6522.930) (-6519.512) [-6511.782] * [-6535.313] (-6533.088) (-6521.609) (-6526.587) -- 0:07:31
+
+      Average standard deviation of split frequencies: 0.003850
+
+
+      Average standard deviation of split frequencies: 0.003869
+
+      2500000 -- (-6516.589) (-6529.690) [-6518.600] (-6534.924) * (-6534.491) [-6513.892] (-6529.689) (-6505.324) -- 0:07:22
+
+      Average standard deviation of split frequencies: 0.003872
+
+
+      Average standard deviation of split frequencies: 0.003910
+
+      2510000 -- (-6525.966) [-6505.448] (-6526.987) (-6519.649) * (-6546.308) (-6528.390) [-6506.722] (-6540.927) -- 0:07:13
+
+      Average standard deviation of split frequencies: 0.003876
+
+
+      Average standard deviation of split frequencies: 0.003866
+
+      2520000 -- [-6507.824] (-6518.265) (-6525.179) (-6538.690) * (-6506.804) [-6514.837] (-6517.098) (-6530.118) -- 0:07:04
+
+      Average standard deviation of split frequencies: 0.003879
+
+
+      Average standard deviation of split frequencies: 0.003817
+
+      2530000 -- [-6507.813] (-6515.016) (-6529.577) (-6527.514) * (-6533.847) (-6529.983) (-6518.749) [-6507.623] -- 0:06:55
+
+      Average standard deviation of split frequencies: 0.003774
+
+
+      Average standard deviation of split frequencies: 0.003828
+
+      2540000 -- [-6514.617] (-6507.072) (-6519.727) (-6525.131) * (-6523.086) [-6510.555] (-6515.458) (-6529.961) -- 0:06:46
+
+      Average standard deviation of split frequencies: 0.003819
+
+
+      Average standard deviation of split frequencies: 0.003799
+
+      2550000 -- (-6527.420) (-6521.069) (-6527.992) [-6515.769] * [-6515.359] (-6515.189) (-6523.959) (-6526.414) -- 0:06:38
+
+      Average standard deviation of split frequencies: 0.003825
+
+
+      Average standard deviation of split frequencies: 0.003831
+
+      2560000 -- (-6525.685) [-6521.107] (-6519.137) (-6534.318) * (-6539.223) [-6514.295] (-6527.648) (-6543.160) -- 0:06:29
+
+      Average standard deviation of split frequencies: 0.003852
+
+
+      Average standard deviation of split frequencies: 0.003830
+
+      2570000 -- [-6510.025] (-6536.864) (-6509.683) (-6530.176) * (-6520.364) [-6512.363] (-6519.583) (-6517.243) -- 0:06:20
+
+      Average standard deviation of split frequencies: 0.003813
+
+
+      Average standard deviation of split frequencies: 0.003743
+
+      2580000 -- (-6517.744) (-6541.602) (-6501.304) [-6530.405] * (-6512.031) (-6527.656) (-6545.379) [-6515.909] -- 0:06:11
+
+      Average standard deviation of split frequencies: 0.003757
+
+
+      Average standard deviation of split frequencies: 0.003720
+
+      2590000 -- (-6527.149) (-6521.277) (-6534.412) [-6514.963] * (-6522.568) (-6518.560) (-6515.762) [-6506.809] -- 0:06:02
+
+      Average standard deviation of split frequencies: 0.003671
+
+
+      Average standard deviation of split frequencies: 0.003653
+
+      2600000 -- (-6524.946) (-6519.358) [-6519.774] (-6525.245) * (-6503.187) [-6520.208] (-6513.913) (-6535.304) -- 0:05:53
+
+      Average standard deviation of split frequencies: 0.003662
+
+
+      Average standard deviation of split frequencies: 0.003698
+
+      2610000 -- (-6512.110) (-6514.002) [-6511.492] (-6528.954) * (-6530.274) (-6536.898) [-6515.374] (-6513.651) -- 0:05:45
+
+      Average standard deviation of split frequencies: 0.003685
+
+
+      Average standard deviation of split frequencies: 0.003635
+
+      2620000 -- (-6514.150) (-6521.842) (-6527.550) [-6527.631] * (-6522.154) (-6526.732) [-6509.170] (-6516.680) -- 0:05:36
+
+      Average standard deviation of split frequencies: 0.003681
+
+
+      Average standard deviation of split frequencies: 0.003720
+
+      2630000 -- [-6506.709] (-6514.792) (-6520.710) (-6530.770) * [-6506.187] (-6535.304) (-6522.925) (-6527.994) -- 0:05:27
+
+      Average standard deviation of split frequencies: 0.003750
+
+
+      Average standard deviation of split frequencies: 0.003688
+
+      2640000 -- (-6519.042) (-6545.609) [-6509.665] (-6522.001) * (-6528.345) [-6512.512] (-6515.150) (-6531.116) -- 0:05:18
+
+      Average standard deviation of split frequencies: 0.003724
+
+
+      Average standard deviation of split frequencies: 0.003672
+
+      2650000 -- (-6512.950) (-6519.876) [-6515.911] (-6541.926) * (-6523.028) [-6506.813] (-6519.207) (-6525.624) -- 0:05:09
+
+      Average standard deviation of split frequencies: 0.003700
+
+
+      Average standard deviation of split frequencies: 0.003655
+
+      2660000 -- [-6516.160] (-6531.845) (-6523.081) (-6526.422) * (-6498.545) [-6509.669] (-6517.566) (-6523.082) -- 0:05:00
+
+      Average standard deviation of split frequencies: 0.003633
+
+
+      Average standard deviation of split frequencies: 0.003586
+
+      2670000 -- (-6509.817) [-6515.528] (-6525.950) (-6537.215) * (-6509.053) (-6503.443) [-6509.062] (-6516.848) -- 0:04:51
+
+      Average standard deviation of split frequencies: 0.003578
+
+
+      Average standard deviation of split frequencies: 0.003571
+
+      2680000 -- (-6528.359) [-6503.001] (-6532.242) (-6532.117) * (-6531.519) (-6525.823) (-6515.262) [-6527.554] -- 0:04:43
+
+      Average standard deviation of split frequencies: 0.003555
+
+
+      Average standard deviation of split frequencies: 0.003469
+
+      2690000 -- (-6542.209) (-6503.494) [-6511.313] (-6525.321) * (-6516.318) [-6522.558] (-6522.040) (-6531.086) -- 0:04:34
+
+      Average standard deviation of split frequencies: 0.003467
+
+
+      Average standard deviation of split frequencies: 0.003448
+
+      2700000 -- [-6524.730] (-6520.188) (-6513.474) (-6519.141) * (-6540.672) (-6545.454) (-6510.144) [-6522.990] -- 0:04:25
+
+      Average standard deviation of split frequencies: 0.003453
+
+
+      Average standard deviation of split frequencies: 0.003420
+
+      2710000 -- [-6515.132] (-6519.996) (-6517.168) (-6528.137) * [-6507.357] (-6510.628) (-6523.969) (-6528.696) -- 0:04:16
+
+      Average standard deviation of split frequencies: 0.003471
+
+
+      Average standard deviation of split frequencies: 0.003458
+
+      2720000 -- [-6521.279] (-6519.403) (-6546.792) (-6512.297) * (-6523.214) (-6514.266) (-6516.363) [-6516.273] -- 0:04:07
+
+      Average standard deviation of split frequencies: 0.003443
+
+
+      Average standard deviation of split frequencies: 0.003462
+
+      2730000 -- (-6532.661) (-6507.789) (-6515.978) [-6520.524] * (-6519.953) (-6527.603) (-6525.970) [-6505.268] -- 0:03:58
+
+      Average standard deviation of split frequencies: 0.003477
+
+
+      Average standard deviation of split frequencies: 0.003475
+
+      2740000 -- (-6513.003) (-6516.740) [-6513.500] (-6531.416) * (-6509.574) [-6501.301] (-6519.437) (-6520.848) -- 0:03:50
+
+      Average standard deviation of split frequencies: 0.003453
+
+
+      Average standard deviation of split frequencies: 0.003464
+
+      2750000 -- (-6521.035) [-6515.106] (-6518.481) (-6532.176) * (-6517.784) [-6507.475] (-6534.583) (-6517.403) -- 0:03:41
+
+      Average standard deviation of split frequencies: 0.003459
+
+
+      Average standard deviation of split frequencies: 0.003421
+
+      2760000 -- (-6530.106) (-6504.350) (-6535.307) [-6510.116] * (-6522.522) (-6516.839) [-6507.884] (-6533.019) -- 0:03:32
+
+      Average standard deviation of split frequencies: 0.003413
+
+
+      Average standard deviation of split frequencies: 0.003358
+
+      2770000 -- (-6531.555) [-6507.386] (-6522.778) (-6522.719) * (-6522.246) (-6528.421) [-6533.597] (-6529.512) -- 0:03:23
+
+      Average standard deviation of split frequencies: 0.003374
+
+
+      Average standard deviation of split frequencies: 0.003320
+
+      2780000 -- [-6514.009] (-6521.245) (-6522.142) (-6540.664) * (-6514.806) (-6525.674) [-6515.784] (-6538.902) -- 0:03:14
+
+      Average standard deviation of split frequencies: 0.003273
+
+
+      Average standard deviation of split frequencies: 0.003308
+
+      2790000 -- (-6531.146) (-6518.280) (-6519.803) [-6506.242] * (-6512.359) (-6514.630) [-6520.948] (-6521.456) -- 0:03:05
+
+      Average standard deviation of split frequencies: 0.003298
+
+
+      Average standard deviation of split frequencies: 0.003327
+
+      2800000 -- (-6528.590) [-6503.940] (-6521.728) (-6518.059) * (-6530.743) (-6509.076) [-6515.584] (-6536.202) -- 0:02:57
+
+      Average standard deviation of split frequencies: 0.003295
+
+
+      Average standard deviation of split frequencies: 0.003265
+
+      2810000 -- (-6560.725) (-6523.715) (-6534.036) [-6505.015] * (-6537.851) (-6517.192) [-6516.963] (-6528.407) -- 0:02:48
+
+      Average standard deviation of split frequencies: 0.003319
+
+
+      Average standard deviation of split frequencies: 0.003328
+
+      2820000 -- [-6514.483] (-6525.472) (-6516.334) (-6516.653) * (-6520.480) (-6533.481) (-6532.686) [-6525.330] -- 0:02:39
+
+      Average standard deviation of split frequencies: 0.003373
+
+
+      Average standard deviation of split frequencies: 0.003366
+
+      2830000 -- (-6547.704) (-6533.940) (-6535.433) [-6519.917] * [-6511.890] (-6512.305) (-6519.630) (-6548.562) -- 0:02:30
+
+      Average standard deviation of split frequencies: 0.003309
+
+
+      Average standard deviation of split frequencies: 0.003339
+
+      2840000 -- (-6519.944) [-6520.703] (-6521.940) (-6514.942) * (-6512.095) [-6513.546] (-6510.694) (-6548.490) -- 0:02:21
+
+      Average standard deviation of split frequencies: 0.003323
+
+
+      Average standard deviation of split frequencies: 0.003293
+
+      2850000 -- (-6510.360) (-6525.307) [-6521.431] (-6526.364) * (-6517.027) (-6546.251) [-6510.901] (-6528.253) -- 0:02:12
+
+      Average standard deviation of split frequencies: 0.003316
+
+
+      Average standard deviation of split frequencies: 0.003305
+
+      2860000 -- (-6529.734) [-6511.732] (-6529.535) (-6505.764) * (-6520.306) (-6528.687) (-6522.494) [-6511.983] -- 0:02:03
+
+      Average standard deviation of split frequencies: 0.003311
+
+
+      Average standard deviation of split frequencies: 0.003283
+
+      2870000 -- (-6534.215) [-6512.431] (-6515.721) (-6524.197) * (-6525.097) (-6521.900) [-6508.567] (-6514.631) -- 0:01:55
+
+      Average standard deviation of split frequencies: 0.003312
+
+
+      Average standard deviation of split frequencies: 0.003311
+
+      2880000 -- [-6509.396] (-6511.462) (-6522.961) (-6517.834) * (-6519.062) (-6522.711) (-6528.627) [-6508.886] -- 0:01:46
+
+      Average standard deviation of split frequencies: 0.003304
+
+
+      Average standard deviation of split frequencies: 0.003349
+
+      2890000 -- [-6509.976] (-6524.467) (-6521.039) (-6533.728) * (-6528.105) [-6516.085] (-6515.699) (-6530.743) -- 0:01:37
+
+      Average standard deviation of split frequencies: 0.003406
+
+
+      Average standard deviation of split frequencies: 0.003405
+
+      2900000 -- (-6515.494) (-6544.427) (-6508.832) [-6520.673] * [-6519.372] (-6531.095) (-6519.809) (-6534.543) -- 0:01:28
+
+      Average standard deviation of split frequencies: 0.003420
+
+
+      Average standard deviation of split frequencies: 0.003446
+
+      2910000 -- (-6529.978) (-6519.317) [-6513.181] (-6526.507) * (-6513.512) [-6507.304] (-6521.692) (-6533.951) -- 0:01:19
+
+      Average standard deviation of split frequencies: 0.003476
+
+
+      Average standard deviation of split frequencies: 0.003410
+
+      2920000 -- [-6521.395] (-6517.784) (-6525.086) (-6547.773) * (-6528.360) [-6515.208] (-6525.953) (-6517.045) -- 0:01:10
+
+      Average standard deviation of split frequencies: 0.003439
+
+
+      Average standard deviation of split frequencies: 0.003380
+
+      2930000 -- (-6507.887) [-6518.243] (-6532.810) (-6534.295) * (-6519.077) (-6534.444) (-6536.474) [-6512.931] -- 0:01:01
+
+      Average standard deviation of split frequencies: 0.003407
+
+
+      Average standard deviation of split frequencies: 0.003414
+
+      2940000 -- (-6516.602) (-6508.997) (-6525.933) [-6512.076] * (-6516.614) (-6524.759) [-6513.831] (-6506.915) -- 0:00:53
+
+      Average standard deviation of split frequencies: 0.003437
+
+
+      Average standard deviation of split frequencies: 0.003382
+
+      2950000 -- (-6550.410) (-6539.258) [-6521.566] (-6516.907) * (-6510.258) (-6535.675) [-6510.856] (-6516.747) -- 0:00:44
+
+      Average standard deviation of split frequencies: 0.003333
+
+
+      Average standard deviation of split frequencies: 0.003344
+
+      2960000 -- [-6515.377] (-6538.450) (-6516.628) (-6526.043) * [-6501.303] (-6519.699) (-6514.838) (-6511.112) -- 0:00:35
+
+      Average standard deviation of split frequencies: 0.003308
+
+
+      Average standard deviation of split frequencies: 0.003346
+
+      2970000 -- (-6516.877) (-6540.226) (-6522.534) [-6514.821] * [-6498.868] (-6517.264) (-6514.051) (-6536.937) -- 0:00:26
+
+      Average standard deviation of split frequencies: 0.003305
+
+
+      Average standard deviation of split frequencies: 0.003330
+
+      2980000 -- (-6520.912) (-6523.023) (-6541.104) [-6515.868] * (-6523.955) (-6538.217) (-6518.137) [-6513.687] -- 0:00:17
+
+      Average standard deviation of split frequencies: 0.003358
+
+
+      Average standard deviation of split frequencies: 0.003347
+
+      2990000 -- (-6511.491) (-6531.395) [-6511.438] (-6520.636) * (-6512.043) [-6513.238] (-6509.259) (-6520.211) -- 0:00:08
+
+      Average standard deviation of split frequencies: 0.003348
+
+      Average standard deviation of split frequencies: 0.003362
+      3000000 -- (-6526.154) (-6520.869) [-6509.436] (-6519.792) * (-6509.285) (-6507.062) [-6508.692] (-6522.002) -- 0:00:00
+
+      Average standard deviation of split frequencies: 0.003316
+
+      Analysis completed in 44 mins 14 seconds
+      Analysis used 2641.81 seconds of CPU time
       Likelihood of best state for "cold" chain of run 1 was -6486.93
       Likelihood of best state for "cold" chain of run 2 was -6488.10
 
       Acceptance rates for the moves in the "cold" chain of run 1:
          With prob.   (last 1000)   chain accepted proposals by move
-            32.0 %     ( 32 %)     Dirichlet(Revmat)
-            58.9 %     ( 58 %)     Slider(Revmat)
-            11.4 %     ( 10 %)     Dirichlet(Pi)
-            21.2 %     ( 21 %)     Slider(Pi)
-            62.1 %     ( 64 %)     Multiplier(Alpha)
-            78.2 %     ( 80 %)     Slider(Pinvar)
-            21.2 %     ( 21 %)     ExtSPR(Tau,V)
-            17.6 %     ( 17 %)     ExtTBR(Tau,V)
-            30.3 %     ( 28 %)     NNI(Tau,V)
-            31.2 %     ( 30 %)     ParsSPR(Tau,V)
-            39.7 %     ( 38 %)     ParsTBR(Tau,V)
-            65.0 %     ( 57 %)     Multiplier(V)
-            41.4 %     ( 43 %)     Nodeslider(V)
-            13.3 %     ( 15 %)     TLMultiplier(V)
+            32.2 %     ( 32 %)     Dirichlet(Revmat)
+            54.1 %     ( 48 %)     Slider(Revmat)
+            12.5 %     ( 15 %)     Dirichlet(Pi)
+            24.0 %     ( 26 %)     Slider(Pi)
+            54.9 %     ( 45 %)     Multiplier(Alpha)
+            71.9 %     ( 65 %)     Slider(Pinvar)
+            21.3 %     ( 20 %)     ExtSPR(Tau,V)
+            16.8 %     ( 17 %)     ExtTBR(Tau,V)
+            29.6 %     ( 29 %)     NNI(Tau,V)
+            31.0 %     ( 32 %)     ParsSPR(Tau,V)
+            38.7 %     ( 39 %)     ParsTBR(Tau,V)
+            28.5 %     ( 25 %)     Multiplier(V)
+            40.8 %     ( 42 %)     Nodeslider(V)
+            22.2 %     ( 27 %)     TLMultiplier(V)
 
       Acceptance rates for the moves in the "cold" chain of run 2:
          With prob.   (last 1000)   chain accepted proposals by move
-            34.7 %     ( 35 %)     Dirichlet(Revmat)
-            57.6 %     ( 58 %)     Slider(Revmat)
-            13.3 %     ( 14 %)     Dirichlet(Pi)
-            23.1 %     ( 22 %)     Slider(Pi)
-            62.7 %     ( 62 %)     Multiplier(Alpha)
-            79.3 %     ( 84 %)     Slider(Pinvar)
-            21.5 %     ( 22 %)     ExtSPR(Tau,V)
-            16.6 %     ( 16 %)     ExtTBR(Tau,V)
-            28.0 %     ( 27 %)     NNI(Tau,V)
-            31.9 %     ( 31 %)     ParsSPR(Tau,V)
-            39.8 %     ( 39 %)     ParsTBR(Tau,V)
-            64.7 %     ( 58 %)     Multiplier(V)
-            40.9 %     ( 41 %)     Nodeslider(V)
-            13.2 %     ( 13 %)     TLMultiplier(V)
+            32.6 %     ( 29 %)     Dirichlet(Revmat)
+            53.9 %     ( 52 %)     Slider(Revmat)
+            12.9 %     ( 17 %)     Dirichlet(Pi)
+            23.8 %     ( 22 %)     Slider(Pi)
+            54.5 %     ( 45 %)     Multiplier(Alpha)
+            72.5 %     ( 65 %)     Slider(Pinvar)
+            21.3 %     ( 21 %)     ExtSPR(Tau,V)
+            16.6 %     ( 18 %)     ExtTBR(Tau,V)
+            29.8 %     ( 28 %)     NNI(Tau,V)
+            31.3 %     ( 33 %)     ParsSPR(Tau,V)
+            38.8 %     ( 38 %)     ParsTBR(Tau,V)
+            28.4 %     ( 26 %)     Multiplier(V)
+            40.7 %     ( 41 %)     Nodeslider(V)
+            22.2 %     ( 26 %)     TLMultiplier(V)
 
       Chain swap information for run 1:
 
-                  1      2      3      4 
-           ------------------------------
-         1 |          0.52   0.22   0.07 
-         2 |  24157          0.54   0.23 
-         3 |  23880  24221          0.56 
-         4 |  24330  24162  24250        
+                   1       2       3       4 
+           ----------------------------------
+         1 |            0.52    0.21    0.07 
+         2 |  500818            0.55    0.25 
+         3 |  500342  498894            0.58 
+         4 |  500154  500869  498923         
 
       Chain swap information for run 2:
 
-                  1      2      3      4 
-           ------------------------------
-         1 |          0.51   0.20   0.07 
-         2 |  24235          0.54   0.24 
-         3 |  24392  24120          0.56 
-         4 |  24169  23900  24184        
+                   1       2       3       4 
+           ----------------------------------
+         1 |            0.52    0.21    0.07 
+         2 |  499186            0.55    0.25 
+         3 |  499400  500583            0.58 
+         4 |  500183  500310  500338         
 
       Upper diagonal: Proportion of successful state exchanges between chains
       Lower diagonal: Number of attempted state exchanges between chains
@@ -420,25 +2415,25 @@
       Overlay plot for both runs:
       (1 = Run number 1; 2 = Run number 2; * = Both runs)
 
-      +------------------------------------------------------------+ -6504.73
-      |          1  1                                 11           |
-      |                    2    2     2                 1          |
-      |                        1          1 1                      |
-      | 1   11  2             1      2     2             2         |
-      |    1      2                          1       2     11     1|
-      |  1           1       1             1  1    1 1   12  1     |
-      |2                         2           2   1           2     |
-      |   1     12 2     1*       12*            2    2   1   2    |
-      |1  2   1             1    1   11     2   2 122          * 1 |
-      | 2      1      1    1  22        *1              2  2    22 |
-      |            1              2    * 2      1                  |
-      |                      2  1         2   2        2      1 1  |
-      |  2  22    1    1 2  2      1           2    1       2     2|
-      |       22    2  22                         2                |
-      |    2         22 1                      1                   |
-      +------+-----+-----+-----+-----+-----+-----+-----+-----+-----+ -6520.44
+      +------------------------------------------------------------+ -6510.64
+      |               2      2  2     2 1                          |
+      |                              1       2           2         |
+      |     1    1       2                     22                  |
+      |        1    1 1       1        2                21       21|
+      |      1  2           1  1 *2        1               *       |
+      |     2      22  1  *1       1   1 21     1         *  1     |
+      |   22   2  1         2   1  22   2   2 21 2* *       1  1   |
+      | 1     1 1 2  2        22      1  12           11    2     2|
+      | 22 1 2   2       1   1             2 11  1   2  1      2   |
+      |2           1    1           1       1      1               |
+      |1  1                       1                2 1       2   1 |
+      |  1           1  2  2         2                2       * 1  |
+      |                                                2           |
+      |                2                                           |
+      |       2                                                 2  |
+      +------+-----+-----+-----+-----+-----+-----+-----+-----+-----+ -6516.29
       ^                                                            ^
-      36200                                                        145000
+      750000                                                       3000000
 
       Overwriting file "segment3_PA.lstat"
 
@@ -450,17 +2445,17 @@
 
       Run   Arithmetic mean   Harmonic mean
       --------------------------------------
-        1      -6496.46         -6532.13
-        2      -6497.34         -6534.30
+        1      -6498.59         -6535.22
+        2      -6499.10         -6538.23
       --------------------------------------
-      TOTAL    -6496.80         -6533.72
+      TOTAL    -6498.82         -6537.58
       --------------------------------------
 
 
       Model parameter summaries over the runs sampled in files
          "segment3_PA.run1.p" and "segment3_PA.run2.p":
-         Summaries are based on a total of 1090 samples from 2 runs.
-         Each run produced 726 samples of which 545 samples were included.
+         Summaries are based on a total of 9002 samples from 2 runs.
+         Each run produced 6001 samples of which 4501 samples were included.
          Parameter summaries saved to file "segment3_PA.pstat".
       Overwriting file "segment3_PA.pstat"
 
@@ -468,19 +2463,19 @@
                                           --------------------
       Parameter      Mean      Variance     Lower       Upper       Median    min ESS*  avg ESS    PSRF+ 
       --------------------------------------------------------------------------------------------------
-      TL          0.224898    0.000155    0.199817    0.247630    0.224673    372.18    403.31    1.001
-      r(A<->C)    0.050643    0.000105    0.032837    0.070058    0.049595    242.12    244.27    1.000
-      r(A<->G)    0.422639    0.000739    0.374049    0.477548    0.422075    187.85    205.26    0.999
-      r(A<->T)    0.032370    0.000053    0.016846    0.044937    0.031715    146.16    166.09    0.999
-      r(C<->G)    0.010975    0.000032    0.001697    0.022453    0.009825    188.47    207.13    1.009
-      r(C<->T)    0.449120    0.000858    0.394108    0.504962    0.448734    195.25    196.81    0.999
-      r(G<->T)    0.034252    0.000073    0.018059    0.049900    0.033897    187.65    221.31    1.002
-      pi(A)       0.346200    0.000099    0.327242    0.365449    0.346924    159.37    193.16    1.001
-      pi(C)       0.184672    0.000054    0.170410    0.198062    0.184707    109.65    183.48    1.000
-      pi(G)       0.226797    0.000063    0.210790    0.241783    0.226997    200.01    242.77    1.001
-      pi(T)       0.242331    0.000078    0.226489    0.259681    0.242906    186.48    189.20    1.000
-      alpha       0.792534    0.639817    0.075761    2.510737    0.500591     23.66     55.54    0.999
-      pinvar      0.345757    0.036101    0.000442    0.628027    0.358851     14.95     41.46    0.999
+      TL          0.224854    0.000164    0.199870    0.249907    0.224579   4184.71   4342.85    1.000
+      r(A<->C)    0.049720    0.000095    0.031171    0.069014    0.049233   2734.74   2763.74    1.000
+      r(A<->G)    0.424354    0.000756    0.370586    0.477682    0.424342   1989.11   2067.49    1.000
+      r(A<->T)    0.032961    0.000051    0.019375    0.046535    0.032415   3019.67   3036.53    1.000
+      r(C<->G)    0.011333    0.000034    0.001541    0.022745    0.010388   2710.66   2772.50    1.000
+      r(C<->T)    0.447145    0.000821    0.393186    0.504204    0.447010   1898.32   1972.87    1.000
+      r(G<->T)    0.034486    0.000075    0.018356    0.051356    0.033815   2851.69   2856.14    1.000
+      pi(A)       0.346496    0.000093    0.327772    0.364949    0.346366   2888.36   3147.51    1.000
+      pi(C)       0.184700    0.000061    0.169518    0.199814    0.184709   3178.17   3307.91    1.000
+      pi(G)       0.226158    0.000071    0.209840    0.242729    0.225910   2976.03   2987.19    1.000
+      pi(T)       0.242647    0.000077    0.224784    0.259089    0.242540   3049.39   3203.06    1.000
+      alpha       0.853804    0.827458    0.079792    2.747483    0.491470    637.11    677.38    1.000
+      pinvar      0.346594    0.039255    0.000029    0.636812    0.350718    438.57    440.64    1.000
       --------------------------------------------------------------------------------------------------
       * Convergence diagnostic (ESS = Estimated Sample Size); min and avg values
         correspond to minimal and average ESS among runs. 
@@ -495,7 +2490,7 @@
    Using relative burnin ('relburnin=yes'), discarding the first 25 % of sampled trees
    Writing statistics to files segment3_PA.<parts|tstat|vstat|trprobs|con>
    Examining first file ...
-   Found one tree block in file "segment3_PA.run1.t" with 726 trees in last block
+   Found one tree block in file "segment3_PA.run1.t" with 6001 trees in last block
    Expecting the same number of trees in the last tree block of all files
 
    Tree reading status:
@@ -504,8 +2499,8 @@
    v-------v-------v-------v-------v-------v-------v-------v-------v-------v-------v
    *********************************************************************************
 
-   Read a total of 1452 trees in 2 files (sampling 1090 of them)
-      (Each file contained 726 trees of which 545 were sampled)
+   Read a total of 12002 trees in 2 files (sampling 9002 of them)
+      (Each file contained 6001 trees of which 4501 were sampled)
    Overwriting file "segment3_PA.parts"
    Overwriting file "segment3_PA.tstat"
    Overwriting file "segment3_PA.vstat"
@@ -665,103 +2660,100 @@
     50 -- .................................................*..
     51 -- ..................................................*.
     52 -- ...................................................*
-    53 -- ...*.............................*..................
-    54 -- ......*********.............*..*..*.*..**.......****
-    55 -- ......*********.............*.....*.............*..*
-    56 -- ....*...........*..*.....*...**.....................
-    57 -- ......*****.**..............*...................*..*
-    58 -- ......*.***.................*.......................
-    59 -- .....................................*......*.......
-    60 -- ......*********.............*..*..*.*..**....*..****
-    61 -- ...***..........****.**..*...**.**............*.....
-    62 -- ..........................**........................
-    63 -- .......*....*.......................................
-    64 -- ....................*.................*..*..........
-    65 -- ...***..........**.*.....*...**..*............*.....
-    66 -- .*......................*.................**........
-    67 -- ....*..............*................................
+    53 -- ......*****.**..............*...................*..*
+    54 -- ...***..........****.**..*...**.**............*.....
+    55 -- .*......................*.................**........
+    56 -- ..........................**........................
+    57 -- ......*********.............*..*..*.*..**....*..****
+    58 -- ...*.*...........................*............*.....
+    59 -- ...***..........*..*.....*...**..*............*.....
+    60 -- ......*********.............*..*..*.*..**.......****
+    61 -- ......*.***.................*...................*...
+    62 -- .....................................*......*.......
+    63 -- ...***..........**.*.....*...**..*............*.....
+    64 -- ......*********.............*.....*.............*..*
+    65 -- ....................*.................*..*..........
+    66 -- ....*..............*.........*......................
+    67 -- ..........*.................*.......................
     68 -- .*****.........***********...**.**...**..****.*.....
-    69 -- .*****.........***********...**.**....*..***..*.....
-    70 -- ..****..........****.***.*...**.**............*.....
+    69 -- ......*.***.................*.......................
+    70 -- ....*...........*..*.....*...**.....................
     71 -- ................*........*..........................
-    72 -- ....*..............*.........*......................
-    73 -- ...*.*...........................*............*.....
-    74 -- .......................................**........*..
-    75 -- ......*.***.................*...................*...
-    76 -- ..........*.................*.......................
-    77 -- .......................................*.........*..
-    78 -- ...***..........*..*.....*...**..*............*.....
-    79 -- ..****.........*********.*...**.**....*..*....*.....
+    72 -- .......*....*.......................................
+    73 -- .......................................**........*..
+    74 -- ..****..........****.***.*...**.**............*.....
+    75 -- ..****.........*********.*...**.**....*..*....*.....
+    76 -- .......................................*.........*..
+    77 -- ....*..............*................................
+    78 -- .*****.........***********...**.**....*..***..*.....
+    79 -- ...*.............................*..................
     80 -- ......................................*..*..........
     81 -- ......*...*.................*.......................
     82 -- ......*********.............*..*..*....**.......**.*
     83 -- ...............*....*.................*..*..........
     84 -- .*.........................................*........
     85 -- ......*********.............*..*..*.*..**.......**.*
-    86 -- .......*....*......................................*
-    87 -- ...........*......................*.................
-    88 -- ..........................**.......*................
-    89 -- ....*..............*.........**.....................
-    90 -- .....*........................................*.....
-    91 -- ......*.***..*..............*...................*...
-    92 -- ...***..........****.***.*...**.**............*.....
+    86 -- ...........*......................*.................
+    87 -- .......*....*......................................*
+    88 -- ....*..............*.........**.....................
+    89 -- ..........................**.......*................
+    90 -- ......*.***..*..............*...................*...
+    91 -- ...***..........****.***.*...**.**............*.....
+    92 -- .....*........................................*.....
     93 -- ...*.............................*............*.....
-    94 -- ......*.*.*.................*.......................
-    95 -- ..****..........****.**..*...**.**............*.....
-    96 -- ........................*.................*.........
-    97 -- ......*********.............*..*..*.............*..*
-    98 -- ......*..**.................*.......................
-    99 -- .*........................................**........
-   100 -- ..*....................*............................
-   101 -- ......*********.............*.....*....**.......**.*
-   102 -- ......*.***..*..............*...................*..*
-   103 -- ........**..........................................
-   104 -- ...............................*.......**........*..
-   105 -- ...*.*...........................*..................
-   106 -- ................*........*....*.....................
-   107 -- .*......................*..................*........
-   108 -- ...........*..*...................*.................
+    94 -- ..*....................*............................
+    95 -- ......*.***..*..............*...................*..*
+    96 -- ...*.*...........................*..................
+    97 -- ..****..........****.**..*...**.**............*.....
+    98 -- ......*********.............*..*..*.............*..*
+    99 -- ........**..........................................
+   100 -- ......*..**.................*.......................
+   101 -- .*......................*..................*........
+   102 -- ...............................*.......**........*..
+   103 -- .*........................................**........
+   104 -- ......*.*.*.................*.......................
+   105 -- ......*********.............*.....*....**.......**.*
+   106 -- ........................*.................*.........
+   107 -- .**********************************.****************
+   108 -- ................*........*....*.....................
    109 -- ....*...........*..*.....*...*......................
-   110 -- .**********************************.****************
-   111 -- ......*****.***.............*...................*..*
+   110 -- ......*****.***.............*...................*..*
+   111 -- ...........*..*...................*.................
    112 -- ......********..............*.....*.............*..*
    113 -- .......*....**.....................................*
    114 -- ......*****.*...............*...................*..*
-   115 -- .*****.........***********...**.**...**..****.**....
+   115 -- .*************************..*******.***********.****
    116 -- .....................*..........*...................
    117 -- ......*********.............*..*..*.*..**....*.*****
-   118 -- .*************************..*******.***********.****
-   119 -- ...***..........**.*.**..*...**.**............*.....
+   118 -- .*****.........***********...**.**...**..****.**....
+   119 -- .*************************..*******.****************
    120 -- .**********************************************.****
    121 -- ...***..........**.*.*...*...**..*............*.....
-   122 -- .*************************..*******.****************
-   123 -- ...***..........****.....*...**..*............*.....
-   124 -- ...***..........**.*..*..*...**..*............*.....
-   125 -- ......................*.........*...................
-   126 -- .*****.........*************.**.**.*.**..****.**....
-   127 -- ..................*..*..............................
-   128 -- ..................*.............*...................
-   129 -- ..................*...*.............................
-   130 -- ...***..........**.*.....*...**.**............*.....
-   131 -- ..................*..**.........*...................
-   132 -- ...***..........****.*...*...**.**............*.....
+   122 -- ...***..........****.**..*...**..*............*.....
+   123 -- ...***..........**.*..*..*...**..*............*.....
+   124 -- ...***..........**.*.**..*...**.**............*.....
+   125 -- ..................*...*.............................
+   126 -- ...***..........****.....*...**..*............*.....
+   127 -- ...***..........****.*...*...**.**............*.....
+   128 -- ..................*..**.........*...................
+   129 -- ......................*.........*...................
+   130 -- .....................**.............................
+   131 -- ..................*.............*...................
+   132 -- ...***..........**.*.....*...**.**............*.....
    133 -- ...***..........****..*..*...**.**............*.....
-   134 -- ...***..........****.**..*...**..*............*.....
-   135 -- .....................**.............................
-   136 -- .*****.........*************.**.**.*.**..****.*.....
-   137 -- ....................................*.............*.
-   138 -- .............*.....................................*
-   139 -- ......*********...........***..*..*.*..**....*..****
-   140 -- ......*********...........***..*..***..**....*.*****
-   141 -- ......*.***.................*...................*..*
-   142 -- ......********..............*...................*..*
-   143 -- ...........*..*.....................................
-   144 -- ......*********...........***..*..***..**....*..****
-   145 -- ..........................**.......*...........*....
-   146 -- .*****.........*************.**.**...**..****.*.....
-   147 -- ......*****.**..............*.....*.............*..*
-   148 -- ......*****.***.............*.....*.............*..*
-   149 -- .....................**.........*...................
+   134 -- ......*********...........***..*..***..**....*.*****
+   135 -- ....................................*.............*.
+   136 -- ..................*..*..............................
+   137 -- .*****.........*************.**.**.*.**..****.**....
+   138 -- ......*********...........***..*..*.*..**....*..****
+   139 -- ......*********...........***..*..***..**....*..****
+   140 -- .............*.....................................*
+   141 -- .*****.........*************.**.**.*.**..****.*.....
+   142 -- ......*.***.................*...................*..*
+   143 -- ..........................**.......*...........*....
+   144 -- .*****.........*************.**.**...**..****.*.....
+   145 -- ......********..............*...................*..*
+   146 -- ..............*...................*.................
    -----------------------------------------------------------
 
    Summary statistics for informative taxon bipartitions
@@ -769,103 +2761,100 @@
 
     ID   #obs    Probab.     Sd(s)+      Min(s)      Max(s)   Nruns 
    -----------------------------------------------------------------
-    53  1090    1.000000    0.000000    1.000000    1.000000    2
-    54  1090    1.000000    0.000000    1.000000    1.000000    2
-    55  1090    1.000000    0.000000    1.000000    1.000000    2
-    56  1090    1.000000    0.000000    1.000000    1.000000    2
-    57  1090    1.000000    0.000000    1.000000    1.000000    2
-    58  1090    1.000000    0.000000    1.000000    1.000000    2
-    59  1090    1.000000    0.000000    1.000000    1.000000    2
-    60  1090    1.000000    0.000000    1.000000    1.000000    2
-    61  1090    1.000000    0.000000    1.000000    1.000000    2
-    62  1090    1.000000    0.000000    1.000000    1.000000    2
-    63  1090    1.000000    0.000000    1.000000    1.000000    2
-    64  1090    1.000000    0.000000    1.000000    1.000000    2
-    65  1090    1.000000    0.000000    1.000000    1.000000    2
-    66  1090    1.000000    0.000000    1.000000    1.000000    2
-    67  1090    1.000000    0.000000    1.000000    1.000000    2
-    68  1090    1.000000    0.000000    1.000000    1.000000    2
-    69  1090    1.000000    0.000000    1.000000    1.000000    2
-    70  1090    1.000000    0.000000    1.000000    1.000000    2
-    71  1090    1.000000    0.000000    1.000000    1.000000    2
-    72  1090    1.000000    0.000000    1.000000    1.000000    2
-    73  1090    1.000000    0.000000    1.000000    1.000000    2
-    74  1090    1.000000    0.000000    1.000000    1.000000    2
-    75  1090    1.000000    0.000000    1.000000    1.000000    2
-    76  1090    1.000000    0.000000    1.000000    1.000000    2
-    77  1090    1.000000    0.000000    1.000000    1.000000    2
-    78  1090    1.000000    0.000000    1.000000    1.000000    2
-    79  1090    1.000000    0.000000    1.000000    1.000000    2
-    80  1081    0.991743    0.001297    0.990826    0.992661    2
-    81   999    0.916514    0.003892    0.913761    0.919266    2
-    82   946    0.867890    0.020759    0.853211    0.882569    2
-    83   941    0.863303    0.011677    0.855046    0.871560    2
-    84   935    0.857798    0.027246    0.838532    0.877064    2
-    85   934    0.856881    0.044113    0.825688    0.888073    2
-    86   677    0.621101    0.016867    0.609174    0.633028    2
-    87   662    0.607339    0.015569    0.596330    0.618349    2
-    88   498    0.456881    0.031139    0.434862    0.478899    2
-    89   468    0.429358    0.010380    0.422018    0.436697    2
-    90   395    0.362385    0.011677    0.354128    0.370642    2
-    91   387    0.355046    0.003892    0.352294    0.357798    2
-    92   384    0.352294    0.036328    0.326606    0.377982    2
-    93   369    0.338532    0.003892    0.335780    0.341284    2
-    94   365    0.334862    0.014272    0.324771    0.344954    2
-    95   362    0.332110    0.033734    0.308257    0.355963    2
-    96   358    0.328440    0.007785    0.322936    0.333945    2
-    97   349    0.320183    0.006487    0.315596    0.324771    2
-    98   345    0.316514    0.014272    0.306422    0.326606    2
-    99   345    0.316514    0.009082    0.310092    0.322936    2
-   100   344    0.315596    0.002595    0.313761    0.317431    2
-   101   343    0.314679    0.011677    0.306422    0.322936    2
-   102   343    0.314679    0.016867    0.302752    0.326606    2
-   103   336    0.308257    0.010380    0.300917    0.315596    2
-   104   334    0.306422    0.025949    0.288073    0.324771    2
-   105   326    0.299083    0.015569    0.288073    0.310092    2
-   106   326    0.299083    0.012974    0.289908    0.308257    2
-   107   318    0.291743    0.012974    0.282569    0.300917    2
-   108   300    0.275229    0.012974    0.266055    0.284404    2
-   109   296    0.271560    0.002595    0.269725    0.273394    2
-   110   294    0.269725    0.031139    0.247706    0.291743    2
-   111   289    0.265138    0.003892    0.262385    0.267890    2
-   112   288    0.264220    0.010380    0.256881    0.271560    2
-   113   234    0.214679    0.010380    0.207339    0.222018    2
-   114   232    0.212844    0.018164    0.200000    0.225688    2
-   115   201    0.184404    0.027246    0.165138    0.203670    2
-   116   194    0.177982    0.007785    0.172477    0.183486    2
-   117   191    0.175229    0.009082    0.168807    0.181651    2
-   118   188    0.172477    0.012974    0.163303    0.181651    2
-   119   187    0.171560    0.016867    0.159633    0.183486    2
-   120   183    0.167890    0.027246    0.148624    0.187156    2
-   121   177    0.162385    0.019462    0.148624    0.176147    2
-   122   177    0.162385    0.011677    0.154128    0.170642    2
-   123   157    0.144037    0.006487    0.139450    0.148624    2
-   124   155    0.142202    0.009082    0.135780    0.148624    2
-   125   155    0.142202    0.006487    0.137615    0.146789    2
-   126   153    0.140367    0.009082    0.133945    0.146789    2
-   127   151    0.138532    0.014272    0.128440    0.148624    2
-   128   150    0.137615    0.002595    0.135780    0.139450    2
-   129   150    0.137615    0.010380    0.130275    0.144954    2
-   130   146    0.133945    0.023354    0.117431    0.150459    2
-   131   146    0.133945    0.000000    0.133945    0.133945    2
-   132   146    0.133945    0.012974    0.124771    0.143119    2
-   133   144    0.132110    0.015569    0.121101    0.143119    2
-   134   144    0.132110    0.012974    0.122936    0.141284    2
-   135   144    0.132110    0.018164    0.119266    0.144954    2
-   136   139    0.127523    0.001297    0.126606    0.128440    2
-   137   132    0.121101    0.049303    0.086239    0.155963    2
-   138   127    0.116514    0.006487    0.111927    0.121101    2
-   139   125    0.114679    0.001297    0.113761    0.115596    2
-   140   124    0.113761    0.010380    0.106422    0.121101    2
-   141   118    0.108257    0.010380    0.100917    0.115596    2
-   142   116    0.106422    0.010380    0.099083    0.113761    2
-   143   113    0.103670    0.001297    0.102752    0.104587    2
-   144   112    0.102752    0.007785    0.097248    0.108257    2
-   145   111    0.101835    0.016867    0.089908    0.113761    2
-   146   109    0.100000    0.014272    0.089908    0.110092    2
-   147   109    0.100000    0.006487    0.095413    0.104587    2
-   148   108    0.099083    0.007785    0.093578    0.104587    2
-   149   108    0.099083    0.002595    0.097248    0.100917    2
+    53  9002    1.000000    0.000000    1.000000    1.000000    2
+    54  9002    1.000000    0.000000    1.000000    1.000000    2
+    55  9002    1.000000    0.000000    1.000000    1.000000    2
+    56  9002    1.000000    0.000000    1.000000    1.000000    2
+    57  9002    1.000000    0.000000    1.000000    1.000000    2
+    58  9002    1.000000    0.000000    1.000000    1.000000    2
+    59  9002    1.000000    0.000000    1.000000    1.000000    2
+    60  9002    1.000000    0.000000    1.000000    1.000000    2
+    61  9002    1.000000    0.000000    1.000000    1.000000    2
+    62  9002    1.000000    0.000000    1.000000    1.000000    2
+    63  9002    1.000000    0.000000    1.000000    1.000000    2
+    64  9002    1.000000    0.000000    1.000000    1.000000    2
+    65  9002    1.000000    0.000000    1.000000    1.000000    2
+    66  9002    1.000000    0.000000    1.000000    1.000000    2
+    67  9002    1.000000    0.000000    1.000000    1.000000    2
+    68  9002    1.000000    0.000000    1.000000    1.000000    2
+    69  9002    1.000000    0.000000    1.000000    1.000000    2
+    70  9002    1.000000    0.000000    1.000000    1.000000    2
+    71  9002    1.000000    0.000000    1.000000    1.000000    2
+    72  9002    1.000000    0.000000    1.000000    1.000000    2
+    73  9002    1.000000    0.000000    1.000000    1.000000    2
+    74  9002    1.000000    0.000000    1.000000    1.000000    2
+    75  9002    1.000000    0.000000    1.000000    1.000000    2
+    76  9002    1.000000    0.000000    1.000000    1.000000    2
+    77  9002    1.000000    0.000000    1.000000    1.000000    2
+    78  9001    0.999889    0.000157    0.999778    1.000000    2
+    79  8995    0.999222    0.000471    0.998889    0.999556    2
+    80  8916    0.990447    0.001571    0.989336    0.991557    2
+    81  8199    0.910798    0.001100    0.910020    0.911575    2
+    82  7958    0.884026    0.002199    0.882471    0.885581    2
+    83  7847    0.871695    0.000471    0.871362    0.872028    2
+    84  7687    0.853921    0.008640    0.847812    0.860031    2
+    85  7635    0.848145    0.008955    0.841813    0.854477    2
+    86  5562    0.617863    0.000314    0.617641    0.618085    2
+    87  5523    0.613530    0.007698    0.608087    0.618974    2
+    88  3836    0.426128    0.005970    0.421906    0.430349    2
+    89  3834    0.425905    0.010997    0.418129    0.433681    2
+    90  3162    0.351255    0.000314    0.351033    0.351477    2
+    91  3069    0.340924    0.003613    0.338369    0.343479    2
+    92  3029    0.336481    0.011468    0.328371    0.344590    2
+    93  3004    0.333704    0.003142    0.331482    0.335925    2
+    94  3003    0.333593    0.008012    0.327927    0.339258    2
+    95  2992    0.332371    0.005027    0.328816    0.335925    2
+    96  2967    0.329593    0.008640    0.323484    0.335703    2
+    97  2930    0.325483    0.011625    0.317263    0.333704    2
+    98  2919    0.324261    0.008012    0.318596    0.329927    2
+    99  2911    0.323373    0.005184    0.319707    0.327038    2
+   100  2907    0.322928    0.002671    0.321040    0.324817    2
+   101  2846    0.316152    0.001257    0.315263    0.317041    2
+   102  2815    0.312708    0.000785    0.312153    0.313264    2
+   103  2812    0.312375    0.016653    0.300600    0.324150    2
+   104  2810    0.312153    0.007541    0.306821    0.317485    2
+   105  2802    0.311264    0.010997    0.303488    0.319040    2
+   106  2716    0.301711    0.007855    0.296156    0.307265    2
+   107  2587    0.287381    0.007698    0.281937    0.292824    2
+   108  2584    0.287047    0.000943    0.286381    0.287714    2
+   109  2582    0.286825    0.005027    0.283270    0.290380    2
+   110  2480    0.275494    0.010683    0.267940    0.283048    2
+   111  2407    0.267385    0.008955    0.261053    0.273717    2
+   112  2393    0.265830    0.000471    0.265497    0.266163    2
+   113  1961    0.217840    0.006755    0.213064    0.222617    2
+   114  1894    0.210398    0.001571    0.209287    0.211509    2
+   115  1604    0.178183    0.006284    0.173739    0.182626    2
+   116  1593    0.176961    0.007384    0.171740    0.182182    2
+   117  1543    0.171406    0.012411    0.162631    0.180182    2
+   118  1520    0.168851    0.006284    0.164408    0.173295    2
+   119  1404    0.155965    0.003770    0.153299    0.158631    2
+   120  1366    0.151744    0.000943    0.151078    0.152411    2
+   121  1340    0.148856    0.005341    0.145079    0.152633    2
+   122  1339    0.148745    0.001728    0.147523    0.149967    2
+   123  1310    0.145523    0.002199    0.143968    0.147078    2
+   124  1306    0.145079    0.000314    0.144857    0.145301    2
+   125  1292    0.143524    0.002199    0.141968    0.145079    2
+   126  1288    0.143079    0.003770    0.140413    0.145745    2
+   127  1285    0.142746    0.003927    0.139969    0.145523    2
+   128  1258    0.139747    0.000628    0.139302    0.140191    2
+   129  1241    0.137858    0.005184    0.134192    0.141524    2
+   130  1236    0.137303    0.000628    0.136858    0.137747    2
+   131  1233    0.136970    0.000157    0.136858    0.137081    2
+   132  1209    0.134303    0.001100    0.133526    0.135081    2
+   133  1200    0.133304    0.000314    0.133082    0.133526    2
+   134  1173    0.130304    0.000157    0.130193    0.130415    2
+   135  1169    0.129860    0.003927    0.127083    0.132637    2
+   136  1167    0.129638    0.005498    0.125750    0.133526    2
+   137  1109    0.123195    0.004870    0.119751    0.126639    2
+   138  1045    0.116085    0.003927    0.113308    0.118862    2
+   139  1013    0.112531    0.004556    0.109309    0.115752    2
+   140  1012    0.112419    0.002199    0.110864    0.113975    2
+   141  1009    0.112086    0.002042    0.110642    0.113530    2
+   142  1000    0.111086    0.004399    0.107976    0.114197    2
+   143   932    0.103533    0.001885    0.102200    0.104866    2
+   144   926    0.102866    0.007541    0.097534    0.108198    2
+   145   919    0.102088    0.002042    0.100644    0.103533    2
+   146   914    0.101533    0.000628    0.101089    0.101977    2
    -----------------------------------------------------------------
    + Convergence diagnostic (standard deviation of split frequencies)
      should approach 0.0 as runs converge.
@@ -878,155 +2867,152 @@
                                           --------------------
    Parameter       Mean       Variance     Lower       Upper       Median     PSRF+  Nruns
    ---------------------------------------------------------------------------------------
-   length[1]      0.004445    0.000002    0.002127    0.007305    0.004354    1.001    2
-   length[2]      0.002309    0.000001    0.000644    0.004058    0.002124    1.003    2
-   length[3]      0.000354    0.000000    0.000000    0.000936    0.000269    0.999    2
-   length[4]      0.001908    0.000001    0.000293    0.003802    0.001761    1.001    2
-   length[5]      0.000987    0.000000    0.000024    0.002182    0.000871    0.999    2
-   length[6]      0.001955    0.000001    0.000543    0.003758    0.001808    1.001    2
-   length[7]      0.003341    0.000001    0.001594    0.005695    0.003245    1.000    2
-   length[8]      0.001090    0.000000    0.000056    0.002304    0.000951    1.005    2
-   length[9]      0.002598    0.000001    0.000893    0.004713    0.002462    1.000    2
-   length[10]     0.001109    0.000000    0.000106    0.002410    0.001000    1.003    2
-   length[11]     0.000410    0.000000    0.000001    0.001253    0.000271    1.003    2
-   length[12]     0.007765    0.000003    0.004775    0.011432    0.007559    0.999    2
-   length[13]     0.002686    0.000001    0.000846    0.004725    0.002548    1.007    2
-   length[14]     0.000404    0.000000    0.000000    0.001176    0.000290    1.000    2
-   length[15]     0.005695    0.000002    0.002892    0.008357    0.005640    0.999    2
-   length[16]     0.002322    0.000001    0.000771    0.004178    0.002246    1.001    2
-   length[17]     0.002419    0.000001    0.000739    0.004386    0.002274    0.999    2
-   length[18]     0.001500    0.000001    0.000162    0.003060    0.001361    1.002    2
-   length[19]     0.002245    0.000001    0.000632    0.004001    0.002176    1.013    2
-   length[20]     0.005446    0.000002    0.002755    0.008381    0.005262    0.999    2
-   length[21]     0.001155    0.000000    0.000141    0.002436    0.001049    1.003    2
-   length[22]     0.001510    0.000001    0.000274    0.003039    0.001389    1.001    2
-   length[23]     0.001116    0.000000    0.000158    0.002404    0.000986    0.999    2
-   length[24]     0.002586    0.000001    0.000933    0.004319    0.002485    1.002    2
-   length[25]     0.001443    0.000000    0.000305    0.002726    0.001313    1.001    2
-   length[26]     0.002306    0.000001    0.000674    0.004180    0.002163    1.000    2
-   length[27]     0.001473    0.000001    0.000315    0.002827    0.001381    1.000    2
-   length[28]     0.002221    0.000001    0.000846    0.003989    0.002128    1.003    2
-   length[29]     0.001873    0.000001    0.000533    0.003366    0.001765    0.999    2
-   length[30]     0.001322    0.000000    0.000139    0.002731    0.001199    0.999    2
-   length[31]     0.002194    0.000001    0.000615    0.004052    0.002053    1.010    2
-   length[32]     0.002684    0.000001    0.000874    0.004943    0.002494    0.999    2
-   length[33]     0.002622    0.000001    0.000969    0.004621    0.002479    0.999    2
-   length[34]     0.002290    0.000001    0.000720    0.003830    0.002189    1.008    2
-   length[35]     0.002859    0.000001    0.000934    0.004915    0.002700    1.001    2
-   length[36]     0.007049    0.000003    0.004292    0.010440    0.006947    0.999    2
-   length[37]     0.001453    0.000001    0.000210    0.002845    0.001293    1.004    2
-   length[38]     0.005266    0.000002    0.002689    0.007905    0.005126    1.000    2
-   length[39]     0.004192    0.000002    0.001629    0.006458    0.004073    0.999    2
-   length[40]     0.000872    0.000000    0.000036    0.001880    0.000759    1.015    2
-   length[41]     0.005525    0.000003    0.002468    0.008724    0.005485    0.999    2
-   length[42]     0.000757    0.000000    0.000027    0.001829    0.000641    1.008    2
-   length[43]     0.000352    0.000000    0.000000    0.001202    0.000202    1.019    2
-   length[44]     0.002260    0.000001    0.000529    0.003964    0.002137    0.999    2
-   length[45]     0.003801    0.000002    0.001404    0.006350    0.003664    1.011    2
-   length[46]     0.002198    0.000001    0.000669    0.004006    0.002093    0.999    2
-   length[47]     0.000786    0.000000    0.000023    0.001904    0.000655    0.999    2
-   length[48]     0.002612    0.000001    0.000786    0.004543    0.002491    0.999    2
-   length[49]     0.005009    0.000002    0.002230    0.008032    0.004885    1.000    2
-   length[50]     0.003216    0.000001    0.001011    0.005442    0.003043    1.003    2
-   length[51]     0.006738    0.000003    0.003853    0.010045    0.006627    1.002    2
-   length[52]     0.000874    0.000000    0.000019    0.002124    0.000749    1.010    2
-   length[53]     0.001088    0.000000    0.000159    0.002301    0.000988    1.005    2
-   length[54]     0.002970    0.000001    0.001040    0.005190    0.002809    1.003    2
-   length[55]     0.002228    0.000001    0.000788    0.004035    0.002064    0.999    2
-   length[56]     0.003835    0.000002    0.001684    0.006418    0.003655    1.000    2
-   length[57]     0.002473    0.000001    0.000710    0.004307    0.002363    1.009    2
-   length[58]     0.002606    0.000001    0.000907    0.004809    0.002394    0.999    2
-   length[59]     0.002623    0.000001    0.001003    0.004893    0.002482    0.999    2
-   length[60]     0.003894    0.000002    0.001445    0.006460    0.003697    0.999    2
-   length[61]     0.003060    0.000001    0.001085    0.005330    0.002880    1.000    2
-   length[62]     0.003560    0.000001    0.001664    0.006008    0.003427    1.001    2
-   length[63]     0.002720    0.000001    0.000935    0.004601    0.002578    1.006    2
-   length[64]     0.003068    0.000001    0.001238    0.005421    0.002933    0.999    2
-   length[65]     0.004190    0.000002    0.002043    0.007003    0.004033    1.001    2
-   length[66]     0.001884    0.000001    0.000373    0.003529    0.001708    1.004    2
-   length[67]     0.002676    0.000001    0.001034    0.004922    0.002517    0.999    2
-   length[68]     0.004081    0.000002    0.001722    0.006530    0.003981    0.999    2
-   length[69]     0.001492    0.000001    0.000241    0.002962    0.001379    1.015    2
-   length[70]     0.001532    0.000001    0.000228    0.003032    0.001380    0.999    2
-   length[71]     0.002603    0.000001    0.000872    0.004464    0.002470    1.001    2
-   length[72]     0.007920    0.000004    0.004257    0.011482    0.007733    0.999    2
-   length[73]     0.004217    0.000002    0.001817    0.006612    0.004075    1.000    2
-   length[74]     0.002453    0.000001    0.000533    0.004181    0.002328    0.999    2
-   length[75]     0.003805    0.000002    0.001712    0.006553    0.003632    1.000    2
-   length[76]     0.001533    0.000001    0.000229    0.003025    0.001411    1.000    2
-   length[77]     0.002656    0.000001    0.000773    0.004704    0.002575    0.999    2
-   length[78]     0.002211    0.000001    0.000742    0.004210    0.002112    1.000    2
-   length[79]     0.002254    0.000001    0.000688    0.004030    0.002115    1.002    2
-   length[80]     0.000756    0.000000    0.000024    0.001778    0.000638    1.006    2
-   length[81]     0.000809    0.000000    0.000003    0.001907    0.000689    1.002    2
-   length[82]     0.000780    0.000000    0.000011    0.001936    0.000654    0.999    2
-   length[83]     0.000719    0.000000    0.000016    0.001614    0.000626    1.000    2
-   length[84]     0.000759    0.000000    0.000009    0.001787    0.000641    1.000    2
-   length[85]     0.001127    0.000000    0.000142    0.002451    0.000998    1.010    2
-   length[86]     0.000699    0.000000    0.000004    0.001663    0.000573    0.999    2
-   length[87]     0.000691    0.000000    0.000002    0.001734    0.000557    0.999    2
-   length[88]     0.000707    0.000000    0.000013    0.001670    0.000595    0.998    2
-   length[89]     0.000472    0.000000    0.000000    0.001435    0.000346    0.999    2
-   length[90]     0.000379    0.000000    0.000004    0.001070    0.000270    0.997    2
-   length[91]     0.000417    0.000000    0.000000    0.001287    0.000268    1.000    2
-   length[92]     0.000336    0.000000    0.000000    0.001119    0.000230    0.999    2
-   length[93]     0.000374    0.000000    0.000001    0.001130    0.000283    0.997    2
-   length[94]     0.000431    0.000000    0.000001    0.001226    0.000335    1.015    2
-   length[95]     0.000378    0.000000    0.000001    0.001165    0.000284    0.998    2
-   length[96]     0.000410    0.000000    0.000000    0.001181    0.000309    0.997    2
-   length[97]     0.000361    0.000000    0.000002    0.001054    0.000249    1.001    2
-   length[98]     0.000431    0.000000    0.000002    0.001283    0.000316    1.012    2
-   length[99]     0.000406    0.000000    0.000000    0.001306    0.000260    1.001    2
-   length[100]    0.000328    0.000000    0.000000    0.000867    0.000231    1.009    2
-   length[101]    0.000418    0.000000    0.000000    0.001248    0.000295    0.999    2
-   length[102]    0.000679    0.000000    0.000004    0.001584    0.000575    1.005    2
-   length[103]    0.000440    0.000000    0.000001    0.001190    0.000355    0.997    2
-   length[104]    0.000361    0.000000    0.000000    0.001148    0.000240    0.999    2
-   length[105]    0.000419    0.000000    0.000001    0.001225    0.000283    1.000    2
-   length[106]    0.000405    0.000000    0.000004    0.001117    0.000311    0.997    2
-   length[107]    0.000420    0.000000    0.000000    0.001258    0.000314    0.998    2
-   length[108]    0.000398    0.000000    0.000001    0.001157    0.000295    0.998    2
-   length[109]    0.000344    0.000000    0.000001    0.001073    0.000250    1.006    2
-   length[110]    0.000693    0.000000    0.000010    0.001858    0.000519    0.998    2
-   length[111]    0.000459    0.000000    0.000001    0.001236    0.000336    1.005    2
-   length[112]    0.000407    0.000000    0.000006    0.001147    0.000269    0.997    2
-   length[113]    0.000358    0.000000    0.000000    0.001188    0.000247    0.998    2
-   length[114]    0.000353    0.000000    0.000001    0.001105    0.000236    0.996    2
-   length[115]    0.000389    0.000000    0.000005    0.001141    0.000291    1.008    2
-   length[116]    0.000449    0.000000    0.000006    0.001185    0.000291    0.997    2
-   length[117]    0.000398    0.000000    0.000002    0.001075    0.000307    1.002    2
-   length[118]    0.000378    0.000000    0.000001    0.001088    0.000250    0.996    2
-   length[119]    0.000413    0.000000    0.000008    0.001155    0.000322    1.010    2
-   length[120]    0.000409    0.000000    0.000003    0.001211    0.000275    0.995    2
-   length[121]    0.000403    0.000000    0.000008    0.001080    0.000301    0.996    2
-   length[122]    0.000369    0.000000    0.000000    0.001069    0.000291    1.002    2
-   length[123]    0.000418    0.000000    0.000001    0.001175    0.000310    1.017    2
-   length[124]    0.000374    0.000000    0.000003    0.001028    0.000277    0.994    2
-   length[125]    0.000344    0.000000    0.000009    0.000879    0.000261    0.994    2
-   length[126]    0.000336    0.000000    0.000003    0.000986    0.000234    0.994    2
-   length[127]    0.000393    0.000000    0.000004    0.001038    0.000297    0.994    2
-   length[128]    0.000400    0.000000    0.000003    0.001166    0.000292    1.015    2
-   length[129]    0.000352    0.000000    0.000003    0.001123    0.000248    0.995    2
-   length[130]    0.000372    0.000000    0.000002    0.000999    0.000291    0.993    2
-   length[131]    0.000352    0.000000    0.000003    0.000944    0.000274    1.013    2
-   length[132]    0.000431    0.000000    0.000002    0.001212    0.000340    0.998    2
-   length[133]    0.000351    0.000000    0.000001    0.000977    0.000270    0.994    2
-   length[134]    0.000393    0.000000    0.000004    0.001109    0.000269    0.993    2
-   length[135]    0.000399    0.000000    0.000008    0.001149    0.000270    1.000    2
-   length[136]    0.000365    0.000000    0.000011    0.000997    0.000240    0.996    2
-   length[137]    0.000842    0.000000    0.000100    0.002002    0.000745    0.996    2
-   length[138]    0.000364    0.000000    0.000000    0.001012    0.000260    1.025    2
-   length[139]    0.000417    0.000000    0.000004    0.001413    0.000254    0.997    2
-   length[140]    0.000342    0.000000    0.000000    0.001127    0.000219    0.995    2
-   length[141]    0.000308    0.000000    0.000000    0.000861    0.000192    1.001    2
-   length[142]    0.000305    0.000000    0.000006    0.000878    0.000201    0.992    2
-   length[143]    0.000422    0.000000    0.000005    0.001196    0.000319    1.003    2
-   length[144]    0.000391    0.000000    0.000003    0.001107    0.000282    0.997    2
-   length[145]    0.000351    0.000000    0.000010    0.000964    0.000226    0.997    2
-   length[146]    0.000360    0.000000    0.000004    0.001092    0.000271    0.994    2
-   length[147]    0.000342    0.000000    0.000003    0.000995    0.000209    0.993    2
-   length[148]    0.000405    0.000000    0.000007    0.001240    0.000252    1.019    2
-   length[149]    0.000366    0.000000    0.000000    0.001053    0.000270    1.006    2
+   length[1]      0.004438    0.000002    0.002113    0.007132    0.004299    1.000    2
+   length[2]      0.002299    0.000001    0.000693    0.004193    0.002170    1.000    2
+   length[3]      0.000368    0.000000    0.000000    0.001121    0.000250    1.000    2
+   length[4]      0.001903    0.000001    0.000479    0.003517    0.001790    1.000    2
+   length[5]      0.000956    0.000000    0.000004    0.002207    0.000826    1.000    2
+   length[6]      0.001882    0.000001    0.000557    0.003677    0.001747    1.000    2
+   length[7]      0.003343    0.000001    0.001395    0.005743    0.003203    1.000    2
+   length[8]      0.001120    0.000000    0.000116    0.002442    0.000998    1.000    2
+   length[9]      0.002655    0.000001    0.000861    0.004612    0.002510    1.000    2
+   length[10]     0.001111    0.000000    0.000134    0.002404    0.000987    1.000    2
+   length[11]     0.000374    0.000000    0.000000    0.001126    0.000255    1.000    2
+   length[12]     0.007783    0.000003    0.004492    0.011464    0.007653    1.001    2
+   length[13]     0.002647    0.000001    0.000956    0.004665    0.002510    1.000    2
+   length[14]     0.000372    0.000000    0.000000    0.001113    0.000260    1.000    2
+   length[15]     0.005692    0.000002    0.003001    0.008713    0.005564    1.000    2
+   length[16]     0.002304    0.000001    0.000672    0.004204    0.002166    1.000    2
+   length[17]     0.002272    0.000001    0.000669    0.004137    0.002135    1.001    2
+   length[18]     0.001501    0.000001    0.000267    0.003024    0.001375    1.000    2
+   length[19]     0.002253    0.000001    0.000652    0.004082    0.002110    1.000    2
+   length[20]     0.005474    0.000002    0.002785    0.008410    0.005340    1.000    2
+   length[21]     0.001109    0.000000    0.000118    0.002397    0.000985    1.000    2
+   length[22]     0.001455    0.000001    0.000262    0.002926    0.001336    1.000    2
+   length[23]     0.001127    0.000000    0.000105    0.002432    0.000999    1.000    2
+   length[24]     0.002606    0.000001    0.000839    0.004506    0.002481    1.000    2
+   length[25]     0.001494    0.000001    0.000233    0.002917    0.001376    1.000    2
+   length[26]     0.002286    0.000001    0.000663    0.004169    0.002167    1.000    2
+   length[27]     0.001499    0.000001    0.000254    0.003023    0.001379    1.000    2
+   length[28]     0.002264    0.000001    0.000665    0.004138    0.002131    1.000    2
+   length[29]     0.001868    0.000001    0.000472    0.003543    0.001750    1.000    2
+   length[30]     0.001323    0.000001    0.000159    0.002842    0.001192    1.000    2
+   length[31]     0.002316    0.000001    0.000730    0.004239    0.002187    1.001    2
+   length[32]     0.002618    0.000001    0.000934    0.004577    0.002490    1.000    2
+   length[33]     0.002653    0.000001    0.000861    0.004621    0.002533    1.000    2
+   length[34]     0.002264    0.000001    0.000714    0.004178    0.002142    1.000    2
+   length[35]     0.002802    0.000001    0.000906    0.004849    0.002666    1.000    2
+   length[36]     0.006972    0.000003    0.003778    0.010187    0.006835    1.000    2
+   length[37]     0.001433    0.000001    0.000193    0.002915    0.001302    1.000    2
+   length[38]     0.005341    0.000002    0.002798    0.008292    0.005207    1.000    2
+   length[39]     0.004281    0.000002    0.001959    0.006858    0.004141    1.000    2
+   length[40]     0.000856    0.000000    0.000007    0.002049    0.000718    1.000    2
+   length[41]     0.005484    0.000002    0.002779    0.008455    0.005344    1.000    2
+   length[42]     0.000739    0.000000    0.000018    0.001749    0.000614    1.000    2
+   length[43]     0.000372    0.000000    0.000000    0.001132    0.000254    1.000    2
+   length[44]     0.002312    0.000001    0.000641    0.004181    0.002182    1.000    2
+   length[45]     0.003768    0.000002    0.001686    0.006309    0.003640    1.001    2
+   length[46]     0.002179    0.000001    0.000523    0.003983    0.002053    1.000    2
+   length[47]     0.000749    0.000000    0.000011    0.001772    0.000634    1.000    2
+   length[48]     0.002603    0.000001    0.000878    0.004649    0.002459    1.000    2
+   length[49]     0.004976    0.000002    0.002389    0.007700    0.004851    1.000    2
+   length[50]     0.003332    0.000001    0.001260    0.005591    0.003211    1.000    2
+   length[51]     0.006890    0.000003    0.003811    0.010242    0.006751    1.001    2
+   length[52]     0.000879    0.000000    0.000022    0.002045    0.000760    1.000    2
+   length[53]     0.002513    0.000001    0.000764    0.004450    0.002384    1.000    2
+   length[54]     0.002966    0.000001    0.001012    0.005003    0.002844    1.000    2
+   length[55]     0.001865    0.000001    0.000504    0.003607    0.001741    1.000    2
+   length[56]     0.003622    0.000001    0.001513    0.005945    0.003494    1.001    2
+   length[57]     0.003764    0.000001    0.001674    0.006245    0.003657    1.000    2
+   length[58]     0.004292    0.000002    0.001814    0.006904    0.004160    1.000    2
+   length[59]     0.002186    0.000001    0.000630    0.004115    0.002057    1.000    2
+   length[60]     0.002927    0.000001    0.000998    0.005189    0.002788    1.000    2
+   length[61]     0.003808    0.000002    0.001611    0.006258    0.003657    1.000    2
+   length[62]     0.002672    0.000001    0.000919    0.004841    0.002537    1.000    2
+   length[63]     0.004135    0.000002    0.001931    0.006801    0.004021    1.000    2
+   length[64]     0.002268    0.000001    0.000718    0.004205    0.002143    1.000    2
+   length[65]     0.003023    0.000001    0.001095    0.005127    0.002883    1.000    2
+   length[66]     0.007910    0.000003    0.004534    0.011339    0.007806    1.000    2
+   length[67]     0.001515    0.000001    0.000293    0.003032    0.001387    1.000    2
+   length[68]     0.004178    0.000002    0.001742    0.006618    0.004061    1.000    2
+   length[69]     0.002611    0.000001    0.000791    0.004614    0.002477    1.000    2
+   length[70]     0.003804    0.000002    0.001614    0.006287    0.003664    1.000    2
+   length[71]     0.002583    0.000001    0.000796    0.004616    0.002437    1.001    2
+   length[72]     0.002680    0.000001    0.000806    0.004698    0.002539    1.000    2
+   length[73]     0.002519    0.000001    0.000680    0.004507    0.002386    1.000    2
+   length[74]     0.001495    0.000001    0.000237    0.002979    0.001358    1.000    2
+   length[75]     0.002277    0.000001    0.000655    0.004179    0.002143    1.000    2
+   length[76]     0.002686    0.000001    0.000826    0.004683    0.002563    1.000    2
+   length[77]     0.002635    0.000001    0.000790    0.004649    0.002511    1.000    2
+   length[78]     0.001501    0.000001    0.000261    0.003047    0.001373    1.000    2
+   length[79]     0.001115    0.000000    0.000065    0.002339    0.000988    1.000    2
+   length[80]     0.000763    0.000000    0.000007    0.001839    0.000630    1.000    2
+   length[81]     0.000821    0.000000    0.000018    0.001961    0.000688    1.001    2
+   length[82]     0.000796    0.000000    0.000001    0.001853    0.000678    1.000    2
+   length[83]     0.000727    0.000000    0.000001    0.001746    0.000613    1.000    2
+   length[84]     0.000737    0.000000    0.000000    0.001796    0.000622    1.000    2
+   length[85]     0.001119    0.000000    0.000078    0.002459    0.000988    1.000    2
+   length[86]     0.000708    0.000000    0.000000    0.001787    0.000581    1.000    2
+   length[87]     0.000732    0.000000    0.000013    0.001727    0.000620    1.000    2
+   length[88]     0.000530    0.000000    0.000000    0.001522    0.000387    1.000    2
+   length[89]     0.000706    0.000000    0.000004    0.001755    0.000568    1.001    2
+   length[90]     0.000421    0.000000    0.000000    0.001227    0.000302    1.000    2
+   length[91]     0.000376    0.000000    0.000000    0.001171    0.000275    1.000    2
+   length[92]     0.000389    0.000000    0.000000    0.001187    0.000265    1.000    2
+   length[93]     0.000376    0.000000    0.000000    0.001090    0.000267    1.000    2
+   length[94]     0.000374    0.000000    0.000000    0.001170    0.000245    1.000    2
+   length[95]     0.000729    0.000000    0.000001    0.001780    0.000606    1.002    2
+   length[96]     0.000391    0.000000    0.000000    0.001158    0.000274    1.001    2
+   length[97]     0.000372    0.000000    0.000000    0.001122    0.000259    1.000    2
+   length[98]     0.000391    0.000000    0.000000    0.001170    0.000276    1.000    2
+   length[99]     0.000374    0.000000    0.000000    0.001065    0.000263    1.000    2
+   length[100]    0.000375    0.000000    0.000000    0.001151    0.000253    1.000    2
+   length[101]    0.000366    0.000000    0.000000    0.001114    0.000244    1.000    2
+   length[102]    0.000387    0.000000    0.000000    0.001129    0.000269    1.000    2
+   length[103]    0.000376    0.000000    0.000000    0.001098    0.000259    1.000    2
+   length[104]    0.000389    0.000000    0.000000    0.001143    0.000267    1.000    2
+   length[105]    0.000389    0.000000    0.000000    0.001200    0.000268    1.000    2
+   length[106]    0.000366    0.000000    0.000000    0.001085    0.000257    1.001    2
+   length[107]    0.000679    0.000000    0.000000    0.001697    0.000570    1.001    2
+   length[108]    0.000401    0.000000    0.000000    0.001241    0.000271    1.000    2
+   length[109]    0.000400    0.000000    0.000000    0.001183    0.000283    1.000    2
+   length[110]    0.000397    0.000000    0.000000    0.001206    0.000266    1.001    2
+   length[111]    0.000388    0.000000    0.000001    0.001192    0.000263    1.001    2
+   length[112]    0.000405    0.000000    0.000000    0.001212    0.000275    1.000    2
+   length[113]    0.000384    0.000000    0.000000    0.001122    0.000272    0.999    2
+   length[114]    0.000394    0.000000    0.000000    0.001138    0.000278    1.000    2
+   length[115]    0.000366    0.000000    0.000000    0.001112    0.000250    1.000    2
+   length[116]    0.000471    0.000000    0.000000    0.001364    0.000333    1.000    2
+   length[117]    0.000388    0.000000    0.000000    0.001145    0.000271    1.000    2
+   length[118]    0.000370    0.000000    0.000000    0.001149    0.000260    1.001    2
+   length[119]    0.000394    0.000000    0.000000    0.001150    0.000287    1.001    2
+   length[120]    0.000433    0.000000    0.000000    0.001272    0.000310    1.000    2
+   length[121]    0.000381    0.000000    0.000000    0.001135    0.000254    0.999    2
+   length[122]    0.000391    0.000000    0.000000    0.001162    0.000280    1.000    2
+   length[123]    0.000399    0.000000    0.000001    0.001191    0.000275    0.999    2
+   length[124]    0.000366    0.000000    0.000000    0.001047    0.000264    1.000    2
+   length[125]    0.000380    0.000000    0.000000    0.001146    0.000257    0.999    2
+   length[126]    0.000375    0.000000    0.000000    0.001134    0.000252    0.999    2
+   length[127]    0.000373    0.000000    0.000000    0.001100    0.000265    0.999    2
+   length[128]    0.000359    0.000000    0.000000    0.001078    0.000239    1.000    2
+   length[129]    0.000389    0.000000    0.000000    0.001203    0.000252    0.999    2
+   length[130]    0.000369    0.000000    0.000000    0.001081    0.000268    1.000    2
+   length[131]    0.000359    0.000000    0.000000    0.001057    0.000256    0.999    2
+   length[132]    0.000364    0.000000    0.000000    0.001100    0.000249    0.999    2
+   length[133]    0.000376    0.000000    0.000000    0.001171    0.000262    0.999    2
+   length[134]    0.000363    0.000000    0.000000    0.001095    0.000269    1.002    2
+   length[135]    0.000817    0.000000    0.000000    0.002065    0.000676    0.999    2
+   length[136]    0.000385    0.000000    0.000000    0.001097    0.000271    1.001    2
+   length[137]    0.000369    0.000000    0.000000    0.001057    0.000259    0.999    2
+   length[138]    0.000423    0.000000    0.000000    0.001295    0.000305    1.001    2
+   length[139]    0.000368    0.000000    0.000000    0.001169    0.000240    1.001    2
+   length[140]    0.000417    0.000000    0.000001    0.001209    0.000288    1.001    2
+   length[141]    0.000388    0.000000    0.000001    0.001161    0.000266    0.999    2
+   length[142]    0.000376    0.000000    0.000000    0.001141    0.000266    1.002    2
+   length[143]    0.000388    0.000000    0.000000    0.001116    0.000270    0.999    2
+   length[144]    0.000377    0.000000    0.000000    0.001113    0.000266    0.999    2
+   length[145]    0.000386    0.000000    0.000000    0.001133    0.000274    1.003    2
+   length[146]    0.000408    0.000000    0.000000    0.001217    0.000289    0.999    2
    ---------------------------------------------------------------------------------------
    + Convergence diagnostic (PSRF = Potential Scale Reduction Factor; Gelman
      and Rubin, 1992) should approach 1.0 as runs converge. NA is reported when
@@ -1035,10 +3021,10 @@
 
 
    Summary statistics for partitions with frequency >= 0.10 in at least one run:
-       Average standard deviation of split frequencies = 0.009724
-       Maximum standard deviation of split frequencies = 0.049303
-       Average PSRF for parameter values (excluding NA and >10.0) = 1.001
-       Maximum PSRF for parameter values = 1.025
+       Average standard deviation of split frequencies = 0.003316
+       Maximum standard deviation of split frequencies = 0.016653
+       Average PSRF for parameter values (excluding NA and >10.0) = 1.000
+       Maximum PSRF for parameter values = 1.003
 
 
    Clade credibility values:
@@ -1055,7 +3041,7 @@
    |                                                                               
    |                                              /----------- A_HUMAN_CHL_OP0~ (7)
    |                                              |                                
-   |                                         /-92-+     /----- A_HUMAN_NEW_YO~ (11)
+   |                                         /-91-+     /----- A_HUMAN_NEW_YO~ (11)
    |                                         |    \-100-+                          
    |                                         |          \----- A_NAGASAKI_OH1~ (29)
    |                                    /-100+                                     
@@ -1068,22 +3054,22 @@
    |                               |                    /----- A_HUMAN_CHL_PUC~ (8)
    |                         /-100-+              /-100-+                          
    |                         |     |              |     \----- A_HUMAN_NEW_YO~ (13)
-   |                         |     |------62------+                                
+   |                         |     |------61------+                                
    |                         |     |              \----------- A_USA_PV06128_~ (52)
    |                         |     |                                               
    |                         |     \-------------------------- A_IZMIR_7_2020~ (14)
    |                    /-100+                                                     
    |                    |    |                          /----- A_HUMAN_NEW_YO~ (12)
-   |                    |    |------------61------------+                          
+   |                    |    |------------62------------+                          
    |                    |    |                          \----- A_NICARAGUA_11~ (35)
    |                    |    |                                                     
    |                    |    \-------------------------------- A_KENYA_W143_2~ (15)
-   |               /-87-+                                                          
+   |               /-88-+                                                          
    |               |    |------------------------------------- A_NEW_YORK_CIT~ (32)
    |               |    |                                                          
    |               |    |                               /----- A_SANTIAGO_PUC~ (40)
    |               |    |                         /-100-+                          
-   |          /-86-+    |                         |     \----- A_USA_PV01188_~ (50)
+   |          /-85-+    |                         |     \----- A_USA_PV01188_~ (50)
    |          |    |    \-----------100-----------+                                
    |          |    |                              \----------- A_SANTIAGO_PUC~ (41)
    +    /-100-+    |                                                               
@@ -1094,7 +3080,7 @@
    |    \----------------------------------------------------- A_SINGAPORE_G2~ (46)
    |                                                                               
    |                                                    /----- A_BAGE_LACENRS_~ (2)
-   |                                              /--86-+                          
+   |                                              /--85-+                          
    |                                              |     \----- A_SINGAPORE_C2~ (44)
    |                                              |                                
    |          /----------------100----------------+----------- A_MEXICO_VER58~ (25)
@@ -1137,7 +3123,7 @@
         |          |                                                               
         |          |                         /---------------- A_KHANHHOA_KH3~ (16)
         |          |                         |                                     
-        |          \------------86-----------+    /----------- A_MEXICO_INDRE~ (21)
+        |          \------------87-----------+    /----------- A_MEXICO_INDRE~ (21)
         |                                    |    |                                
         |                                    \-100+     /----- A_QINGHAI_178_~ (39)
         |                                         \--99-+                          
@@ -1162,9 +3148,9 @@
    |                                                                               
    |                             /----- A_HUMAN_CHL_OP0~ (7)
    |                             |                                                 
-   |                            /+ /- A_HUMAN_NEW_YO~ (11)
-   |                            |\-+                                               
-   |                            |  \--- A_NAGASAKI_OH1~ (29)
+   |                            /+  / A_HUMAN_NEW_YO~ (11)
+   |                            |\--+                                              
+   |                            |   \-- A_NAGASAKI_OH1~ (29)
    |                        /---+                                                  
    |                        |   |---- A_HUMAN_NEW_YOR~ (9)
    |                        |   |                                                  
@@ -1188,7 +3174,7 @@
    |           /+                                                                  
    |           ||---- A_NEW_YORK_CIT~ (32)
    |           ||                                                                  
-   |           ||      /-- A_SANTIAGO_PUC~ (40)
+   |           ||      /- A_SANTIAGO_PUC~ (40)
    |           ||  /---+                                                           
    |         /-+|  |   \----- A_USA_PV01188_~ (50)
    |         | |\--+                                                               
@@ -1200,13 +3186,13 @@
    |     |                                                                         
    |     \--- A_SINGAPORE_G2~ (46)
    |                                                                               
-   |           /--- A_BAGE_LACENRS_~ (2)
+   |           /---- A_BAGE_LACENRS_~ (2)
    |          /+                                                                   
-   |          |\--- A_SINGAPORE_C2~ (44)
+   |          |\---- A_SINGAPORE_C2~ (44)
    |          |                                                                    
    |       /--+-- A_MEXICO_VER58~ (25)
    |       |  |                                                                    
-   |       |  \ A_SINGAPORE_C2~ (43)
+   |       |  \- A_SINGAPORE_C2~ (43)
    |       |                                                                       
    |       |     / A_BRISBANE_E1_2~ (3)
    |       |     |                                                                 
@@ -1224,9 +3210,9 @@
    |     | |     |          |  |     /-----------+                                 
    |     | |     |          |  |     |           \-- A_NETHERLANDS_~ (30)
    |     | |     |          |  |     |                                             
-   |     | |   /-+          |  |     |   /--- A_MALAYSIA_181~ (17)
-   |     | |   | |   /------+  \-----+---+                                         
-   |     | |   | |   |      |        |   \--- A_MISSOURI_NHR~ (26)
+   |     | |   /-+          |  |     |  /---- A_MALAYSIA_181~ (17)
+   |     | |   | |   /------+  \-----+--+                                          
+   |     | |   | |   |      |        |  \---- A_MISSOURI_NHR~ (26)
    |     | |   | |   |      |        |                                             
    |     | |   | |   |      |        \--- A_NETHERLANDS_~ (31)
    |     | |   | |   |      |                                                      
@@ -1234,7 +3220,7 @@
    |     | |   | |   |                                                             
    |     | |   | |---+---- A_MEXICO_DIF21~ (19)
    |     | |   | |   |                                                             
-   |     | \---+ |   |--- A_MEXICO_INDRE~ (22)
+   |     | \---+ |   |-- A_MEXICO_INDRE~ (22)
    \-----+     | |   |                                                             
          |     | |   |-- A_MEXICO_INDRE~ (23)
          |     | |   |                                                             
@@ -1258,11 +3244,11 @@
 
    Calculating tree probabilities...
 
-   Credible sets of trees (1090 trees sampled):
-      50 % credible set contains 546 trees
-      90 % credible set contains 982 trees
-      95 % credible set contains 1036 trees
-      99 % credible set contains 1080 trees
+   Credible sets of trees (9002 trees sampled):
+      50 % credible set contains 4502 trees
+      90 % credible set contains 8102 trees
+      95 % credible set contains 8552 trees
+      99 % credible set contains 8912 trees
 
    Exiting mrbayes block
    Reached end of file
