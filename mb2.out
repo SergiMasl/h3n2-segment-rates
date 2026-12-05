@@ -14,4 +14,5 @@ PREPARING NEXUS
   segment8_NS.nex
 
 RUNNING  (this is the slow stage)
-  segment1_PB2     08:02  
+  segment1_PB2     08:02  done 43356s   final ASDSF 0.004855
+  segment2_PB1     20:05  
