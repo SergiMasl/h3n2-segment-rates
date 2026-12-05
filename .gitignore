@@ -13,8 +13,11 @@ results/mrbayes/*.t
 results/mrbayes/*.p
 results/mrbayes/*.ckp
 results/mrbayes/*.mcmc
+results/mrbayes/*.log
 *.ckp.gz
 *.ufboot
+mb3.out
+mb.out
 
 # ---- R --------------------------------------------------------------------
 .Rhistory
