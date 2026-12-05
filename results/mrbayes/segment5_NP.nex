@@ -1,5 +1,5 @@
 #NEXUS
-[Data written by write.nexus.data.R, Fri Dec  4 20:08:21 2026]
+[Data written by write.nexus.data.R, Fri Dec  4 20:19:27 2026]
 BEGIN DATA;
   DIMENSIONS NTAX=52 NCHAR=1567;
   FORMAT DATATYPE=DNA MISSING=? GAP=- INTERLEAVE=NO;
