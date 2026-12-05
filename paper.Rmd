@@ -1,5 +1,5 @@
 ---
-title: "Segment-specific evolutionary rates in human seasonal H3N2 influenza A: linking molecular clock heterogeneity to positive selection on surface glycoproteins"
+title: "Segment-specific evolutionary rates in human seasonal H3N2 influenza A: molecular clock heterogeneity and positive selection that cuts across the surface-internal divide"
 author: "Sergi Maslinikov"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 output:
@@ -74,13 +74,15 @@ attr_t  <- rd("data/processed/attrition.csv")
 
 # Introduction
 
-Influenza A H3N2 remains a major cause of seasonal epidemics due to its rapid genetic and antigenic evolution. Antigenic drift allows the virus to escape existing immune responses, requiring regular updates to seasonal influenza vaccines.
+Influenza A H3N2 remains a major cause of seasonal epidemics because it evolves quickly enough to escape existing immunity. It is the rate of that evolution, not evolution as such, that forces the seasonal vaccine to be reformulated almost every year.
 
-Influenza A has a segmented genome consisting of eight RNA segments that encode proteins involved in viral replication, structure, and host interactions. These segments can evolve independently and exchange genetic material through reassortment, potentially producing different evolutionary patterns across the genome [@rambaut2008genomic].
+Influenza A's genome is segmented into eight RNA molecules that encode proteins with distinct roles in replication, structure, and host interaction. Because segments can reassort and are inherited independently of one another, they are also free to accumulate substitutions at different rates, which makes segment-specific rate heterogeneity a meaningful empirical question rather than a foregone conclusion [@rambaut2008genomic].
 
-The conventional expectation is that hemagglutinin (HA) and neuraminidase (NA), the two surface glycoproteins, evolve faster than internal proteins because they are major targets of antibody-mediated selection [@smith2004antigenic; @koel2013]. However, adaptive evolution is not necessarily restricted to surface proteins, as previous studies have also identified selection in nonstructural proteins [@bhatt2011].
+The conventional expectation is that this heterogeneity should track protein location: hemagglutinin (HA) and neuraminidase (NA), the two surface glycoproteins, are the principal targets of antibody-mediated selection, and so are expected to evolve, and to show positive selection, faster than the six internal segments [@smith2004antigenic; @koel2013].
 
-Here, we examined evolutionary rates and positive selection across all eight genome segments using 52 strain-matched human seasonal H3N2 genomes collected between 2000 and 2025. Although HA and NA showed the highest substitution rates, the NS segment also showed evidence of positive selection, highlighting the complexity of evolutionary pressures across the influenza genome.
+Whether this surface/internal split actually partitions the genome, however, is less settled than that expectation implies. Earlier genome-wide surveys have also found adaptive evolution in nonstructural proteins, suggesting that immune interaction, and the selection it imposes, may not align cleanly with the surface/internal boundary [@bhatt2011].
+
+Here we tested this directly using 52 strain-matched human seasonal H3N2 genomes spanning 2000-2025, estimating molecular clock rates and scanning for positive selection across all eight segments. HA was indeed the fastest-evolving segment, but selection did not respect the surface/internal divide: NS1, a nonstructural protein, carried the highest dN/dS in the genome and was the only internal segment with codons under detectable positive selection, indicating that immune interaction cuts across the conventional surface/internal dichotomy.
 
 # Methods
 
