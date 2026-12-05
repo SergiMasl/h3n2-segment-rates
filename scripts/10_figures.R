@@ -251,7 +251,7 @@ f4 <- function() {
                        labels = c("positively selected",
                                   "Koel-7 antigenic position"),
                        name = NULL) +
-    annotate("text", x = HA1_END_ORF / 2, y = 0.898, label = "HA1",
+    annotate("text", x = 45, y = 0.898, label = "HA1",
              size = 3, colour = "grey45") +
     annotate("text", x = (HA1_END_ORF + ncod) / 2, y = 0.898, label = "HA2",
              size = 3, colour = "grey45") +
