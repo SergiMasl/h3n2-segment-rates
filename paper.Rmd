@@ -74,14 +74,13 @@ attr_t  <- rd("data/processed/attrition.csv")
 
 # Introduction
 
-<!-- Cover:
-     - influenza A is segmented; HA/NA surface vs six internal proteins
-     - antibody pressure acts on the surface proteins
-     - why rate heterogeneity across segments is expected
-     - why it matters for vaccine strain selection
-     - what prior work shows and what it leaves open
-     Needs citations: antigenic drift, H3 antigenic sites, vaccine strain
-     selection, prior segment rate estimates, NS1 as interferon antagonist. -->
+Influenza A H3N2 remains a major cause of seasonal epidemics due to its rapid genetic and antigenic evolution. Antigenic drift allows the virus to escape existing immune responses, requiring regular updates to seasonal influenza vaccines.
+
+Influenza A has a segmented genome consisting of eight RNA segments that encode proteins involved in viral replication, structure, and host interactions. These segments can evolve independently and exchange genetic material through reassortment, potentially producing different evolutionary patterns across the genome [@rambaut2008genomic].
+
+The conventional expectation is that hemagglutinin (HA) and neuraminidase (NA), the two surface glycoproteins, evolve faster than internal proteins because they are major targets of antibody-mediated selection [@smith2004antigenic; @koel2013]. However, adaptive evolution is not necessarily restricted to surface proteins, as previous studies have also identified selection in nonstructural proteins [@bhatt2011].
+
+Here, we examined evolutionary rates and positive selection across all eight genome segments using 52 strain-matched human seasonal H3N2 genomes collected between 2000 and 2025. Although HA and NA showed the highest substitution rates, the NS segment also showed evidence of positive selection, highlighting the complexity of evolutionary pressures across the influenza genome.
 
 # Methods
 
