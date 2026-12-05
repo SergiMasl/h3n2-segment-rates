@@ -120,8 +120,8 @@ for (f in ml_files) {
   topo[[length(topo) + 1]] <- data.frame(
     segment = seg, gene = gene, n_tips = n,
     rf = rf, rf_max = mx, rf_norm = round(rf / mx, 4),
-    bayes_polytomies = sum(ape::Nnode(tbi2) < (n - 2)),
-    bayes_is_binary = ape::is.binary(tbi2),
+      bayes_polytomies = (n - 2) - ape::Nnode(tbi2),
+      bayes_is_binary = ape::is.binary(tbi2),
     stringsAsFactors = FALSE)
 }
 
