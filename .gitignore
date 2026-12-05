@@ -56,3 +56,4 @@ results/hyphy/input/*.cache
 Rplots.pdf
 *.out
 Rplots.pdf
+results/mrbayes/_backup/
