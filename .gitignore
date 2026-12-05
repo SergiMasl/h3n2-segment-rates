@@ -54,3 +54,5 @@ results/hyphy/input/*.cache
 # Console logs from background runs
 *.out
 Rplots.pdf
+*.out
+Rplots.pdf

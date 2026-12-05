@@ -1,5 +1,5 @@
 #NEXUS
-[Data written by write.nexus.data.R, Fri Dec  4 20:48:55 2026]
+[Data written by write.nexus.data.R, Fri Dec  4 21:07:25 2026]
 BEGIN DATA;
   DIMENSIONS NTAX=52 NCHAR=2388;
   FORMAT DATATYPE=DNA MISSING=? GAP=- INTERLEAVE=NO;
@@ -65,7 +65,7 @@ begin mrbayes;
   set seed=20261203 swapseed=20261203;
   lset nst=6 rates=invgamma;
   prset statefreqpr=dirichlet(1,1,1,1);
-  mcmcp ngen=10000000 samplefreq=1000 printfreq=10000 diagnfreq=5000
+  mcmcp ngen=10000000 samplefreq=200 printfreq=10000 diagnfreq=5000
         nruns=2 nchains=4 savebrlens=yes
         stoprule=yes stopval=0.01
         filename=segment1_PB2;
