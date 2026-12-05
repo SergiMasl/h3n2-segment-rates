@@ -83,7 +83,7 @@
       Successfully read matrix
       Setting default partition (does not divide up characters)
       Setting model defaults
-      Seed (for generating default start values) = 1796315164
+      Seed (for generating default start values) = 1796436714
       Setting output file names to "segment3_PA.nex.run<i>.<p|t>"
    Exiting data block
    Reading mrbayes block
@@ -97,7 +97,7 @@
       Setting Statefreqpr to Dirichlet(1.00,1.00,1.00,1.00)
       Successfully set prior model parameters
       Setting number of generations to 10000000
-      Setting sample frequency to 1000
+      Setting sample frequency to 200
       Setting print frequency to 10000
       Setting diagnosing frequency to 5000
       Setting number of runs to 2
@@ -107,7 +107,7 @@
       Setting chain output file names to "segment3_PA.run<i>.<p/t>"
       Successfully set chain parameters
       Running Markov chain
-      MCMC stamp = 6429464266
+      MCMC stamp = 5808317215
       Seed = 1499794590
       Swapseed = 20261203
       Model settings:
@@ -214,6 +214,11 @@
          Chain 3 -- -13576.759183 -- 115.900041
          Chain 4 -- -13085.193883 -- 115.900041
 
+      Overwriting file "segment3_PA.mcmc"
+      Overwriting file "segment3_PA.run1.p"
+      Overwriting file "segment3_PA.run1.t"
+      Overwriting file "segment3_PA.run2.p"
+      Overwriting file "segment3_PA.run2.t"
 
       Using a relative burnin of 25.0 % for diagnostics
 
@@ -221,455 +226,164 @@
 
           0 -- [-12917.649] (-13257.203) (-12892.905) (-13064.950) * [-12927.410] (-13066.663) (-13576.759) (-13085.194) 
 
-      Average standard deviation of split frequencies: 0.145869
+      Average standard deviation of split frequencies: 0.077723
 
       10000 -- (-6534.834) (-6545.880) (-6524.107) [-6510.865] * (-6516.826) (-6517.260) (-6527.401) [-6505.789] -- 2:29:51
 
-      Average standard deviation of split frequencies: 0.070964
+      Average standard deviation of split frequencies: 0.044488
 
 
-      Average standard deviation of split frequencies: 0.071951
+      Average standard deviation of split frequencies: 0.032206
 
       20000 -- (-6522.194) [-6529.694] (-6522.975) (-6536.936) * (-6522.345) (-6504.688) (-6533.298) [-6514.485] -- 2:29:42
 
-      Average standard deviation of split frequencies: 0.054818
+      Average standard deviation of split frequencies: 0.024781
 
 
-      Average standard deviation of split frequencies: 0.054168
+      Average standard deviation of split frequencies: 0.026409
 
       30000 -- (-6523.160) [-6518.501] (-6526.381) (-6522.938) * (-6518.405) (-6553.024) [-6521.766] (-6536.126) -- 2:29:33
 
-      Average standard deviation of split frequencies: 0.048103
+      Average standard deviation of split frequencies: 0.024750
 
 
-      Average standard deviation of split frequencies: 0.039154
+      Average standard deviation of split frequencies: 0.023284
 
-      40000 -- (-6507.972) [-6516.816] (-6538.004) (-6528.949) * (-6523.677) (-6534.412) (-6532.729) [-6531.724] -- 2:25:15
+      40000 -- (-6507.972) [-6516.816] (-6538.004) (-6528.949) * (-6523.677) (-6534.412) (-6532.729) [-6531.724] -- 2:29:24
 
-      Average standard deviation of split frequencies: 0.036545
-
-
-      Average standard deviation of split frequencies: 0.036408
-
-      50000 -- [-6512.319] (-6518.229) (-6540.215) (-6527.671) * (-6530.587) (-6527.424) (-6525.742) [-6518.213] -- 2:25:56
-
-      Average standard deviation of split frequencies: 0.032747
+      Average standard deviation of split frequencies: 0.020400
 
 
-      Average standard deviation of split frequencies: 0.032110
+      Average standard deviation of split frequencies: 0.019615
+
+      50000 -- [-6512.319] (-6518.229) (-6540.215) (-6527.671) * (-6530.587) (-6527.424) (-6525.742) [-6518.213] -- 2:29:15
+
+      Average standard deviation of split frequencies: 0.018373
+
+
+      Average standard deviation of split frequencies: 0.018207
 
       60000 -- (-6532.700) (-6514.045) (-6530.089) [-6515.493] * (-6539.436) [-6519.035] (-6535.725) (-6516.563) -- 2:26:20
 
-      Average standard deviation of split frequencies: 0.027548
+      Average standard deviation of split frequencies: 0.016895
 
 
-      Average standard deviation of split frequencies: 0.028823
+      Average standard deviation of split frequencies: 0.014602
 
-      70000 -- (-6535.271) (-6542.255) [-6499.161] (-6518.798) * (-6542.207) [-6505.247] (-6528.551) (-6512.168) -- 2:24:13
+      70000 -- (-6535.271) (-6542.255) [-6499.161] (-6518.798) * (-6542.207) [-6505.247] (-6528.551) (-6512.168) -- 2:28:57
 
-      Average standard deviation of split frequencies: 0.028912
+      Average standard deviation of split frequencies: 0.014490
 
 
-      Average standard deviation of split frequencies: 0.030162
+      Average standard deviation of split frequencies: 0.013663
 
-      80000 -- (-6529.854) [-6504.308] (-6518.426) (-6519.722) * (-6521.594) [-6518.897] (-6526.024) (-6526.879) -- 2:24:40
+      80000 -- (-6529.854) [-6504.308] (-6518.426) (-6519.722) * (-6521.594) [-6518.897] (-6526.024) (-6526.879) -- 2:28:48
 
-      Average standard deviation of split frequencies: 0.028738
+      Average standard deviation of split frequencies: 0.013465
 
 
-      Average standard deviation of split frequencies: 0.029728
+      Average standard deviation of split frequencies: 0.012649
 
-      90000 -- [-6509.449] (-6511.863) (-6524.798) (-6510.111) * (-6514.855) (-6521.703) [-6514.276] (-6547.683) -- 2:24:58
+      90000 -- [-6509.449] (-6511.863) (-6524.798) (-6510.111) * (-6514.855) (-6521.703) [-6514.276] (-6547.683) -- 2:30:29
 
-      Average standard deviation of split frequencies: 0.029167
+      Average standard deviation of split frequencies: 0.012747
 
 
-      Average standard deviation of split frequencies: 0.029661
+      Average standard deviation of split frequencies: 0.013706
 
-      100000 -- [-6520.106] (-6546.404) (-6519.575) (-6525.281) * (-6517.488) (-6519.054) [-6518.100] (-6530.621) -- 2:25:12
+      100000 -- [-6520.106] (-6546.404) (-6519.575) (-6525.281) * (-6517.488) (-6519.054) [-6518.100] (-6530.621) -- 2:33:27
 
-      Average standard deviation of split frequencies: 0.028925
+      Average standard deviation of split frequencies: 0.014269
 
 
-      Average standard deviation of split frequencies: 0.026601
+      Average standard deviation of split frequencies: 0.013989
 
-      110000 -- (-6525.924) [-6518.522] (-6518.256) (-6517.165) * (-6528.249) (-6531.693) (-6504.059) [-6507.504] -- 2:25:21
+      110000 -- (-6525.924) [-6518.522] (-6518.256) (-6517.165) * (-6528.249) (-6531.693) (-6504.059) [-6507.504] -- 2:34:20
 
-      Average standard deviation of split frequencies: 0.026274
+      Average standard deviation of split frequencies: 0.013856
 
 
-      Average standard deviation of split frequencies: 0.023188
+      Average standard deviation of split frequencies: 0.013425
 
-      120000 -- (-6524.631) [-6507.188] (-6529.960) (-6535.049) * (-6525.322) [-6510.605] (-6517.184) (-6514.919) -- 2:24:05
+      120000 -- (-6524.631) [-6507.188] (-6529.960) (-6535.049) * (-6525.322) [-6510.605] (-6517.184) (-6514.919) -- 2:36:26
 
-      Average standard deviation of split frequencies: 0.022598
+      Average standard deviation of split frequencies: 0.013529
 
 
-      Average standard deviation of split frequencies: 0.022404
+      Average standard deviation of split frequencies: 0.012532
 
-      130000 -- (-6533.822) (-6526.657) (-6523.621) [-6508.898] * (-6527.989) (-6541.333) [-6509.554] (-6524.863) -- 2:24:15
+      130000 -- (-6533.822) (-6526.657) (-6523.621) [-6508.898] * (-6527.989) (-6541.333) [-6509.554] (-6524.863) -- 2:38:10
 
-      Average standard deviation of split frequencies: 0.021565
+      Average standard deviation of split frequencies: 0.012209
 
 
-      Average standard deviation of split frequencies: 0.020520
+      Average standard deviation of split frequencies: 0.011459
 
-      140000 -- (-6529.386) [-6523.429] (-6516.437) (-6521.097) * (-6520.764) [-6522.593] (-6558.935) (-6514.479) -- 2:24:22
+      140000 -- (-6529.386) [-6523.429] (-6516.437) (-6521.097) * (-6520.764) [-6522.593] (-6558.935) (-6514.479) -- 2:37:17
 
-      Average standard deviation of split frequencies: 0.020143
+      Average standard deviation of split frequencies: 0.010948
 
 
-      Average standard deviation of split frequencies: 0.020706
-
-      150000 -- (-6519.178) (-6549.633) [-6522.689] (-6520.630) * (-6543.375) (-6520.698) (-6515.460) [-6499.865] -- 2:24:28
-
-      Average standard deviation of split frequencies: 0.020294
-
-
-      Average standard deviation of split frequencies: 0.018776
-
-      160000 -- [-6508.541] (-6523.137) (-6529.602) (-6513.593) * [-6507.048] (-6544.561) (-6530.171) (-6526.999) -- 2:24:31
-
-      Average standard deviation of split frequencies: 0.019577
-
-
-      Average standard deviation of split frequencies: 0.017867
-
-      170000 -- (-6530.614) [-6512.691] (-6524.134) (-6516.309) * (-6527.856) (-6519.716) (-6498.983) [-6506.375] -- 2:23:35
-
-      Average standard deviation of split frequencies: 0.016821
-
-
-      Average standard deviation of split frequencies: 0.015963
-
-      180000 -- [-6506.283] (-6531.584) (-6534.747) (-6522.014) * [-6509.802] (-6508.624) (-6523.044) (-6536.405) -- 2:23:39
-
-      Average standard deviation of split frequencies: 0.015858
-
-
-      Average standard deviation of split frequencies: 0.015405
-
-      190000 -- (-6523.997) [-6517.102] (-6528.657) (-6532.392) * (-6532.402) (-6529.837) (-6509.000) [-6505.091] -- 2:23:42
-
-      Average standard deviation of split frequencies: 0.015227
-
-
-      Average standard deviation of split frequencies: 0.015621
-
-      200000 -- (-6504.702) (-6534.091) (-6543.511) [-6517.061] * (-6541.449) (-6523.029) (-6524.280) [-6512.300] -- 2:22:55
-
-      Average standard deviation of split frequencies: 0.015207
-
-
-      Average standard deviation of split frequencies: 0.015667
-
-      210000 -- (-6530.376) (-6520.320) (-6523.852) [-6504.459] * (-6530.011) [-6512.659] (-6513.188) (-6514.383) -- 2:22:57
-
-      Average standard deviation of split frequencies: 0.015740
-
-
-      Average standard deviation of split frequencies: 0.015495
-
-      220000 -- (-6524.161) (-6535.784) (-6542.871) [-6515.803] * (-6523.264) (-6520.703) (-6518.134) [-6511.873] -- 2:22:59
-
-      Average standard deviation of split frequencies: 0.016229
-
-
-      Average standard deviation of split frequencies: 0.016971
-
-      230000 -- (-6522.672) [-6514.293] (-6515.652) (-6528.121) * (-6511.804) [-6526.479] (-6539.059) (-6511.769) -- 2:22:18
-
-      Average standard deviation of split frequencies: 0.016504
-
-
-      Average standard deviation of split frequencies: 0.016296
-
-      240000 -- (-6523.033) (-6542.428) (-6523.889) [-6507.877] * (-6515.231) (-6522.318) [-6502.569] (-6528.808) -- 2:22:20
-
-      Average standard deviation of split frequencies: 0.016400
-
-
-      Average standard deviation of split frequencies: 0.016353
-
-      250000 -- (-6519.501) (-6529.868) (-6513.740) [-6530.915] * (-6516.210) (-6527.045) (-6521.123) [-6519.790] -- 2:22:21
-
-      Average standard deviation of split frequencies: 0.016469
-
-
-      Average standard deviation of split frequencies: 0.015115
-
-      260000 -- (-6528.621) (-6526.994) [-6512.604] (-6515.567) * (-6516.297) [-6520.560] (-6511.742) (-6547.443) -- 2:21:43
-
-      Average standard deviation of split frequencies: 0.015558
-
-
-      Average standard deviation of split frequencies: 0.015224
-
-      270000 -- (-6533.113) (-6522.406) (-6539.084) [-6526.758] * [-6518.149] (-6527.619) (-6521.371) (-6520.732) -- 2:22:20
-
-      Average standard deviation of split frequencies: 0.015580
-
-
-      Average standard deviation of split frequencies: 0.014450
-
-      280000 -- (-6533.827) (-6501.130) [-6501.011] (-6529.618) * (-6527.182) (-6525.452) (-6518.715) [-6495.038] -- 2:21:45
-
-      Average standard deviation of split frequencies: 0.014217
-
-
-      Average standard deviation of split frequencies: 0.014052
-
-      290000 -- (-6523.147) (-6517.594) (-6520.684) [-6519.255] * (-6533.182) (-6518.973) [-6492.770] (-6530.087) -- 2:21:44
-
-      Average standard deviation of split frequencies: 0.014045
-
-
-      Average standard deviation of split frequencies: 0.013545
-
-      300000 -- (-6521.722) [-6525.663] (-6506.134) (-6516.027) * (-6529.958) [-6519.510] (-6537.639) (-6536.915) -- 2:21:43
-
-      Average standard deviation of split frequencies: 0.012578
-
-
-      Average standard deviation of split frequencies: 0.012643
-
-      310000 -- [-6503.279] (-6523.411) (-6514.787) (-6525.203) * [-6499.257] (-6510.676) (-6521.593) (-6530.393) -- 2:21:10
-
-      Average standard deviation of split frequencies: 0.012804
-
-
-      Average standard deviation of split frequencies: 0.012888
-
-      320000 -- [-6510.306] (-6515.077) (-6516.635) (-6526.914) * (-6522.774) (-6518.672) [-6531.478] (-6527.988) -- 2:21:10
-
-      Average standard deviation of split frequencies: 0.011981
-
-
-      Average standard deviation of split frequencies: 0.011905
-
-      330000 -- (-6529.064) (-6533.164) [-6525.882] (-6520.218) * (-6542.494) (-6523.417) (-6517.747) [-6510.439] -- 2:21:08
-
-      Average standard deviation of split frequencies: 0.010982
-
-
-      Average standard deviation of split frequencies: 0.011629
-
-      340000 -- (-6537.560) (-6526.876) [-6499.255] (-6514.367) * [-6511.681] (-6511.165) (-6531.762) (-6509.733) -- 2:21:35
-
-      Average standard deviation of split frequencies: 0.011049
-
-
-      Average standard deviation of split frequencies: 0.011593
-
-      350000 -- [-6507.202] (-6515.364) (-6535.698) (-6517.201) * (-6520.745) (-6537.906) (-6511.460) [-6504.500] -- 2:21:32
-
-      Average standard deviation of split frequencies: 0.011634
-
-
-      Average standard deviation of split frequencies: 0.012095
-
-      360000 -- (-6532.126) [-6502.657] (-6544.463) (-6519.630) * (-6535.599) (-6510.355) (-6523.686) [-6517.326] -- 2:21:01
-
-      Average standard deviation of split frequencies: 0.012340
-
-
-      Average standard deviation of split frequencies: 0.012508
-
-      370000 -- (-6515.793) (-6520.838) [-6523.030] (-6508.880) * (-6550.794) [-6513.416] (-6528.563) (-6518.089) -- 2:20:58
-
-      Average standard deviation of split frequencies: 0.012437
-
-
-      Average standard deviation of split frequencies: 0.011477
-
-      380000 -- (-6528.022) (-6533.221) (-6512.889) [-6531.293] * (-6515.229) (-6522.794) [-6505.159] (-6541.886) -- 2:20:55
-
-      Average standard deviation of split frequencies: 0.011832
-
-
-      Average standard deviation of split frequencies: 0.011918
-
-      390000 -- (-6509.512) (-6511.031) (-6525.781) [-6519.237] * [-6513.830] (-6519.237) (-6512.940) (-6515.673) -- 2:20:51
-
-      Average standard deviation of split frequencies: 0.012422
-
-
-      Average standard deviation of split frequencies: 0.012293
-
-      400000 -- [-6508.053] (-6527.478) (-6538.762) (-6515.883) * (-6524.977) (-6529.934) (-6520.651) [-6525.503] -- 2:20:48
-
-      Average standard deviation of split frequencies: 0.012725
-
-
-      Average standard deviation of split frequencies: 0.012548
-
-      410000 -- [-6515.080] (-6522.533) (-6516.847) (-6533.683) * (-6528.626) (-6537.584) (-6516.210) [-6512.143] -- 2:21:07
-
-      Average standard deviation of split frequencies: 0.012043
-
-
-      Average standard deviation of split frequencies: 0.012360
-
-      420000 -- (-6520.293) (-6525.711) (-6528.401) [-6508.443] * [-6508.714] (-6517.989) (-6530.218) (-6527.978) -- 2:21:02
-
-      Average standard deviation of split frequencies: 0.011889
-
-
-      Average standard deviation of split frequencies: 0.012176
-
-      430000 -- (-6521.153) (-6522.580) [-6502.929] (-6549.721) * (-6522.046) (-6528.339) [-6507.041] (-6540.972) -- 2:21:19
-
-      Average standard deviation of split frequencies: 0.012360
-
-
-      Average standard deviation of split frequencies: 0.012662
-
-      440000 -- (-6522.326) (-6525.019) [-6520.205] (-6517.189) * [-6520.372] (-6534.584) (-6543.365) (-6506.561) -- 2:21:13
-
-      Average standard deviation of split frequencies: 0.012465
-
-
-      Average standard deviation of split frequencies: 0.012534
-
-      450000 -- (-6540.109) [-6498.788] (-6514.363) (-6532.055) * (-6508.545) (-6530.776) (-6542.196) [-6516.588] -- 2:21:07
-
-      Average standard deviation of split frequencies: 0.012128
-
-
-      Average standard deviation of split frequencies: 0.012150
-
-      460000 -- (-6525.334) (-6541.391) (-6531.177) [-6508.925] * (-6511.542) (-6531.111) (-6528.195) [-6503.628] -- 2:21:22
-
-      Average standard deviation of split frequencies: 0.012179
-
-
-      Average standard deviation of split frequencies: 0.011792
-
-      470000 -- [-6497.431] (-6526.679) (-6531.711) (-6519.732) * (-6520.842) (-6531.924) [-6508.895] (-6519.197) -- 2:21:15
-
-      Average standard deviation of split frequencies: 0.011573
-
-
-      Average standard deviation of split frequencies: 0.011680
-
-      480000 -- [-6523.270] (-6523.676) (-6531.694) (-6541.509) * (-6539.653) (-6518.601) [-6511.096] (-6517.043) -- 2:21:08
-
-      Average standard deviation of split frequencies: 0.012038
-
-
-      Average standard deviation of split frequencies: 0.011583
-
-      490000 -- (-6525.701) (-6525.990) [-6511.642] (-6526.802) * [-6502.511] (-6513.536) (-6518.505) (-6540.919) -- 2:21:01
-
-      Average standard deviation of split frequencies: 0.011677
-
-
-      Average standard deviation of split frequencies: 0.011444
-
-      500000 -- [-6534.848] (-6522.409) (-6529.932) (-6528.033) * (-6520.869) (-6536.046) [-6511.605] (-6524.091) -- 2:20:55
-
-      Average standard deviation of split frequencies: 0.010973
-
-
-      Average standard deviation of split frequencies: 0.010918
-
-      510000 -- (-6500.169) (-6519.933) (-6525.263) [-6516.698] * (-6546.510) (-6526.019) [-6505.832] (-6517.554) -- 2:20:47
-
-      Average standard deviation of split frequencies: 0.010422
-
-
-      Average standard deviation of split frequencies: 0.010662
-
-      520000 -- (-6524.930) [-6515.490] (-6534.057) (-6530.927) * (-6537.754) (-6546.041) [-6519.828] (-6513.756) -- 2:20:40
-
-      Average standard deviation of split frequencies: 0.010608
-
-
-      Average standard deviation of split frequencies: 0.010796
-
-      530000 -- (-6510.794) [-6510.796] (-6522.172) (-6524.888) * [-6503.629] (-6527.351) (-6514.202) (-6537.072) -- 2:20:33
-
-      Average standard deviation of split frequencies: 0.010380
-
-
-      Average standard deviation of split frequencies: 0.010354
-
-      540000 -- (-6529.831) (-6532.385) (-6525.348) [-6516.009] * (-6530.038) [-6511.295] (-6514.958) (-6540.779) -- 2:20:26
-
-      Average standard deviation of split frequencies: 0.010145
-
-
-      Average standard deviation of split frequencies: 0.010014
-
-      550000 -- [-6517.511] (-6516.700) (-6549.002) (-6519.540) * (-6507.176) (-6530.139) (-6531.715) [-6512.846] -- 2:20:01
-
-      Average standard deviation of split frequencies: 0.010230
-
-
-      Average standard deviation of split frequencies: 0.010157
-
-      560000 -- (-6539.309) (-6516.615) (-6521.006) [-6518.538] * (-6548.664) (-6526.077) (-6514.118) [-6519.194] -- 2:19:54
-
-      Average standard deviation of split frequencies: 0.009989
+      Average standard deviation of split frequencies: 0.009724
 
       Analysis stopped because convergence diagnostic hit stop value.
 
-      Analysis completed in 8 mins 18 seconds
-      Analysis used 493.27 seconds of CPU time
+      Analysis completed in 2 mins 18 seconds
+      Analysis used 132.48 seconds of CPU time
       Likelihood of best state for "cold" chain of run 1 was -6486.93
       Likelihood of best state for "cold" chain of run 2 was -6488.10
 
       Acceptance rates for the moves in the "cold" chain of run 1:
          With prob.   (last 1000)   chain accepted proposals by move
-            33.9 %     ( 33 %)     Dirichlet(Revmat)
-            57.5 %     ( 58 %)     Slider(Revmat)
-            11.3 %     ( 13 %)     Dirichlet(Pi)
-            22.9 %     ( 25 %)     Slider(Pi)
-            61.6 %     ( 60 %)     Multiplier(Alpha)
-            77.9 %     ( 78 %)     Slider(Pinvar)
-            21.0 %     ( 21 %)     ExtSPR(Tau,V)
-            16.8 %     ( 20 %)     ExtTBR(Tau,V)
-            29.7 %     ( 31 %)     NNI(Tau,V)
-            31.1 %     ( 32 %)     ParsSPR(Tau,V)
-            38.5 %     ( 38 %)     ParsTBR(Tau,V)
-            43.3 %     ( 25 %)     Multiplier(V)
-            40.7 %     ( 42 %)     Nodeslider(V)
-            14.9 %     ( 17 %)     TLMultiplier(V)
+            32.0 %     ( 32 %)     Dirichlet(Revmat)
+            58.9 %     ( 58 %)     Slider(Revmat)
+            11.4 %     ( 10 %)     Dirichlet(Pi)
+            21.2 %     ( 21 %)     Slider(Pi)
+            62.1 %     ( 64 %)     Multiplier(Alpha)
+            78.2 %     ( 80 %)     Slider(Pinvar)
+            21.2 %     ( 21 %)     ExtSPR(Tau,V)
+            17.6 %     ( 17 %)     ExtTBR(Tau,V)
+            30.3 %     ( 28 %)     NNI(Tau,V)
+            31.2 %     ( 30 %)     ParsSPR(Tau,V)
+            39.7 %     ( 38 %)     ParsTBR(Tau,V)
+            65.0 %     ( 57 %)     Multiplier(V)
+            41.4 %     ( 43 %)     Nodeslider(V)
+            13.3 %     ( 15 %)     TLMultiplier(V)
 
       Acceptance rates for the moves in the "cold" chain of run 2:
          With prob.   (last 1000)   chain accepted proposals by move
-            34.9 %     ( 36 %)     Dirichlet(Revmat)
-            56.9 %     ( 59 %)     Slider(Revmat)
-            11.7 %     ( 11 %)     Dirichlet(Pi)
-            22.9 %     ( 24 %)     Slider(Pi)
-            61.3 %     ( 61 %)     Multiplier(Alpha)
-            77.8 %     ( 76 %)     Slider(Pinvar)
-            21.3 %     ( 22 %)     ExtSPR(Tau,V)
-            16.7 %     ( 16 %)     ExtTBR(Tau,V)
-            29.7 %     ( 33 %)     NNI(Tau,V)
-            31.2 %     ( 34 %)     ParsSPR(Tau,V)
-            39.2 %     ( 39 %)     ParsTBR(Tau,V)
-            43.3 %     ( 23 %)     Multiplier(V)
-            40.8 %     ( 40 %)     Nodeslider(V)
-            14.9 %     ( 18 %)     TLMultiplier(V)
+            34.7 %     ( 35 %)     Dirichlet(Revmat)
+            57.6 %     ( 58 %)     Slider(Revmat)
+            13.3 %     ( 14 %)     Dirichlet(Pi)
+            23.1 %     ( 22 %)     Slider(Pi)
+            62.7 %     ( 62 %)     Multiplier(Alpha)
+            79.3 %     ( 84 %)     Slider(Pinvar)
+            21.5 %     ( 22 %)     ExtSPR(Tau,V)
+            16.6 %     ( 16 %)     ExtTBR(Tau,V)
+            28.0 %     ( 27 %)     NNI(Tau,V)
+            31.9 %     ( 31 %)     ParsSPR(Tau,V)
+            39.8 %     ( 39 %)     ParsTBR(Tau,V)
+            64.7 %     ( 58 %)     Multiplier(V)
+            40.9 %     ( 41 %)     Nodeslider(V)
+            13.2 %     ( 13 %)     TLMultiplier(V)
 
       Chain swap information for run 1:
 
                   1      2      3      4 
            ------------------------------
-         1 |          0.52   0.22   0.08 
-         2 |  93452          0.55   0.25 
-         3 |  92885  93203          0.58 
-         4 |  93539  93646  93275        
+         1 |          0.52   0.22   0.07 
+         2 |  24157          0.54   0.23 
+         3 |  23880  24221          0.56 
+         4 |  24330  24162  24250        
 
       Chain swap information for run 2:
 
                   1      2      3      4 
            ------------------------------
-         1 |          0.50   0.20   0.07 
-         2 |  93083          0.55   0.24 
-         3 |  92948  93540          0.57 
-         4 |  93771  93337  93321        
+         1 |          0.51   0.20   0.07 
+         2 |  24235          0.54   0.24 
+         3 |  24392  24120          0.56 
+         4 |  24169  23900  24184        
 
       Upper diagonal: Proportion of successful state exchanges between chains
       Lower diagonal: Number of attempted state exchanges between chains
@@ -706,26 +420,27 @@
       Overlay plot for both runs:
       (1 = Run number 1; 2 = Run number 2; * = Both runs)
 
-      +------------------------------------------------------------+ -6506.51
-      |                    2               2                       |
-      | 2     2        2             2    2         2    2         |
-      |  2 1                    1   2      1               1     2 |
-      |                        1 21   1        2    12      2      |
-      |          2 1  21 2*    2   1 1   2              1   1 2    |
-      |    2     1  21  2   2          21 1 1 1112 * 1  2  2       |
-      |*  2 1     2        1  1   221   2    2  21    2  1     2  2|
-      |     2     1  2  11    2  1           1        12           |
-      | 11   2 1   21 1     11         1    2 2   *            1* 1|
-      |   1    2                                          2  11    |
-      |      1  *            2                                   1 |
-      |       1                 2                         1  2     |
-      |                                  1             1           |
-      |                                                            |
-      |                               2                            |
-      +------+-----+-----+-----+-----+-----+-----+-----+-----+-----+ -6521.73
+      +------------------------------------------------------------+ -6504.73
+      |          1  1                                 11           |
+      |                    2    2     2                 1          |
+      |                        1          1 1                      |
+      | 1   11  2             1      2     2             2         |
+      |    1      2                          1       2     11     1|
+      |  1           1       1             1  1    1 1   12  1     |
+      |2                         2           2   1           2     |
+      |   1     12 2     1*       12*            2    2   1   2    |
+      |1  2   1             1    1   11     2   2 122          * 1 |
+      | 2      1      1    1  22        *1              2  2    22 |
+      |            1              2    * 2      1                  |
+      |                      2  1         2   2        2      1 1  |
+      |  2  22    1    1 2  2      1           2    1       2     2|
+      |       22    2  22                         2                |
+      |    2         22 1                      1                   |
+      +------+-----+-----+-----+-----+-----+-----+-----+-----+-----+ -6520.44
       ^                                                            ^
-      140000                                                       560000
+      36200                                                        145000
 
+      Overwriting file "segment3_PA.lstat"
 
       Estimated marginal likelihoods for runs sampled in files
          "segment3_PA.run1.p" and "segment3_PA.run2.p":
@@ -735,36 +450,37 @@
 
       Run   Arithmetic mean   Harmonic mean
       --------------------------------------
-        1      -6499.04         -6530.04
-        2      -6498.03         -6541.28
+        1      -6496.46         -6532.13
+        2      -6497.34         -6534.30
       --------------------------------------
-      TOTAL    -6498.41         -6540.59
+      TOTAL    -6496.80         -6533.72
       --------------------------------------
 
 
       Model parameter summaries over the runs sampled in files
          "segment3_PA.run1.p" and "segment3_PA.run2.p":
-         Summaries are based on a total of 842 samples from 2 runs.
-         Each run produced 561 samples of which 421 samples were included.
+         Summaries are based on a total of 1090 samples from 2 runs.
+         Each run produced 726 samples of which 545 samples were included.
          Parameter summaries saved to file "segment3_PA.pstat".
+      Overwriting file "segment3_PA.pstat"
 
                                             95% HPD Interval
                                           --------------------
       Parameter      Mean      Variance     Lower       Upper       Median    min ESS*  avg ESS    PSRF+ 
       --------------------------------------------------------------------------------------------------
-      TL          0.226008    0.000170    0.201985    0.252744    0.225836    299.30    360.15    0.999
-      r(A<->C)    0.049785    0.000099    0.032493    0.070320    0.048930    372.45    377.09    1.001
-      r(A<->G)    0.426267    0.000703    0.374099    0.474627    0.425259    203.04    271.81    1.001
-      r(A<->T)    0.033108    0.000050    0.020505    0.047762    0.032505    260.07    317.91    0.999
-      r(C<->G)    0.011278    0.000032    0.001727    0.022166    0.010225    299.72    327.27    1.000
-      r(C<->T)    0.444346    0.000762    0.388352    0.494711    0.444361    165.95    252.02    1.000
-      r(G<->T)    0.035217    0.000073    0.020435    0.051764    0.034027    357.85    389.42    0.999
-      pi(A)       0.346276    0.000082    0.329229    0.363150    0.346289    287.92    340.02    1.000
-      pi(C)       0.184739    0.000064    0.168563    0.199977    0.184541    391.04    406.02    0.999
-      pi(G)       0.226471    0.000069    0.211513    0.243959    0.226473    360.49    390.74    0.999
-      pi(T)       0.242514    0.000069    0.225567    0.259432    0.242449    326.39    373.69    1.001
-      alpha       0.818101    0.710535    0.101234    2.494299    0.498109     53.99    124.69    1.004
-      pinvar      0.340804    0.037601    0.000365    0.624672    0.346116     48.28     79.67    1.000
+      TL          0.224898    0.000155    0.199817    0.247630    0.224673    372.18    403.31    1.001
+      r(A<->C)    0.050643    0.000105    0.032837    0.070058    0.049595    242.12    244.27    1.000
+      r(A<->G)    0.422639    0.000739    0.374049    0.477548    0.422075    187.85    205.26    0.999
+      r(A<->T)    0.032370    0.000053    0.016846    0.044937    0.031715    146.16    166.09    0.999
+      r(C<->G)    0.010975    0.000032    0.001697    0.022453    0.009825    188.47    207.13    1.009
+      r(C<->T)    0.449120    0.000858    0.394108    0.504962    0.448734    195.25    196.81    0.999
+      r(G<->T)    0.034252    0.000073    0.018059    0.049900    0.033897    187.65    221.31    1.002
+      pi(A)       0.346200    0.000099    0.327242    0.365449    0.346924    159.37    193.16    1.001
+      pi(C)       0.184672    0.000054    0.170410    0.198062    0.184707    109.65    183.48    1.000
+      pi(G)       0.226797    0.000063    0.210790    0.241783    0.226997    200.01    242.77    1.001
+      pi(T)       0.242331    0.000078    0.226489    0.259681    0.242906    186.48    189.20    1.000
+      alpha       0.792534    0.639817    0.075761    2.510737    0.500591     23.66     55.54    0.999
+      pinvar      0.345757    0.036101    0.000442    0.628027    0.358851     14.95     41.46    0.999
       --------------------------------------------------------------------------------------------------
       * Convergence diagnostic (ESS = Estimated Sample Size); min and avg values
         correspond to minimal and average ESS among runs. 
@@ -779,7 +495,7 @@
    Using relative burnin ('relburnin=yes'), discarding the first 25 % of sampled trees
    Writing statistics to files segment3_PA.<parts|tstat|vstat|trprobs|con>
    Examining first file ...
-   Found one tree block in file "segment3_PA.run1.t" with 561 trees in last block
+   Found one tree block in file "segment3_PA.run1.t" with 726 trees in last block
    Expecting the same number of trees in the last tree block of all files
 
    Tree reading status:
@@ -788,8 +504,13 @@
    v-------v-------v-------v-------v-------v-------v-------v-------v-------v-------v
    *********************************************************************************
 
-   Read a total of 1122 trees in 2 files (sampling 842 of them)
-      (Each file contained 561 trees of which 421 were sampled)
+   Read a total of 1452 trees in 2 files (sampling 1090 of them)
+      (Each file contained 726 trees of which 545 were sampled)
+   Overwriting file "segment3_PA.parts"
+   Overwriting file "segment3_PA.tstat"
+   Overwriting file "segment3_PA.vstat"
+   Overwriting file "segment3_PA.con.tre"
+   Overwriting file "segment3_PA.trprobs"
                                                                                    
    General explanation:                                                          
                                                                                    
@@ -944,101 +665,103 @@
     50 -- .................................................*..
     51 -- ..................................................*.
     52 -- ...................................................*
-    53 -- ....*..............*................................
-    54 -- ......*********.............*.....*.............*..*
-    55 -- ....................*.................*..*..........
-    56 -- .......................................**........*..
-    57 -- .*****.........***********...**.**...**..****.*.....
-    58 -- ......*****.**..............*...................*..*
-    59 -- .......................................*.........*..
-    60 -- .*****.........***********...**.**....*..***..*.....
-    61 -- ................*........*..........................
-    62 -- ..****.........*********.*...**.**....*..*....*.....
-    63 -- ...***..........**.*.....*...**..*............*.....
-    64 -- ...***..........*..*.....*...**..*............*.....
-    65 -- ..****..........****.***.*...**.**............*.....
-    66 -- ......*********.............*..*..*.*..**....*..****
-    67 -- ....*...........*..*.....*...**.....................
-    68 -- ...***..........****.**..*...**.**............*.....
-    69 -- ......*********.............*..*..*.*..**.......****
-    70 -- ...*.*...........................*............*.....
-    71 -- .*......................*.................**........
+    53 -- ...*.............................*..................
+    54 -- ......*********.............*..*..*.*..**.......****
+    55 -- ......*********.............*.....*.............*..*
+    56 -- ....*...........*..*.....*...**.....................
+    57 -- ......*****.**..............*...................*..*
+    58 -- ......*.***.................*.......................
+    59 -- .....................................*......*.......
+    60 -- ......*********.............*..*..*.*..**....*..****
+    61 -- ...***..........****.**..*...**.**............*.....
+    62 -- ..........................**........................
+    63 -- .......*....*.......................................
+    64 -- ....................*.................*..*..........
+    65 -- ...***..........**.*.....*...**..*............*.....
+    66 -- .*......................*.................**........
+    67 -- ....*..............*................................
+    68 -- .*****.........***********...**.**...**..****.*.....
+    69 -- .*****.........***********...**.**....*..***..*.....
+    70 -- ..****..........****.***.*...**.**............*.....
+    71 -- ................*........*..........................
     72 -- ....*..............*.........*......................
-    73 -- .....................................*......*.......
-    74 -- .......*....*.......................................
-    75 -- ..........................**........................
-    76 -- ......*.***.................*...................*...
-    77 -- ..........*.................*.......................
-    78 -- ......*.***.................*.......................
-    79 -- ...*.............................*..................
+    73 -- ...*.*...........................*............*.....
+    74 -- .......................................**........*..
+    75 -- ......*.***.................*...................*...
+    76 -- ..........*.................*.......................
+    77 -- .......................................*.........*..
+    78 -- ...***..........*..*.....*...**..*............*.....
+    79 -- ..****.........*********.*...**.**....*..*....*.....
     80 -- ......................................*..*..........
-    81 -- ......*********.............*..*..*....**.......**.*
-    82 -- ......*...*.................*.......................
+    81 -- ......*...*.................*.......................
+    82 -- ......*********.............*..*..*....**.......**.*
     83 -- ...............*....*.................*..*..........
-    84 -- ......*********.............*..*..*.*..**.......**.*
-    85 -- .*.........................................*........
-    86 -- ...........*......................*.................
-    87 -- .......*....*......................................*
-    88 -- ....*..............*.........**.....................
-    89 -- ..........................**.......*................
-    90 -- ...*.............................*............*.....
-    91 -- ...............................*.......**........*..
-    92 -- ......*.***..*..............*...................*...
-    93 -- ...***..........****.***.*...**.**............*.....
-    94 -- ..****..........****.**..*...**.**............*.....
-    95 -- ......*..**.................*.......................
-    96 -- ......*.***..*..............*...................*..*
-    97 -- .....*........................................*.....
-    98 -- .*......................*..................*........
-    99 -- ........**..........................................
-   100 -- ......*********.............*..*..*.............*..*
-   101 -- ..*....................*............................
-   102 -- ...*.*...........................*..................
-   103 -- .**********************************.****************
-   104 -- ........................*.................*.........
-   105 -- ......*.*.*.................*.......................
+    84 -- .*.........................................*........
+    85 -- ......*********.............*..*..*.*..**.......**.*
+    86 -- .......*....*......................................*
+    87 -- ...........*......................*.................
+    88 -- ..........................**.......*................
+    89 -- ....*..............*.........**.....................
+    90 -- .....*........................................*.....
+    91 -- ......*.***..*..............*...................*...
+    92 -- ...***..........****.***.*...**.**............*.....
+    93 -- ...*.............................*............*.....
+    94 -- ......*.*.*.................*.......................
+    95 -- ..****..........****.**..*...**.**............*.....
+    96 -- ........................*.................*.........
+    97 -- ......*********.............*..*..*.............*..*
+    98 -- ......*..**.................*.......................
+    99 -- .*........................................**........
+   100 -- ..*....................*............................
+   101 -- ......*********.............*.....*....**.......**.*
+   102 -- ......*.***..*..............*...................*..*
+   103 -- ........**..........................................
+   104 -- ...............................*.......**........*..
+   105 -- ...*.*...........................*..................
    106 -- ................*........*....*.....................
-   107 -- .*........................................**........
-   108 -- ......*********.............*.....*....**.......**.*
-   109 -- ......*****.***.............*...................*..*
-   110 -- ...........*..*...................*.................
-   111 -- ......********..............*.....*.............*..*
-   112 -- ....*...........*..*.....*...*......................
-   113 -- .....................*..........*...................
+   107 -- .*......................*..................*........
+   108 -- ...........*..*...................*.................
+   109 -- ....*...........*..*.....*...*......................
+   110 -- .**********************************.****************
+   111 -- ......*****.***.............*...................*..*
+   112 -- ......********..............*.....*.............*..*
+   113 -- .......*....**.....................................*
    114 -- ......*****.*...............*...................*..*
-   115 -- .......*....**.....................................*
-   116 -- .*****.........***********...**.**...**..****.**....
+   115 -- .*****.........***********...**.**...**..****.**....
+   116 -- .....................*..........*...................
    117 -- ......*********.............*..*..*.*..**....*.*****
-   118 -- ...***..........**.*.**..*...**.**............*.....
-   119 -- .*************************..*******.***********.****
-   120 -- ..................*..**.........*...................
-   121 -- ..................*...*.............................
-   122 -- ...***..........**.*..*..*...**..*............*.....
-   123 -- .*************************..*******.****************
-   124 -- ..................*.............*...................
-   125 -- ...***..........****.*...*...**.**............*.....
-   126 -- ......*********...........***..*..***..**....*.*****
-   127 -- ....................................*.............*.
-   128 -- ...***..........**.*.....*...**.**............*.....
-   129 -- ...***..........****.....*...**..*............*.....
-   130 -- .**********************************************.****
-   131 -- ..................*..*..............................
-   132 -- ...***..........**.*.*...*...**..*............*.....
+   118 -- .*************************..*******.***********.****
+   119 -- ...***..........**.*.**..*...**.**............*.....
+   120 -- .**********************************************.****
+   121 -- ...***..........**.*.*...*...**..*............*.....
+   122 -- .*************************..*******.****************
+   123 -- ...***..........****.....*...**..*............*.....
+   124 -- ...***..........**.*..*..*...**..*............*.....
+   125 -- ......................*.........*...................
+   126 -- .*****.........*************.**.**.*.**..****.**....
+   127 -- ..................*..*..............................
+   128 -- ..................*.............*...................
+   129 -- ..................*...*.............................
+   130 -- ...***..........**.*.....*...**.**............*.....
+   131 -- ..................*..**.........*...................
+   132 -- ...***..........****.*...*...**.**............*.....
    133 -- ...***..........****..*..*...**.**............*.....
-   134 -- ......................*.........*...................
-   135 -- ......*********...........***..*..*.*..**....*..****
-   136 -- ...***..........****.**..*...**..*............*.....
-   137 -- .....................**.............................
-   138 -- ......*.***.................*...................*..*
-   139 -- .*****.........*************.**.**.*.**..****.**....
-   140 -- .*****.........*************.**.**.*.**..****.*.....
-   141 -- ......*********...........***..*..***..**....*..****
-   142 -- .............*.....................................*
-   143 -- ......*****.***.............*.....*.............*..*
-   144 -- ......*****.**..............*.....*.............*..*
-   145 -- ...***..........**.*.*...*...**.**............*.....
-   146 -- ......********..............*...................*..*
-   147 -- ...........*..*.....................................
+   134 -- ...***..........****.**..*...**..*............*.....
+   135 -- .....................**.............................
+   136 -- .*****.........*************.**.**.*.**..****.*.....
+   137 -- ....................................*.............*.
+   138 -- .............*.....................................*
+   139 -- ......*********...........***..*..*.*..**....*..****
+   140 -- ......*********...........***..*..***..**....*.*****
+   141 -- ......*.***.................*...................*..*
+   142 -- ......********..............*...................*..*
+   143 -- ...........*..*.....................................
+   144 -- ......*********...........***..*..***..**....*..****
+   145 -- ..........................**.......*...........*....
+   146 -- .*****.........*************.**.**...**..****.*.....
+   147 -- ......*****.**..............*.....*.............*..*
+   148 -- ......*****.***.............*.....*.............*..*
+   149 -- .....................**.........*...................
    -----------------------------------------------------------
 
    Summary statistics for informative taxon bipartitions
@@ -1046,101 +769,103 @@
 
     ID   #obs    Probab.     Sd(s)+      Min(s)      Max(s)   Nruns 
    -----------------------------------------------------------------
-    53   842    1.000000    0.000000    1.000000    1.000000    2
-    54   842    1.000000    0.000000    1.000000    1.000000    2
-    55   842    1.000000    0.000000    1.000000    1.000000    2
-    56   842    1.000000    0.000000    1.000000    1.000000    2
-    57   842    1.000000    0.000000    1.000000    1.000000    2
-    58   842    1.000000    0.000000    1.000000    1.000000    2
-    59   842    1.000000    0.000000    1.000000    1.000000    2
-    60   842    1.000000    0.000000    1.000000    1.000000    2
-    61   842    1.000000    0.000000    1.000000    1.000000    2
-    62   842    1.000000    0.000000    1.000000    1.000000    2
-    63   842    1.000000    0.000000    1.000000    1.000000    2
-    64   842    1.000000    0.000000    1.000000    1.000000    2
-    65   842    1.000000    0.000000    1.000000    1.000000    2
-    66   842    1.000000    0.000000    1.000000    1.000000    2
-    67   842    1.000000    0.000000    1.000000    1.000000    2
-    68   842    1.000000    0.000000    1.000000    1.000000    2
-    69   842    1.000000    0.000000    1.000000    1.000000    2
-    70   842    1.000000    0.000000    1.000000    1.000000    2
-    71   842    1.000000    0.000000    1.000000    1.000000    2
-    72   842    1.000000    0.000000    1.000000    1.000000    2
-    73   842    1.000000    0.000000    1.000000    1.000000    2
-    74   842    1.000000    0.000000    1.000000    1.000000    2
-    75   842    1.000000    0.000000    1.000000    1.000000    2
-    76   842    1.000000    0.000000    1.000000    1.000000    2
-    77   842    1.000000    0.000000    1.000000    1.000000    2
-    78   842    1.000000    0.000000    1.000000    1.000000    2
-    79   841    0.998812    0.001680    0.997625    1.000000    2
-    80   827    0.982185    0.005039    0.978622    0.985748    2
-    81   767    0.910926    0.011757    0.902613    0.919240    2
-    82   764    0.907363    0.003359    0.904988    0.909739    2
-    83   737    0.875297    0.001680    0.874109    0.876485    2
-    84   714    0.847981    0.020155    0.833729    0.862233    2
-    85   710    0.843230    0.000000    0.843230    0.843230    2
-    86   543    0.644893    0.015116    0.634204    0.655582    2
-    87   505    0.599762    0.025194    0.581948    0.617577    2
-    88   382    0.453682    0.023514    0.437055    0.470309    2
-    89   365    0.433492    0.005039    0.429929    0.437055    2
-    90   302    0.358670    0.006718    0.353919    0.363420    2
-    91   295    0.350356    0.021835    0.334917    0.365796    2
-    92   294    0.349169    0.003359    0.346793    0.351544    2
-    93   292    0.346793    0.010078    0.339667    0.353919    2
-    94   284    0.337292    0.023514    0.320665    0.353919    2
-    95   281    0.333729    0.008398    0.327791    0.339667    2
-    96   280    0.332542    0.036951    0.306413    0.358670    2
-    97   278    0.330166    0.003359    0.327791    0.332542    2
-    98   272    0.323040    0.013437    0.313539    0.332542    2
-    99   270    0.320665    0.003359    0.318290    0.323040    2
-   100   268    0.318290    0.036951    0.292162    0.344418    2
-   101   266    0.315914    0.013437    0.306413    0.325416    2
-   102   261    0.309976    0.011757    0.301663    0.318290    2
-   103   260    0.308789    0.013437    0.299287    0.318290    2
-   104   260    0.308789    0.010078    0.301663    0.315914    2
-   105   259    0.307601    0.011757    0.299287    0.315914    2
-   106   250    0.296912    0.043669    0.266033    0.327791    2
-   107   247    0.293349    0.011757    0.285036    0.301663    2
-   108   243    0.288599    0.015116    0.277910    0.299287    2
-   109   235    0.279097    0.045349    0.247031    0.311164    2
-   110   229    0.271971    0.001680    0.270784    0.273159    2
-   111   216    0.256532    0.010078    0.249406    0.263658    2
-   112   210    0.249406    0.020155    0.235154    0.263658    2
-   113   190    0.225653    0.006718    0.220903    0.230404    2
-   114   180    0.213777    0.020155    0.199525    0.228029    2
-   115   175    0.207838    0.031912    0.185273    0.230404    2
-   116   161    0.191211    0.005039    0.187648    0.194774    2
-   117   151    0.179335    0.008398    0.173397    0.185273    2
-   118   137    0.162708    0.021835    0.147268    0.178147    2
-   119   135    0.160333    0.011757    0.152019    0.168646    2
-   120   132    0.156770    0.020155    0.142518    0.171021    2
-   121   129    0.153207    0.008398    0.147268    0.159145    2
-   122   128    0.152019    0.006718    0.147268    0.156770    2
-   123   126    0.149644    0.003359    0.147268    0.152019    2
-   124   123    0.146081    0.001680    0.144893    0.147268    2
-   125   122    0.144893    0.003359    0.142518    0.147268    2
-   126   118    0.140143    0.016796    0.128266    0.152019    2
-   127   113    0.134204    0.021835    0.118765    0.149644    2
-   128   112    0.133017    0.000000    0.133017    0.133017    2
-   129   112    0.133017    0.010078    0.125891    0.140143    2
-   130   112    0.133017    0.000000    0.133017    0.133017    2
-   131   109    0.129454    0.005039    0.125891    0.133017    2
-   132   109    0.129454    0.011757    0.121140    0.137767    2
-   133   108    0.128266    0.020155    0.114014    0.142518    2
-   134   107    0.127078    0.008398    0.121140    0.133017    2
-   135   105    0.124703    0.011757    0.116390    0.133017    2
-   136   104    0.123515    0.020155    0.109264    0.137767    2
-   137   100    0.118765    0.016796    0.106888    0.130641    2
-   138    99    0.117577    0.011757    0.109264    0.125891    2
-   139    99    0.117577    0.011757    0.109264    0.125891    2
-   140    99    0.117577    0.008398    0.111639    0.123515    2
-   141    90    0.106888    0.006718    0.102138    0.111639    2
-   142    89    0.105701    0.018475    0.092637    0.118765    2
-   143    88    0.104513    0.016796    0.092637    0.116390    2
-   144    86    0.102138    0.033592    0.078385    0.125891    2
-   145    85    0.100950    0.008398    0.095012    0.106888    2
-   146    76    0.090261    0.023514    0.073634    0.106888    2
-   147    71    0.084323    0.028553    0.064133    0.104513    2
+    53  1090    1.000000    0.000000    1.000000    1.000000    2
+    54  1090    1.000000    0.000000    1.000000    1.000000    2
+    55  1090    1.000000    0.000000    1.000000    1.000000    2
+    56  1090    1.000000    0.000000    1.000000    1.000000    2
+    57  1090    1.000000    0.000000    1.000000    1.000000    2
+    58  1090    1.000000    0.000000    1.000000    1.000000    2
+    59  1090    1.000000    0.000000    1.000000    1.000000    2
+    60  1090    1.000000    0.000000    1.000000    1.000000    2
+    61  1090    1.000000    0.000000    1.000000    1.000000    2
+    62  1090    1.000000    0.000000    1.000000    1.000000    2
+    63  1090    1.000000    0.000000    1.000000    1.000000    2
+    64  1090    1.000000    0.000000    1.000000    1.000000    2
+    65  1090    1.000000    0.000000    1.000000    1.000000    2
+    66  1090    1.000000    0.000000    1.000000    1.000000    2
+    67  1090    1.000000    0.000000    1.000000    1.000000    2
+    68  1090    1.000000    0.000000    1.000000    1.000000    2
+    69  1090    1.000000    0.000000    1.000000    1.000000    2
+    70  1090    1.000000    0.000000    1.000000    1.000000    2
+    71  1090    1.000000    0.000000    1.000000    1.000000    2
+    72  1090    1.000000    0.000000    1.000000    1.000000    2
+    73  1090    1.000000    0.000000    1.000000    1.000000    2
+    74  1090    1.000000    0.000000    1.000000    1.000000    2
+    75  1090    1.000000    0.000000    1.000000    1.000000    2
+    76  1090    1.000000    0.000000    1.000000    1.000000    2
+    77  1090    1.000000    0.000000    1.000000    1.000000    2
+    78  1090    1.000000    0.000000    1.000000    1.000000    2
+    79  1090    1.000000    0.000000    1.000000    1.000000    2
+    80  1081    0.991743    0.001297    0.990826    0.992661    2
+    81   999    0.916514    0.003892    0.913761    0.919266    2
+    82   946    0.867890    0.020759    0.853211    0.882569    2
+    83   941    0.863303    0.011677    0.855046    0.871560    2
+    84   935    0.857798    0.027246    0.838532    0.877064    2
+    85   934    0.856881    0.044113    0.825688    0.888073    2
+    86   677    0.621101    0.016867    0.609174    0.633028    2
+    87   662    0.607339    0.015569    0.596330    0.618349    2
+    88   498    0.456881    0.031139    0.434862    0.478899    2
+    89   468    0.429358    0.010380    0.422018    0.436697    2
+    90   395    0.362385    0.011677    0.354128    0.370642    2
+    91   387    0.355046    0.003892    0.352294    0.357798    2
+    92   384    0.352294    0.036328    0.326606    0.377982    2
+    93   369    0.338532    0.003892    0.335780    0.341284    2
+    94   365    0.334862    0.014272    0.324771    0.344954    2
+    95   362    0.332110    0.033734    0.308257    0.355963    2
+    96   358    0.328440    0.007785    0.322936    0.333945    2
+    97   349    0.320183    0.006487    0.315596    0.324771    2
+    98   345    0.316514    0.014272    0.306422    0.326606    2
+    99   345    0.316514    0.009082    0.310092    0.322936    2
+   100   344    0.315596    0.002595    0.313761    0.317431    2
+   101   343    0.314679    0.011677    0.306422    0.322936    2
+   102   343    0.314679    0.016867    0.302752    0.326606    2
+   103   336    0.308257    0.010380    0.300917    0.315596    2
+   104   334    0.306422    0.025949    0.288073    0.324771    2
+   105   326    0.299083    0.015569    0.288073    0.310092    2
+   106   326    0.299083    0.012974    0.289908    0.308257    2
+   107   318    0.291743    0.012974    0.282569    0.300917    2
+   108   300    0.275229    0.012974    0.266055    0.284404    2
+   109   296    0.271560    0.002595    0.269725    0.273394    2
+   110   294    0.269725    0.031139    0.247706    0.291743    2
+   111   289    0.265138    0.003892    0.262385    0.267890    2
+   112   288    0.264220    0.010380    0.256881    0.271560    2
+   113   234    0.214679    0.010380    0.207339    0.222018    2
+   114   232    0.212844    0.018164    0.200000    0.225688    2
+   115   201    0.184404    0.027246    0.165138    0.203670    2
+   116   194    0.177982    0.007785    0.172477    0.183486    2
+   117   191    0.175229    0.009082    0.168807    0.181651    2
+   118   188    0.172477    0.012974    0.163303    0.181651    2
+   119   187    0.171560    0.016867    0.159633    0.183486    2
+   120   183    0.167890    0.027246    0.148624    0.187156    2
+   121   177    0.162385    0.019462    0.148624    0.176147    2
+   122   177    0.162385    0.011677    0.154128    0.170642    2
+   123   157    0.144037    0.006487    0.139450    0.148624    2
+   124   155    0.142202    0.009082    0.135780    0.148624    2
+   125   155    0.142202    0.006487    0.137615    0.146789    2
+   126   153    0.140367    0.009082    0.133945    0.146789    2
+   127   151    0.138532    0.014272    0.128440    0.148624    2
+   128   150    0.137615    0.002595    0.135780    0.139450    2
+   129   150    0.137615    0.010380    0.130275    0.144954    2
+   130   146    0.133945    0.023354    0.117431    0.150459    2
+   131   146    0.133945    0.000000    0.133945    0.133945    2
+   132   146    0.133945    0.012974    0.124771    0.143119    2
+   133   144    0.132110    0.015569    0.121101    0.143119    2
+   134   144    0.132110    0.012974    0.122936    0.141284    2
+   135   144    0.132110    0.018164    0.119266    0.144954    2
+   136   139    0.127523    0.001297    0.126606    0.128440    2
+   137   132    0.121101    0.049303    0.086239    0.155963    2
+   138   127    0.116514    0.006487    0.111927    0.121101    2
+   139   125    0.114679    0.001297    0.113761    0.115596    2
+   140   124    0.113761    0.010380    0.106422    0.121101    2
+   141   118    0.108257    0.010380    0.100917    0.115596    2
+   142   116    0.106422    0.010380    0.099083    0.113761    2
+   143   113    0.103670    0.001297    0.102752    0.104587    2
+   144   112    0.102752    0.007785    0.097248    0.108257    2
+   145   111    0.101835    0.016867    0.089908    0.113761    2
+   146   109    0.100000    0.014272    0.089908    0.110092    2
+   147   109    0.100000    0.006487    0.095413    0.104587    2
+   148   108    0.099083    0.007785    0.093578    0.104587    2
+   149   108    0.099083    0.002595    0.097248    0.100917    2
    -----------------------------------------------------------------
    + Convergence diagnostic (standard deviation of split frequencies)
      should approach 0.0 as runs converge.
@@ -1153,153 +878,155 @@
                                           --------------------
    Parameter       Mean       Variance     Lower       Upper       Median     PSRF+  Nruns
    ---------------------------------------------------------------------------------------
-   length[1]      0.004497    0.000002    0.001964    0.006897    0.004383    1.004    2
-   length[2]      0.002318    0.000001    0.000675    0.004247    0.002174    1.006    2
-   length[3]      0.000349    0.000000    0.000000    0.001018    0.000245    1.004    2
-   length[4]      0.001906    0.000001    0.000539    0.003601    0.001783    0.999    2
-   length[5]      0.000961    0.000000    0.000010    0.002213    0.000841    0.999    2
-   length[6]      0.001928    0.000001    0.000485    0.003459    0.001802    0.999    2
-   length[7]      0.003381    0.000001    0.001108    0.005572    0.003223    1.000    2
-   length[8]      0.001167    0.000000    0.000091    0.002464    0.001041    0.999    2
-   length[9]      0.002640    0.000001    0.000879    0.004645    0.002575    0.999    2
-   length[10]     0.001125    0.000000    0.000098    0.002309    0.000992    0.999    2
-   length[11]     0.000379    0.000000    0.000000    0.001160    0.000268    0.999    2
-   length[12]     0.007847    0.000003    0.004857    0.011525    0.007615    0.999    2
-   length[13]     0.002647    0.000001    0.000810    0.004591    0.002510    0.999    2
-   length[14]     0.000389    0.000000    0.000000    0.001258    0.000261    0.999    2
-   length[15]     0.005617    0.000002    0.002977    0.008782    0.005543    0.999    2
-   length[16]     0.002363    0.000001    0.000679    0.004195    0.002261    1.000    2
-   length[17]     0.002332    0.000001    0.000690    0.004453    0.002187    0.999    2
-   length[18]     0.001493    0.000001    0.000254    0.003013    0.001369    1.005    2
-   length[19]     0.002216    0.000001    0.000812    0.004012    0.002134    1.006    2
-   length[20]     0.005453    0.000002    0.002755    0.008260    0.005305    1.000    2
-   length[21]     0.001098    0.000000    0.000089    0.002309    0.000998    0.999    2
-   length[22]     0.001430    0.000001    0.000250    0.002830    0.001322    1.000    2
-   length[23]     0.001128    0.000000    0.000103    0.002369    0.001008    1.003    2
-   length[24]     0.002605    0.000001    0.000776    0.004562    0.002467    1.000    2
-   length[25]     0.001480    0.000001    0.000189    0.002879    0.001345    0.999    2
-   length[26]     0.002279    0.000001    0.000691    0.004078    0.002145    1.000    2
-   length[27]     0.001503    0.000001    0.000362    0.003020    0.001401    1.001    2
-   length[28]     0.002270    0.000001    0.000671    0.004211    0.002125    1.000    2
-   length[29]     0.001880    0.000001    0.000517    0.003484    0.001738    0.999    2
-   length[30]     0.001281    0.000000    0.000167    0.002754    0.001151    0.999    2
-   length[31]     0.002408    0.000001    0.000841    0.004282    0.002267    0.999    2
-   length[32]     0.002674    0.000001    0.000899    0.004606    0.002570    1.000    2
-   length[33]     0.002640    0.000001    0.000940    0.004574    0.002482    1.006    2
-   length[34]     0.002298    0.000001    0.000741    0.004140    0.002175    1.002    2
-   length[35]     0.002840    0.000001    0.000859    0.004971    0.002680    0.999    2
-   length[36]     0.007050    0.000003    0.003776    0.009955    0.007016    0.999    2
-   length[37]     0.001455    0.000001    0.000258    0.002941    0.001319    0.999    2
-   length[38]     0.005365    0.000002    0.002715    0.008439    0.005257    1.000    2
-   length[39]     0.004289    0.000001    0.002036    0.006561    0.004177    1.000    2
-   length[40]     0.000853    0.000000    0.000045    0.001949    0.000741    0.999    2
-   length[41]     0.005613    0.000002    0.002611    0.008428    0.005432    0.999    2
-   length[42]     0.000749    0.000000    0.000026    0.001741    0.000639    1.005    2
-   length[43]     0.000359    0.000000    0.000001    0.001101    0.000253    0.999    2
-   length[44]     0.002293    0.000001    0.000554    0.004294    0.002093    0.999    2
-   length[45]     0.003853    0.000001    0.001407    0.006031    0.003780    1.000    2
-   length[46]     0.002150    0.000001    0.000647    0.004175    0.002047    0.999    2
-   length[47]     0.000708    0.000000    0.000050    0.001732    0.000581    0.999    2
-   length[48]     0.002675    0.000001    0.000952    0.004842    0.002520    1.003    2
-   length[49]     0.004995    0.000002    0.002158    0.007402    0.004840    0.999    2
-   length[50]     0.003320    0.000001    0.001305    0.005370    0.003163    1.005    2
-   length[51]     0.006808    0.000003    0.003880    0.009747    0.006702    1.005    2
-   length[52]     0.000937    0.000000    0.000041    0.002242    0.000780    1.001    2
-   length[53]     0.002672    0.000001    0.000964    0.004746    0.002575    0.999    2
-   length[54]     0.002309    0.000001    0.000820    0.004390    0.002136    1.004    2
-   length[55]     0.003034    0.000001    0.001170    0.005473    0.002844    1.000    2
-   length[56]     0.002579    0.000001    0.000921    0.004517    0.002478    0.999    2
-   length[57]     0.004244    0.000002    0.001989    0.006665    0.004175    0.999    2
-   length[58]     0.002523    0.000001    0.000759    0.004463    0.002464    0.999    2
-   length[59]     0.002672    0.000001    0.000708    0.004655    0.002528    1.000    2
-   length[60]     0.001482    0.000001    0.000192    0.002979    0.001351    0.999    2
-   length[61]     0.002640    0.000001    0.000950    0.004780    0.002521    0.999    2
-   length[62]     0.002270    0.000001    0.000674    0.004173    0.002119    0.999    2
-   length[63]     0.004147    0.000002    0.001749    0.006599    0.003991    1.000    2
-   length[64]     0.002200    0.000001    0.000686    0.004331    0.002071    1.003    2
-   length[65]     0.001554    0.000001    0.000340    0.003025    0.001421    0.999    2
-   length[66]     0.003815    0.000001    0.001716    0.006171    0.003711    1.000    2
-   length[67]     0.003752    0.000002    0.001622    0.006173    0.003670    0.999    2
-   length[68]     0.003058    0.000001    0.001142    0.005067    0.002949    1.001    2
-   length[69]     0.002892    0.000001    0.001030    0.005147    0.002751    0.999    2
-   length[70]     0.004329    0.000002    0.002093    0.006919    0.004188    0.999    2
-   length[71]     0.001932    0.000001    0.000558    0.003841    0.001803    0.999    2
-   length[72]     0.007893    0.000003    0.005069    0.011539    0.007723    1.002    2
-   length[73]     0.002608    0.000001    0.000703    0.004426    0.002539    1.001    2
-   length[74]     0.002664    0.000001    0.001004    0.005038    0.002473    0.999    2
-   length[75]     0.003547    0.000001    0.001736    0.006138    0.003416    0.999    2
-   length[76]     0.003861    0.000002    0.001719    0.006213    0.003694    0.999    2
-   length[77]     0.001545    0.000001    0.000286    0.003183    0.001392    0.999    2
-   length[78]     0.002708    0.000001    0.000711    0.004709    0.002596    0.999    2
-   length[79]     0.001062    0.000000    0.000090    0.002219    0.000946    1.001    2
-   length[80]     0.000719    0.000000    0.000023    0.001711    0.000606    0.999    2
-   length[81]     0.000788    0.000000    0.000002    0.001826    0.000651    0.999    2
-   length[82]     0.000807    0.000000    0.000027    0.001887    0.000687    0.999    2
-   length[83]     0.000760    0.000000    0.000004    0.001771    0.000646    1.000    2
-   length[84]     0.001080    0.000000    0.000087    0.002340    0.000961    0.999    2
-   length[85]     0.000737    0.000000    0.000016    0.001771    0.000634    1.000    2
-   length[86]     0.000671    0.000000    0.000004    0.001677    0.000530    1.011    2
-   length[87]     0.000807    0.000000    0.000007    0.001819    0.000669    0.998    2
-   length[88]     0.000514    0.000000    0.000006    0.001469    0.000359    1.000    2
-   length[89]     0.000699    0.000000    0.000003    0.001788    0.000579    0.999    2
-   length[90]     0.000399    0.000000    0.000001    0.001332    0.000274    0.997    2
-   length[91]     0.000369    0.000000    0.000000    0.000956    0.000285    0.997    2
-   length[92]     0.000476    0.000000    0.000001    0.001287    0.000350    0.997    2
-   length[93]     0.000402    0.000000    0.000000    0.001131    0.000272    0.998    2
-   length[94]     0.000362    0.000000    0.000002    0.001195    0.000232    1.006    2
-   length[95]     0.000365    0.000000    0.000001    0.001104    0.000262    1.001    2
-   length[96]     0.000746    0.000000    0.000081    0.001699    0.000652    1.008    2
-   length[97]     0.000430    0.000000    0.000001    0.001456    0.000267    0.998    2
-   length[98]     0.000422    0.000000    0.000001    0.001251    0.000287    0.997    2
-   length[99]     0.000377    0.000000    0.000001    0.001204    0.000245    0.999    2
-   length[100]    0.000416    0.000000    0.000001    0.001380    0.000285    0.996    2
-   length[101]    0.000371    0.000000    0.000001    0.001096    0.000270    0.996    2
-   length[102]    0.000384    0.000000    0.000000    0.001213    0.000256    1.003    2
-   length[103]    0.000675    0.000000    0.000006    0.001654    0.000564    0.997    2
-   length[104]    0.000349    0.000000    0.000001    0.001000    0.000246    1.000    2
-   length[105]    0.000392    0.000000    0.000000    0.001264    0.000261    1.015    2
-   length[106]    0.000416    0.000000    0.000005    0.001373    0.000284    0.997    2
-   length[107]    0.000350    0.000000    0.000000    0.001122    0.000236    0.999    2
-   length[108]    0.000414    0.000000    0.000001    0.001274    0.000288    0.996    2
-   length[109]    0.000408    0.000000    0.000002    0.001090    0.000291    0.998    2
-   length[110]    0.000382    0.000000    0.000000    0.001230    0.000284    0.996    2
-   length[111]    0.000420    0.000000    0.000001    0.001227    0.000287    1.001    2
-   length[112]    0.000388    0.000000    0.000000    0.001215    0.000250    0.995    2
-   length[113]    0.000511    0.000000    0.000000    0.001578    0.000375    0.996    2
-   length[114]    0.000441    0.000000    0.000001    0.001324    0.000334    0.998    2
-   length[115]    0.000383    0.000000    0.000002    0.001128    0.000270    0.996    2
-   length[116]    0.000349    0.000000    0.000001    0.001089    0.000232    1.014    2
-   length[117]    0.000328    0.000000    0.000001    0.000854    0.000247    0.993    2
-   length[118]    0.000355    0.000000    0.000005    0.000849    0.000280    1.016    2
-   length[119]    0.000394    0.000000    0.000002    0.001103    0.000300    1.001    2
-   length[120]    0.000394    0.000000    0.000001    0.000981    0.000304    0.995    2
-   length[121]    0.000342    0.000000    0.000002    0.001058    0.000231    1.006    2
-   length[122]    0.000296    0.000000    0.000004    0.000916    0.000218    0.993    2
-   length[123]    0.000379    0.000000    0.000003    0.001104    0.000255    0.993    2
-   length[124]    0.000377    0.000000    0.000001    0.001158    0.000233    1.012    2
-   length[125]    0.000441    0.000000    0.000002    0.001625    0.000252    0.992    2
-   length[126]    0.000354    0.000000    0.000005    0.001031    0.000273    1.011    2
-   length[127]    0.000740    0.000000    0.000033    0.001606    0.000642    0.995    2
-   length[128]    0.000355    0.000000    0.000004    0.001043    0.000236    0.999    2
-   length[129]    0.000366    0.000000    0.000000    0.001206    0.000252    0.993    2
-   length[130]    0.000443    0.000000    0.000002    0.001335    0.000310    0.991    2
-   length[131]    0.000325    0.000000    0.000005    0.001230    0.000210    1.018    2
-   length[132]    0.000421    0.000000    0.000001    0.001176    0.000338    0.991    2
-   length[133]    0.000392    0.000000    0.000000    0.001370    0.000246    1.034    2
-   length[134]    0.000398    0.000000    0.000003    0.001159    0.000233    1.028    2
-   length[135]    0.000437    0.000000    0.000000    0.001169    0.000310    1.005    2
-   length[136]    0.000354    0.000000    0.000001    0.001155    0.000224    0.995    2
-   length[137]    0.000333    0.000000    0.000000    0.000921    0.000244    0.990    2
-   length[138]    0.000354    0.000000    0.000004    0.000968    0.000235    1.014    2
-   length[139]    0.000377    0.000000    0.000003    0.001166    0.000251    1.008    2
-   length[140]    0.000369    0.000000    0.000008    0.000993    0.000287    0.992    2
-   length[141]    0.000413    0.000000    0.000001    0.001181    0.000305    1.038    2
-   length[142]    0.000373    0.000000    0.000001    0.001101    0.000240    0.999    2
-   length[143]    0.000396    0.000000    0.000001    0.001204    0.000265    0.995    2
-   length[144]    0.000359    0.000000    0.000006    0.001383    0.000207    0.988    2
-   length[145]    0.000352    0.000000    0.000001    0.001010    0.000243    0.993    2
-   length[146]    0.000475    0.000000    0.000002    0.001170    0.000340    0.995    2
-   length[147]    0.000396    0.000000    0.000006    0.000940    0.000285    1.027    2
+   length[1]      0.004445    0.000002    0.002127    0.007305    0.004354    1.001    2
+   length[2]      0.002309    0.000001    0.000644    0.004058    0.002124    1.003    2
+   length[3]      0.000354    0.000000    0.000000    0.000936    0.000269    0.999    2
+   length[4]      0.001908    0.000001    0.000293    0.003802    0.001761    1.001    2
+   length[5]      0.000987    0.000000    0.000024    0.002182    0.000871    0.999    2
+   length[6]      0.001955    0.000001    0.000543    0.003758    0.001808    1.001    2
+   length[7]      0.003341    0.000001    0.001594    0.005695    0.003245    1.000    2
+   length[8]      0.001090    0.000000    0.000056    0.002304    0.000951    1.005    2
+   length[9]      0.002598    0.000001    0.000893    0.004713    0.002462    1.000    2
+   length[10]     0.001109    0.000000    0.000106    0.002410    0.001000    1.003    2
+   length[11]     0.000410    0.000000    0.000001    0.001253    0.000271    1.003    2
+   length[12]     0.007765    0.000003    0.004775    0.011432    0.007559    0.999    2
+   length[13]     0.002686    0.000001    0.000846    0.004725    0.002548    1.007    2
+   length[14]     0.000404    0.000000    0.000000    0.001176    0.000290    1.000    2
+   length[15]     0.005695    0.000002    0.002892    0.008357    0.005640    0.999    2
+   length[16]     0.002322    0.000001    0.000771    0.004178    0.002246    1.001    2
+   length[17]     0.002419    0.000001    0.000739    0.004386    0.002274    0.999    2
+   length[18]     0.001500    0.000001    0.000162    0.003060    0.001361    1.002    2
+   length[19]     0.002245    0.000001    0.000632    0.004001    0.002176    1.013    2
+   length[20]     0.005446    0.000002    0.002755    0.008381    0.005262    0.999    2
+   length[21]     0.001155    0.000000    0.000141    0.002436    0.001049    1.003    2
+   length[22]     0.001510    0.000001    0.000274    0.003039    0.001389    1.001    2
+   length[23]     0.001116    0.000000    0.000158    0.002404    0.000986    0.999    2
+   length[24]     0.002586    0.000001    0.000933    0.004319    0.002485    1.002    2
+   length[25]     0.001443    0.000000    0.000305    0.002726    0.001313    1.001    2
+   length[26]     0.002306    0.000001    0.000674    0.004180    0.002163    1.000    2
+   length[27]     0.001473    0.000001    0.000315    0.002827    0.001381    1.000    2
+   length[28]     0.002221    0.000001    0.000846    0.003989    0.002128    1.003    2
+   length[29]     0.001873    0.000001    0.000533    0.003366    0.001765    0.999    2
+   length[30]     0.001322    0.000000    0.000139    0.002731    0.001199    0.999    2
+   length[31]     0.002194    0.000001    0.000615    0.004052    0.002053    1.010    2
+   length[32]     0.002684    0.000001    0.000874    0.004943    0.002494    0.999    2
+   length[33]     0.002622    0.000001    0.000969    0.004621    0.002479    0.999    2
+   length[34]     0.002290    0.000001    0.000720    0.003830    0.002189    1.008    2
+   length[35]     0.002859    0.000001    0.000934    0.004915    0.002700    1.001    2
+   length[36]     0.007049    0.000003    0.004292    0.010440    0.006947    0.999    2
+   length[37]     0.001453    0.000001    0.000210    0.002845    0.001293    1.004    2
+   length[38]     0.005266    0.000002    0.002689    0.007905    0.005126    1.000    2
+   length[39]     0.004192    0.000002    0.001629    0.006458    0.004073    0.999    2
+   length[40]     0.000872    0.000000    0.000036    0.001880    0.000759    1.015    2
+   length[41]     0.005525    0.000003    0.002468    0.008724    0.005485    0.999    2
+   length[42]     0.000757    0.000000    0.000027    0.001829    0.000641    1.008    2
+   length[43]     0.000352    0.000000    0.000000    0.001202    0.000202    1.019    2
+   length[44]     0.002260    0.000001    0.000529    0.003964    0.002137    0.999    2
+   length[45]     0.003801    0.000002    0.001404    0.006350    0.003664    1.011    2
+   length[46]     0.002198    0.000001    0.000669    0.004006    0.002093    0.999    2
+   length[47]     0.000786    0.000000    0.000023    0.001904    0.000655    0.999    2
+   length[48]     0.002612    0.000001    0.000786    0.004543    0.002491    0.999    2
+   length[49]     0.005009    0.000002    0.002230    0.008032    0.004885    1.000    2
+   length[50]     0.003216    0.000001    0.001011    0.005442    0.003043    1.003    2
+   length[51]     0.006738    0.000003    0.003853    0.010045    0.006627    1.002    2
+   length[52]     0.000874    0.000000    0.000019    0.002124    0.000749    1.010    2
+   length[53]     0.001088    0.000000    0.000159    0.002301    0.000988    1.005    2
+   length[54]     0.002970    0.000001    0.001040    0.005190    0.002809    1.003    2
+   length[55]     0.002228    0.000001    0.000788    0.004035    0.002064    0.999    2
+   length[56]     0.003835    0.000002    0.001684    0.006418    0.003655    1.000    2
+   length[57]     0.002473    0.000001    0.000710    0.004307    0.002363    1.009    2
+   length[58]     0.002606    0.000001    0.000907    0.004809    0.002394    0.999    2
+   length[59]     0.002623    0.000001    0.001003    0.004893    0.002482    0.999    2
+   length[60]     0.003894    0.000002    0.001445    0.006460    0.003697    0.999    2
+   length[61]     0.003060    0.000001    0.001085    0.005330    0.002880    1.000    2
+   length[62]     0.003560    0.000001    0.001664    0.006008    0.003427    1.001    2
+   length[63]     0.002720    0.000001    0.000935    0.004601    0.002578    1.006    2
+   length[64]     0.003068    0.000001    0.001238    0.005421    0.002933    0.999    2
+   length[65]     0.004190    0.000002    0.002043    0.007003    0.004033    1.001    2
+   length[66]     0.001884    0.000001    0.000373    0.003529    0.001708    1.004    2
+   length[67]     0.002676    0.000001    0.001034    0.004922    0.002517    0.999    2
+   length[68]     0.004081    0.000002    0.001722    0.006530    0.003981    0.999    2
+   length[69]     0.001492    0.000001    0.000241    0.002962    0.001379    1.015    2
+   length[70]     0.001532    0.000001    0.000228    0.003032    0.001380    0.999    2
+   length[71]     0.002603    0.000001    0.000872    0.004464    0.002470    1.001    2
+   length[72]     0.007920    0.000004    0.004257    0.011482    0.007733    0.999    2
+   length[73]     0.004217    0.000002    0.001817    0.006612    0.004075    1.000    2
+   length[74]     0.002453    0.000001    0.000533    0.004181    0.002328    0.999    2
+   length[75]     0.003805    0.000002    0.001712    0.006553    0.003632    1.000    2
+   length[76]     0.001533    0.000001    0.000229    0.003025    0.001411    1.000    2
+   length[77]     0.002656    0.000001    0.000773    0.004704    0.002575    0.999    2
+   length[78]     0.002211    0.000001    0.000742    0.004210    0.002112    1.000    2
+   length[79]     0.002254    0.000001    0.000688    0.004030    0.002115    1.002    2
+   length[80]     0.000756    0.000000    0.000024    0.001778    0.000638    1.006    2
+   length[81]     0.000809    0.000000    0.000003    0.001907    0.000689    1.002    2
+   length[82]     0.000780    0.000000    0.000011    0.001936    0.000654    0.999    2
+   length[83]     0.000719    0.000000    0.000016    0.001614    0.000626    1.000    2
+   length[84]     0.000759    0.000000    0.000009    0.001787    0.000641    1.000    2
+   length[85]     0.001127    0.000000    0.000142    0.002451    0.000998    1.010    2
+   length[86]     0.000699    0.000000    0.000004    0.001663    0.000573    0.999    2
+   length[87]     0.000691    0.000000    0.000002    0.001734    0.000557    0.999    2
+   length[88]     0.000707    0.000000    0.000013    0.001670    0.000595    0.998    2
+   length[89]     0.000472    0.000000    0.000000    0.001435    0.000346    0.999    2
+   length[90]     0.000379    0.000000    0.000004    0.001070    0.000270    0.997    2
+   length[91]     0.000417    0.000000    0.000000    0.001287    0.000268    1.000    2
+   length[92]     0.000336    0.000000    0.000000    0.001119    0.000230    0.999    2
+   length[93]     0.000374    0.000000    0.000001    0.001130    0.000283    0.997    2
+   length[94]     0.000431    0.000000    0.000001    0.001226    0.000335    1.015    2
+   length[95]     0.000378    0.000000    0.000001    0.001165    0.000284    0.998    2
+   length[96]     0.000410    0.000000    0.000000    0.001181    0.000309    0.997    2
+   length[97]     0.000361    0.000000    0.000002    0.001054    0.000249    1.001    2
+   length[98]     0.000431    0.000000    0.000002    0.001283    0.000316    1.012    2
+   length[99]     0.000406    0.000000    0.000000    0.001306    0.000260    1.001    2
+   length[100]    0.000328    0.000000    0.000000    0.000867    0.000231    1.009    2
+   length[101]    0.000418    0.000000    0.000000    0.001248    0.000295    0.999    2
+   length[102]    0.000679    0.000000    0.000004    0.001584    0.000575    1.005    2
+   length[103]    0.000440    0.000000    0.000001    0.001190    0.000355    0.997    2
+   length[104]    0.000361    0.000000    0.000000    0.001148    0.000240    0.999    2
+   length[105]    0.000419    0.000000    0.000001    0.001225    0.000283    1.000    2
+   length[106]    0.000405    0.000000    0.000004    0.001117    0.000311    0.997    2
+   length[107]    0.000420    0.000000    0.000000    0.001258    0.000314    0.998    2
+   length[108]    0.000398    0.000000    0.000001    0.001157    0.000295    0.998    2
+   length[109]    0.000344    0.000000    0.000001    0.001073    0.000250    1.006    2
+   length[110]    0.000693    0.000000    0.000010    0.001858    0.000519    0.998    2
+   length[111]    0.000459    0.000000    0.000001    0.001236    0.000336    1.005    2
+   length[112]    0.000407    0.000000    0.000006    0.001147    0.000269    0.997    2
+   length[113]    0.000358    0.000000    0.000000    0.001188    0.000247    0.998    2
+   length[114]    0.000353    0.000000    0.000001    0.001105    0.000236    0.996    2
+   length[115]    0.000389    0.000000    0.000005    0.001141    0.000291    1.008    2
+   length[116]    0.000449    0.000000    0.000006    0.001185    0.000291    0.997    2
+   length[117]    0.000398    0.000000    0.000002    0.001075    0.000307    1.002    2
+   length[118]    0.000378    0.000000    0.000001    0.001088    0.000250    0.996    2
+   length[119]    0.000413    0.000000    0.000008    0.001155    0.000322    1.010    2
+   length[120]    0.000409    0.000000    0.000003    0.001211    0.000275    0.995    2
+   length[121]    0.000403    0.000000    0.000008    0.001080    0.000301    0.996    2
+   length[122]    0.000369    0.000000    0.000000    0.001069    0.000291    1.002    2
+   length[123]    0.000418    0.000000    0.000001    0.001175    0.000310    1.017    2
+   length[124]    0.000374    0.000000    0.000003    0.001028    0.000277    0.994    2
+   length[125]    0.000344    0.000000    0.000009    0.000879    0.000261    0.994    2
+   length[126]    0.000336    0.000000    0.000003    0.000986    0.000234    0.994    2
+   length[127]    0.000393    0.000000    0.000004    0.001038    0.000297    0.994    2
+   length[128]    0.000400    0.000000    0.000003    0.001166    0.000292    1.015    2
+   length[129]    0.000352    0.000000    0.000003    0.001123    0.000248    0.995    2
+   length[130]    0.000372    0.000000    0.000002    0.000999    0.000291    0.993    2
+   length[131]    0.000352    0.000000    0.000003    0.000944    0.000274    1.013    2
+   length[132]    0.000431    0.000000    0.000002    0.001212    0.000340    0.998    2
+   length[133]    0.000351    0.000000    0.000001    0.000977    0.000270    0.994    2
+   length[134]    0.000393    0.000000    0.000004    0.001109    0.000269    0.993    2
+   length[135]    0.000399    0.000000    0.000008    0.001149    0.000270    1.000    2
+   length[136]    0.000365    0.000000    0.000011    0.000997    0.000240    0.996    2
+   length[137]    0.000842    0.000000    0.000100    0.002002    0.000745    0.996    2
+   length[138]    0.000364    0.000000    0.000000    0.001012    0.000260    1.025    2
+   length[139]    0.000417    0.000000    0.000004    0.001413    0.000254    0.997    2
+   length[140]    0.000342    0.000000    0.000000    0.001127    0.000219    0.995    2
+   length[141]    0.000308    0.000000    0.000000    0.000861    0.000192    1.001    2
+   length[142]    0.000305    0.000000    0.000006    0.000878    0.000201    0.992    2
+   length[143]    0.000422    0.000000    0.000005    0.001196    0.000319    1.003    2
+   length[144]    0.000391    0.000000    0.000003    0.001107    0.000282    0.997    2
+   length[145]    0.000351    0.000000    0.000010    0.000964    0.000226    0.997    2
+   length[146]    0.000360    0.000000    0.000004    0.001092    0.000271    0.994    2
+   length[147]    0.000342    0.000000    0.000003    0.000995    0.000209    0.993    2
+   length[148]    0.000405    0.000000    0.000007    0.001240    0.000252    1.019    2
+   length[149]    0.000366    0.000000    0.000000    0.001053    0.000270    1.006    2
    ---------------------------------------------------------------------------------------
    + Convergence diagnostic (PSRF = Potential Scale Reduction Factor; Gelman
      and Rubin, 1992) should approach 1.0 as runs converge. NA is reported when
@@ -1308,10 +1035,10 @@
 
 
    Summary statistics for partitions with frequency >= 0.10 in at least one run:
-       Average standard deviation of split frequencies = 0.009989
-       Maximum standard deviation of split frequencies = 0.045349
+       Average standard deviation of split frequencies = 0.009724
+       Maximum standard deviation of split frequencies = 0.049303
        Average PSRF for parameter values (excluding NA and >10.0) = 1.001
-       Maximum PSRF for parameter values = 1.038
+       Maximum PSRF for parameter values = 1.025
 
 
    Clade credibility values:
@@ -1322,8 +1049,52 @@
    |                                                                               
    |---------------------------------------------------------- A_SINGAPORE_S2~ (48)
    |                                                                               
+   |                                                    /----- A_MUWRP_UGANDA~ (27)
+   |-------------------------100------------------------+                          
+   |                                                    \----- A_MUWRP_UGANDA~ (28)
+   |                                                                               
+   |                                              /----------- A_HUMAN_CHL_OP0~ (7)
+   |                                              |                                
+   |                                         /-92-+     /----- A_HUMAN_NEW_YO~ (11)
+   |                                         |    \-100-+                          
+   |                                         |          \----- A_NAGASAKI_OH1~ (29)
+   |                                    /-100+                                     
+   |                                    |    |---------------- A_HUMAN_NEW_YOR~ (9)
+   |                                    |    |                                     
+   |                               /-100+    \---------------- A_HUMAN_NEW_YO~ (10)
+   |                               |    |                                          
+   |                               |    \--------------------- A_UPPSALA_MG25~ (49)
+   |                               |                                               
+   |                               |                    /----- A_HUMAN_CHL_PUC~ (8)
+   |                         /-100-+              /-100-+                          
+   |                         |     |              |     \----- A_HUMAN_NEW_YO~ (13)
+   |                         |     |------62------+                                
+   |                         |     |              \----------- A_USA_PV06128_~ (52)
+   |                         |     |                                               
+   |                         |     \-------------------------- A_IZMIR_7_2020~ (14)
+   |                    /-100+                                                     
+   |                    |    |                          /----- A_HUMAN_NEW_YO~ (12)
+   |                    |    |------------61------------+                          
+   |                    |    |                          \----- A_NICARAGUA_11~ (35)
+   |                    |    |                                                     
+   |                    |    \-------------------------------- A_KENYA_W143_2~ (15)
+   |               /-87-+                                                          
+   |               |    |------------------------------------- A_NEW_YORK_CIT~ (32)
+   |               |    |                                                          
+   |               |    |                               /----- A_SANTIAGO_PUC~ (40)
+   |               |    |                         /-100-+                          
+   |          /-86-+    |                         |     \----- A_USA_PV01188_~ (50)
+   |          |    |    \-----------100-----------+                                
+   |          |    |                              \----------- A_SANTIAGO_PUC~ (41)
+   +    /-100-+    |                                                               
+   |    |     |    \------------------------------------------ A_PORTO_ALEGRE~ (37)
+   |    |     |                                                                    
+   |-100+     \----------------------------------------------- A_USA_PV03117_~ (51)
+   |    |                                                                          
+   |    \----------------------------------------------------- A_SINGAPORE_G2~ (46)
+   |                                                                               
    |                                                    /----- A_BAGE_LACENRS_~ (2)
-   |                                              /--84-+                          
+   |                                              /--86-+                          
    |                                              |     \----- A_SINGAPORE_C2~ (44)
    |                                              |                                
    |          /----------------100----------------+----------- A_MEXICO_VER58~ (25)
@@ -1357,68 +1128,24 @@
    |    |     |    |    |-100+-------------------------------- A_MEXICO_DIF21~ (19)
    |    |     |    |    |    |                                                     
    |    |     \-100+    |    |-------------------------------- A_MEXICO_INDRE~ (22)
-   |-100+          |    |    |                                                     
-   |    |          |    |    |-------------------------------- A_MEXICO_INDRE~ (23)
-   |    |          |    |    |                                                     
-   |    |          |    |    \-------------------------------- A_NEW_YORK_103~ (33)
-   |    |          |    |                                                          
-   |    |          |    \------------------------------------- A_MEXICO_JAL25~ (24)
-   |    |          |                                                               
-   |    |          |                         /---------------- A_KHANHHOA_KH3~ (16)
-   |    |          |                         |                                     
-   +    |          \------------88-----------+    /----------- A_MEXICO_INDRE~ (21)
-   |    |                                    |    |                                
-   |    |                                    \-100+     /----- A_QINGHAI_178_~ (39)
-   |    |                                         \--98-+                          
-   |    |                                               \----- A_SINGAPORE_C2~ (42)
-   |    |                                                                          
-   |    |                                               /----- A_PORTO_ALEGRE~ (38)
-   |    \----------------------100----------------------+                          
-   |                                                    \----- A_SINGAPORE_G2~ (45)
-   |                                                                               
-   |                                                    /----- A_MUWRP_UGANDA~ (27)
-   |-------------------------100------------------------+                          
-   |                                                    \----- A_MUWRP_UGANDA~ (28)
-   |                                                                               
-   |                                              /----------- A_HUMAN_CHL_OP0~ (7)
-   |                                              |                                
-   |                                         /-91-+     /----- A_HUMAN_NEW_YO~ (11)
-   |                                         |    \-100-+                          
-   |                                         |          \----- A_NAGASAKI_OH1~ (29)
-   |                                    /-100+                                     
-   |                                    |    |---------------- A_HUMAN_NEW_YOR~ (9)
-   |                                    |    |                                     
-   |                               /-100+    \---------------- A_HUMAN_NEW_YO~ (10)
-   |                               |    |                                          
-   |                               |    \--------------------- A_UPPSALA_MG25~ (49)
-   |                               |                                               
-   |                               |                    /----- A_HUMAN_CHL_PUC~ (8)
-   |                         /-100-+              /-100-+                          
-   |                         |     |              |     \----- A_HUMAN_NEW_YO~ (13)
-   |                         |     |------60------+                                
-   |                         |     |              \----------- A_USA_PV06128_~ (52)
-   |                         |     |                                               
-   |                         |     \-------------------------- A_IZMIR_7_2020~ (14)
-   |                    /-100+                                                     
-   |                    |    |                          /----- A_HUMAN_NEW_YO~ (12)
-   |                    |    |------------64------------+                          
-   |                    |    |                          \----- A_NICARAGUA_11~ (35)
-   |                    |    |                                                     
-   |                    |    \-------------------------------- A_KENYA_W143_2~ (15)
-   |               /-91-+                                                          
-   |               |    |------------------------------------- A_NEW_YORK_CIT~ (32)
-   |               |    |                                                          
-   |               |    |                               /----- A_SANTIAGO_PUC~ (40)
-   |               |    |                         /-100-+                          
-   |          /-85-+    |                         |     \----- A_USA_PV01188_~ (50)
-   |          |    |    \-----------100-----------+                                
-   |          |    |                              \----------- A_SANTIAGO_PUC~ (41)
-   |    /-100-+    |                                                               
-   |    |     |    \------------------------------------------ A_PORTO_ALEGRE~ (37)
-   |    |     |                                                                    
-   \-100+     \----------------------------------------------- A_USA_PV03117_~ (51)
+   \-100+          |    |    |                                                     
+        |          |    |    |-------------------------------- A_MEXICO_INDRE~ (23)
+        |          |    |    |                                                     
+        |          |    |    \-------------------------------- A_NEW_YORK_103~ (33)
+        |          |    |                                                          
+        |          |    \------------------------------------- A_MEXICO_JAL25~ (24)
+        |          |                                                               
+        |          |                         /---------------- A_KHANHHOA_KH3~ (16)
+        |          |                         |                                     
+        |          \------------86-----------+    /----------- A_MEXICO_INDRE~ (21)
+        |                                    |    |                                
+        |                                    \-100+     /----- A_QINGHAI_178_~ (39)
+        |                                         \--99-+                          
+        |                                               \----- A_SINGAPORE_C2~ (42)
         |                                                                          
-        \----------------------------------------------------- A_SINGAPORE_G2~ (46)
+        |                                               /----- A_PORTO_ALEGRE~ (38)
+        \----------------------100----------------------+                          
+                                                        \----- A_SINGAPORE_G2~ (45)
                                                                                    
 
    Phylogram (based on average branch lengths):
@@ -1429,69 +1156,15 @@
    |                                                                               
    |---- A_SINGAPORE_S2~ (48)
    |                                                                               
-   |           /---- A_BAGE_LACENRS_~ (2)
-   |          /+                                                                   
-   |          |\---- A_SINGAPORE_C2~ (44)
-   |          |                                                                    
-   |        /-+-- A_MEXICO_VER58~ (25)
-   |        | |                                                                    
-   |        | \- A_SINGAPORE_C2~ (43)
-   |        |                                                                      
-   |        |    / A_BRISBANE_E1_2~ (3)
-   |        |    |                                                                 
-   |        |    |                     /--- A_CALIFORNIA_NH~ (4)
-   |        |    |                    /+                                           
-   |        |    |                    |\--- A_NEW_YORK_392~ (34)
-   |        |    |                    |                                            
-   |        |    |             /------+-- A_HANOI_HN3069_~ (6)
-   |        |    |             |      |                                            
-   |        |    |             |      \ A_SINGAPORE_NH~ (47)
-   |        |    |             |                                                   
-   |        |    |             |                     /- A_GEORGIA_NHRC0~ (5)
-   |     /--+    |             |                 /---+                             
-   |     |  |    |          /--+                 |   \-------- A_MEXICO_DIF26~ (20)
-   |     |  |    |          |  |     /-----------+                                 
-   |     |  |    |          |  |     |           \-- A_NETHERLANDS_~ (30)
-   |     |  |    |          |  |     |                                             
-   |     |  |  /-+          |  |     |   /--- A_MALAYSIA_181~ (17)
-   |     |  |  | |    /-----+  \-----+---+                                         
-   |     |  |  | |    |     |        |   \--- A_MISSOURI_NHR~ (26)
-   |     |  |  | |    |     |        |                                             
-   |     |  |  | |    |     |        \--- A_NETHERLANDS_~ (31)
-   |     |  |  | |    |     |                                                      
-   |     |  |  | |    |     \-- A_MALAYSIA_236~ (18)
-   |     |  |  | |    |                                                            
-   |     |  |  | |----+--- A_MEXICO_DIF21~ (19)
-   |     |  |  | |    |                                                            
-   |     |  \--+ |    |-- A_MEXICO_INDRE~ (22)
-   |-----+     | |    |                                                            
-   |     |     | |    |- A_MEXICO_INDRE~ (23)
-   |     |     | |    |                                                            
-   |     |     | |    \---- A_NEW_YORK_103~ (33)
-   |     |     | |                                                                 
-   |     |     | \---- A_MEXICO_JAL25~ (24)
-   |     |     |                                                                   
-   |     |     |/--- A_KHANHHOA_KH3~ (16)
-   |     |     ||                                                                  
-   +     |     \+   /-- A_MEXICO_INDRE~ (21)
-   |     |      |   |                                                              
-   |     |      \---+/------- A_QINGHAI_178_~ (39)
-   |     |          \+                                                             
-   |     |           \- A_SINGAPORE_C2~ (42)
-   |     |                                                                         
-   |     |   /--------- A_PORTO_ALEGRE~ (38)
-   |     \---+                                                                     
-   |         \------ A_SINGAPORE_G2~ (45)
-   |                                                                               
-   |    /-- A_MUWRP_UGANDA~ (27)
+   |    /--- A_MUWRP_UGANDA~ (27)
    |----+                                                                          
    |    \---- A_MUWRP_UGANDA~ (28)
    |                                                                               
-   |                              /----- A_HUMAN_CHL_OP0~ (7)
-   |                              |                                                
-   |                            /-+ / A_HUMAN_NEW_YO~ (11)
-   |                            | \-+                                              
-   |                            |   \-- A_NAGASAKI_OH1~ (29)
+   |                             /----- A_HUMAN_CHL_OP0~ (7)
+   |                             |                                                 
+   |                            /+ /- A_HUMAN_NEW_YO~ (11)
+   |                            |\-+                                               
+   |                            |  \--- A_NAGASAKI_OH1~ (29)
    |                        /---+                                                  
    |                        |   |---- A_HUMAN_NEW_YOR~ (9)
    |                        |   |                                                  
@@ -1501,7 +1174,7 @@
    |                   |                                                           
    |                   |    /- A_HUMAN_CHL_PUC~ (8)
    |               /---+/---+                                                      
-   |               |   ||   \--- A_HUMAN_NEW_YO~ (13)
+   |               |   ||   \---- A_HUMAN_NEW_YO~ (13)
    |               |   |+                                                          
    |               |   |\- A_USA_PV06128_~ (52)
    |               |   |                                                           
@@ -1511,31 +1184,85 @@
    |            |  |+                                                              
    |            |  |\---- A_NICARAGUA_11~ (35)
    |            |  |                                                               
-   |            |  \-------- A_KENYA_W143_2~ (15)
+   |            |  \--------- A_KENYA_W143_2~ (15)
    |           /+                                                                  
    |           ||---- A_NEW_YORK_CIT~ (32)
    |           ||                                                                  
-   |           ||      /- A_SANTIAGO_PUC~ (40)
+   |           ||      /-- A_SANTIAGO_PUC~ (40)
    |           ||  /---+                                                           
    |         /-+|  |   \----- A_USA_PV01188_~ (50)
    |         | |\--+                                                               
    |         | |   \--------- A_SANTIAGO_PUC~ (41)
-   |     /---+ |                                                                   
+   +     /---+ |                                                                   
    |     |   | \-- A_PORTO_ALEGRE~ (37)
    |     |   |                                                                     
-   \-----+   \---------- A_USA_PV03117_~ (51)
+   |-----+   \----------- A_USA_PV03117_~ (51)
+   |     |                                                                         
+   |     \--- A_SINGAPORE_G2~ (46)
+   |                                                                               
+   |           /--- A_BAGE_LACENRS_~ (2)
+   |          /+                                                                   
+   |          |\--- A_SINGAPORE_C2~ (44)
+   |          |                                                                    
+   |       /--+-- A_MEXICO_VER58~ (25)
+   |       |  |                                                                    
+   |       |  \ A_SINGAPORE_C2~ (43)
+   |       |                                                                       
+   |       |     / A_BRISBANE_E1_2~ (3)
+   |       |     |                                                                 
+   |       |     |                     /--- A_CALIFORNIA_NH~ (4)
+   |       |     |                   /-+                                           
+   |       |     |                   | \--- A_NEW_YORK_392~ (34)
+   |       |     |                   |                                             
+   |       |     |             /-----+--- A_HANOI_HN3069_~ (6)
+   |       |     |             |     |                                             
+   |       |     |             |     \- A_SINGAPORE_NH~ (47)
+   |       |     |             |                                                   
+   |       |     |             |                     /- A_GEORGIA_NHRC0~ (5)
+   |     /-+     |             |                 /---+                             
+   |     | |     |          /--+                 |   \-------- A_MEXICO_DIF26~ (20)
+   |     | |     |          |  |     /-----------+                                 
+   |     | |     |          |  |     |           \-- A_NETHERLANDS_~ (30)
+   |     | |     |          |  |     |                                             
+   |     | |   /-+          |  |     |   /--- A_MALAYSIA_181~ (17)
+   |     | |   | |   /------+  \-----+---+                                         
+   |     | |   | |   |      |        |   \--- A_MISSOURI_NHR~ (26)
+   |     | |   | |   |      |        |                                             
+   |     | |   | |   |      |        \--- A_NETHERLANDS_~ (31)
+   |     | |   | |   |      |                                                      
+   |     | |   | |   |      \-- A_MALAYSIA_236~ (18)
+   |     | |   | |   |                                                             
+   |     | |   | |---+---- A_MEXICO_DIF21~ (19)
+   |     | |   | |   |                                                             
+   |     | \---+ |   |--- A_MEXICO_INDRE~ (22)
+   \-----+     | |   |                                                             
+         |     | |   |-- A_MEXICO_INDRE~ (23)
+         |     | |   |                                                             
+         |     | |   \---- A_NEW_YORK_103~ (33)
+         |     | |                                                                 
+         |     | \---- A_MEXICO_JAL25~ (24)
+         |     |                                                                   
+         |     |/--- A_KHANHHOA_KH3~ (16)
+         |     ||                                                                  
+         |     \+   /-- A_MEXICO_INDRE~ (21)
+         |      |   |                                                              
+         |      \---+/------- A_QINGHAI_178_~ (39)
+         |          \+                                                             
+         |           \- A_SINGAPORE_C2~ (42)
          |                                                                         
-         \--- A_SINGAPORE_G2~ (46)
+         |   /-------- A_PORTO_ALEGRE~ (38)
+         \---+                                                                     
+             \------ A_SINGAPORE_G2~ (45)
                                                                                    
    |--------------| 0.010 expected changes per site
 
    Calculating tree probabilities...
 
-   Credible sets of trees (842 trees sampled):
-      50 % credible set contains 421 trees
-      90 % credible set contains 758 trees
-      95 % credible set contains 800 trees
-      99 % credible set contains 834 trees
+   Credible sets of trees (1090 trees sampled):
+      50 % credible set contains 546 trees
+      90 % credible set contains 982 trees
+      95 % credible set contains 1036 trees
+      99 % credible set contains 1080 trees
 
    Exiting mrbayes block
    Reached end of file
