@@ -251,7 +251,7 @@ f4 <- function() {
                        labels = c("positively selected",
                                   "Koel-7 antigenic position"),
                        name = NULL) +
-    annotate("text", x = 45, y = 0.898, label = "HA1",
+    annotate("text", x = 300, y = 0.898, label = "HA1",
              size = 3, colour = "grey45") +
     annotate("text", x = (HA1_END_ORF + ncod) / 2, y = 0.898, label = "HA2",
              size = 3, colour = "grey45") +
@@ -289,7 +289,7 @@ f5 <- function() {
   rnd$gene <- factor(rnd$gene, levels = ord)
   obs$gene <- factor(obs$gene, levels = ord)
 
-  rnd$what <- "dates shuffled (20 replicates)"
+  lab_rnd <- sprintf("dates shuffled (%d of %d replicates)", nrow(rnd), nrow(rnd) + n_drop); rnd$what <- lab_rnd
   obs$what <- "observed"
 
   p <- ggplot() +
@@ -297,8 +297,7 @@ f5 <- function() {
                 width = 0, height = 0.18, size = 0.9, alpha = 0.8) +
     geom_point(data = obs, aes(x = obs_rate, y = gene, colour = what),
                size = 2.8, shape = 18) +
-    scale_colour_manual(values = c("dates shuffled (20 replicates)" = "grey60",
-                                   "observed" = "#D55E00"), name = NULL) +
+    scale_colour_manual(values = setNames(c("grey60", "#D55E00"), c(lab_rnd, "observed")), name = NULL) +
     guides(colour = guide_legend(override.aes = list(
       size = c(1.8, 2.8), shape = c(16, 18)))) +
     scale_x_log10(labels = function(x) format(x, scientific = TRUE)) +
