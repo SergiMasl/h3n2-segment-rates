@@ -1,0 +1,5 @@
+[ID: 5380378890]
+run	arithmetic_mean	harmonic_mean	values_discarded
+1	-7.087829e+03	-7.120170e+03	no
+2	-7.088592e+03	-7.121548e+03	no
+all	-7.088140e+03	-7.121079e+03	no
