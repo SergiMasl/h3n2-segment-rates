@@ -50,3 +50,7 @@ results/mrbayes/*.ckp~
 
 # HyPhy FUBAR caches (regenerable)
 results/hyphy/input/*.cache
+
+# Console logs from background runs
+*.out
+Rplots.pdf
