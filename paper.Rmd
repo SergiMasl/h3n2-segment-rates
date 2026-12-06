@@ -462,32 +462,14 @@ Figure \@ref(fig:fig-rf) shows normalised Robinson-Foulds distance ranging from 
 
 # Discussion
 
-<!-- Points the results support:
-     - HA is the fastest segment and separates from all six internal segments
-       on 95% CI; NA overlaps four of six, so the surface/internal dichotomy
-       explains less than hypothesised
-     - dN/dS splits the genome into two groups with no overlap, and the
-       boundary is not surface/internal: NS1 has the highest dN/dS in the
-       genome and is the only internal segment with positively selected sites
-     - two of HA's ten selected codons are at positions that drive major
-       antigenic change [@koel2013]
-     - the two measures differ in magnitude for a reason: synonymous change
-       dominates whole-segment nucleotide rates and accumulates everywhere,
-       while selection acts on specific residues in specific proteins
+HA was the fastest-evolving segment and separated from all six internal segments on 95% confidence intervals; NA, the other surface glycoprotein, overlapped four of the six, so the surface/internal split explains less of the rate variation than expected. dN/dS split the genome into two non-overlapping groups, but the boundary was not surface/internal: NS, an internal segment, had the highest dN/dS in the genome and was the only internal segment carrying positively selected sites. Two of HA's ten selected codons sit at positions known to drive major antigenic change [@koel2013]. Rate and dN/dS diverge because they measure different things: nucleotide substitution rate is dominated by synonymous change accumulating everywhere, while dN/dS reflects selection on specific residues in specific proteins.
 
-     Limitations to state plainly:
-     - n = 2 surface vs n = 6 internal. The exact Wilcoxon floor at this
-       design is p = 0.0714, so perfect separation cannot reach p < 0.05
-     - BUSTED finds no significant gene-wide episodic selection under either
-       SRV specification after correction for eight tests
-     - reassortment violates the concatenated-tree assumption
-     - passage history is largely unrecorded in GenBank; egg adaptation can
-       create artifactual HA mutations in antigenic sites
-     - MrBayes nuisance parameters did not reach the ESS target
-     - 52 taxa gives wider intervals than a larger panel would -->
+Several limitations qualify these results. With two surface segments and six internal segments, the exact Wilcoxon floor is p = 0.0714, so even perfect separation cannot reach p < 0.05; effect sizes and confidence intervals, not p-values, carry this design. BUSTED found no significant gene-wide episodic selection under either synonymous-rate-variation specification after correction for eight tests. The concatenated tree assumes one shared genome-wide history, which reassortment violates. Passage history is largely unrecorded in GenBank, and egg-adapted isolates can carry artifactual HA mutations at antigenic sites. Some MrBayes nuisance parameters did not reach the ESS target. Fifty-two taxa also give wider confidence intervals than a larger panel would.
 
 # Conclusions
 
-<!-- Your text, plus future directions. -->
+Segment-specific rate heterogeneity in human seasonal H3N2 is real, but it does not cleanly track the surface/internal divide. HA was the fastest-evolving and most strongly selected segment, consistent with its role as the principal target of antibody-mediated immunity, but NS -- an internal, nonstructural segment -- carried the highest dN/dS in the genome, and the two surface glycoproteins did not separate from every internal segment on every measure. Positive selection in HA concentrated in HA1 and overlapped known antigenic sites, while BUSTED found no significant gene-wide episodic selection in any segment, so the adaptive signal detected here is site-specific rather than genome-wide.
+
+A larger and less tightly subsampled panel, passage-history-annotated sequences, and an explicit reassortment-aware phylogenetic model would each relax a limitation of the present design and are natural next steps.
 
 # References
