@@ -267,7 +267,7 @@ if (file.exists(nex) && requireNamespace("ggtree", quietly = TRUE)) {
 }
 ```
 
-Figure \@ref(fig:fig-tree) shows ...
+Figure \@ref(fig:fig-tree) shows a ladder-like, temporally structured HA phylogeny spanning 2000-2025, with no major deviation from a single trunk lineage.
 
 ## Substitution rates by segment
 
@@ -298,7 +298,7 @@ if (!is.null(rates)) {
 }
 ```
 
-Figure \@ref(fig:fig-rates) shows ...
+Figure \@ref(fig:fig-rates) shows HA as the fastest-evolving segment, followed by NA, with the six internal segments clustered at lower rates.
 
 ```{r tab-daterand}
 if (!is.null(drand)) {
@@ -337,7 +337,7 @@ if (!is.null(dr) && !is.null(drand)) {
 }
 ```
 
-Figure \@ref(fig:fig-daterand) shows ...
+Figure \@ref(fig:fig-daterand) shows every segment's observed rate falling well above its date-randomized replicates, confirming a genuine clock signal in all eight segments.
 
 ## Selection
 
@@ -384,7 +384,7 @@ if (!is.null(rates) && !is.null(sel)) {
 }
 ```
 
-Figure \@ref(fig:fig-rate-dnds) shows ...
+Figure \@ref(fig:fig-rate-dnds) shows substitution rate and dN/dS are not aligned: HA pairs a high rate with elevated dN/dS, while NS has the highest dN/dS in the genome despite one of the lowest rates.
 
 ```{r fig-ha-sites, fig.cap="Positively selected codons in HA, numbered in H3 convention. Triangles mark positions among the seven residues near the receptor binding site that drive major antigenic change.", fig.width=6.8, fig.height=3.4}
 if (!is.null(sites) && !is.null(sel)) {
@@ -434,7 +434,7 @@ if (!is.null(sites) && !is.null(sel)) {
 }
 ```
 
-Figure \@ref(fig:fig-ha-sites) shows ...
+Figure \@ref(fig:fig-ha-sites) shows HA's ten positively selected codons concentrated in HA1, two of which coincide with known antigenic positions.
 
 ## Comparison of inference methods
 
@@ -458,7 +458,7 @@ if (!is.null(topo)) {
 }
 ```
 
-Figure \@ref(fig:fig-rf) shows ...
+Figure \@ref(fig:fig-rf) shows normalised Robinson-Foulds distance ranging from 6% in HA to 23% in NS, with no segment showing full agreement between the two inference methods.
 
 # Discussion
 
