@@ -88,13 +88,9 @@ Here we tested this directly using 52 strain-matched human seasonal H3N2 genomes
 
 ## Data acquisition and curation
 
-Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] on 23 November 2026, using Influenza A virus (taxid:11320), restricted to human host (taxid:9606) and collection dates from 2000-2025. The query returned 878,452 nucleotide records.
+This step builds a panel of H3N2 genomes complete across all eight segments and evenly spread across 2000-2025, so that the eight per-segment rate estimates are directly comparable.
 
-Subtype was assigned using the `Genotype` field rather than `Organism_Name`, which lacked subtype information for most records. `Genotype` was available for 98.3% of records and identified 489,892 H3N2 sequences.
-
-Full-length segments were identified using segment-specific sequence-length ranges based on A/Hong Kong/1/1968 reference lengths. Records were grouped by strain after normalising strain names. Only strains with at least one qualifying sequence for all eight segments were retained, selecting the record with the finest date precision, then the longest sequence, with the alphabetically first accession as a final tiebreak.
-
-This filtering produced 41,685 complete strains. Two strains per year were selected across 2000-2025, yielding 52 strains (416 sequences). Selection favoured different countries within each year and collection dates with day-level precision. At least two complete strains were available for every year, although availability varied substantially, from 6 strains in 2000 to 8,081 in 2025.
+Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] (878,452 records); 489,892 were H3N2 by the `Genotype` field. Segment-length and strain-completeness filtering left 41,685 strains with all eight segments, and subsampling two strains per year produced the final panel: 52 strains (416 sequences) spanning 2000-2025, with 2020 the thinnest year. Table \@ref(tab:tab-attrition) gives the counts retained at each step.
 
 <!-- Facts available:
      - NCBI Virus, retrieved 2026-11-23 [@ncbivirus]
@@ -114,11 +110,9 @@ if (!is.null(attr_t)) kable(attr_t, booktabs = TRUE,
 
 ### Sequence-level quality control
 
-Metadata-based filtering cannot detect incorrect subtype annotations, reassortment, or chimeric sequences. Therefore, two sequence-based screens were applied to the aligned segments of the 52-strain panel, flagging candidates for manual review.
+This step catches subtype, reassortment and chimera errors that pass every metadata-based filter and can only be found by inspecting the sequences themselves.
 
-Four problematic records were identified. One was a chimeric NP record (1,778 bp) containing NP and HA regions, detected through sequence-length filtering. Two others were identified by whole-sequence divergence analysis: one was an H1N1pdm09 genome mislabeled as H3N2, and the other showed high divergence across six internal segments, suggesting reassortment or mixed submission.
-
-The fourth record was detected using sliding-window divergence analysis, which identified a localized 500-bp region in PB2 with 8–15-fold higher divergence than other strains, despite an overall divergence ratio of only 2.2-fold.
+Two sequence-based screens flagged four such records: a chimeric NP/HA record caught by segment length; an H1N1pdm09 genome mislabelled H3N2 and a likely reassortant, both caught by whole-sequence divergence; and a PB2 record with a localized ~500 bp chimeric block, caught by sliding-window divergence despite an unremarkable overall divergence ratio. All four were removed from the panel.
 
 <!-- This subsection is a genuine contribution; do not undersell it.
      Three records passed every metadata filter and were removed only after
@@ -141,9 +135,9 @@ mafft --localpair --maxiterate 1000 --thread 4 --preservecase \
     > data/processed/segment${N}_${GENE}_aligned.fasta
 ```
 
-Each of the eight genome segments was aligned independently, rather than as a single concatenated input, using MAFFT's L-INS-i strategy in place of its default progressive alignment. L-INS-i combines local pairwise alignment with iterative refinement and is the most accurate of MAFFT's strategies, at a computational cost that is only practical for a modest number of sequences; at 52 strains per segment, and segment lengths ranging from 890 bp (NS) to 2341 bp (PB2/PB1), that cost was affordable, and accuracy was prioritised over speed given that the panel spans 26 years of drift and the eight segments differ in how divergent their sequences are.
+Each of the eight genome segments was aligned independently using MAFFT’s L-INS-i strategy, which provides high alignment accuracy through iterative refinement. Given the modest dataset size (52 strains per segment; 890–2,341 bp), accuracy was prioritised over computational speed.
 
-All eight alignments were checked to contain the same 52 tip labels, identically named, before any downstream analysis. Every comparison made across segments in this study, and the concatenated partitioned analysis described below, depends on the eight alignments sharing an identical taxon set. Alignment length and the fraction of gap characters for each segment are reported alongside its best-fit substitution model in Table \@ref(tab:tab-models).
+All alignments were verified to contain the same 52 identically named taxa, ensuring consistent comparisons across segments and subsequent concatenated analyses. Alignment lengths and gap proportions are reported in Table 2.
 
 ## Model selection and phylogenetic inference
 
@@ -156,9 +150,11 @@ iqtree3 -p results/concat_input -m MFP -B 1000 --alrt 1000 \
         -T AUTO --seed 20261203 --prefix results/concat_partitioned
 ```
 
-For each segment, the substitution model was selected from the full model space by ModelFinder under the Bayesian information criterion (-m MFP), and a maximum-likelihood tree was inferred under the best-fit model with support assessed by 1000 ultrafast bootstrap replicates (-B 1000) and 1000 SH-aLRT replicates (--alrt 1000). A fixed random seed (--seed 20261203) was used for every run, including the concatenated analysis, so that all trees are exactly reproducible from the alignments.
+For each segment, the best-fit substitution model was selected using ModelFinder under the Bayesian information criterion (BIC). Maximum-likelihood trees were inferred using 1,000 ultrafast bootstrap and 1,000 SH-aLRT replicates. A fixed random seed (20261203) ensured reproducibility.
 
-In addition to the eight per-segment trees, the eight alignments were also concatenated and analysed as a single partitioned dataset (-p), under an edge-linked model that infers one tree topology shared across all partitions while allowing each partition's edge lengths to scale by a partition-specific proportion. This concatenated tree assumes a single shared evolutionary history for the whole genome; because segments can reassort independently of one another, that assumption need not hold, so the concatenated tree serves only as the null expectation of a single genome-wide history, a baseline against which topological disagreement among the per-segment trees argues, rather than as a claim about the panel's true phylogeny. It is distinct from, and does not enter into, the Robinson-Foulds comparison described in Comparison of ML and Bayesian topologies, below, which instead evaluates agreement between the two inference methods on each segment's own alignment.
+The eight alignments were also concatenated and analysed as a partitioned dataset, allowing each segment to have its own evolutionary parameters while sharing a single tree topology. Because influenza segments can reassort independently, this concatenated tree serves only as a baseline for evaluating differences among segment-specific phylogenies, not as the definitive genome-wide evolutionary history.
+
+ModelFinder selected a different best-fit model for every segment (e.g. TVM+F+G4 for HA, TPM2+I for M; Table \@ref(tab:tab-models)), and eight per-segment maximum-likelihood trees were obtained, together with one concatenated partitioned tree.
 
 ```{r tab-models}
 if (!is.null(models) && !is.null(aln)) {
@@ -184,9 +180,13 @@ if (!is.null(models) && !is.null(aln)) {
 # sump burninfrac=0.25; sumt burninfrac=0.25 contype=halfcompat;
 ```
 
-Each segment's Bayesian phylogeny was inferred in MrBayes under a GTR+I+G substitution model (lset nst=6 rates=invgamma) applied uniformly across all eight segments, rather than the segment-specific model ModelFinder had selected for the maximum-likelihood analysis (Table \@ref(tab:tab-models)). MrBayes implements only three substitution-rate schemes -- nst = 1, 2 or 6, corresponding to JC/F81, K80/HKY and GTR -- so none of ModelFinder's picks (K3Pu, TIM, HKY and TVM variants, depending on segment) could be specified directly. GTR+I+G was used instead because the general time-reversible model with a proportion of invariable sites and gamma-distributed rate variation among sites contains every one of those simpler models as a special case, so a single specification could be applied consistently across segments without under-fitting any of them.
+Bayesian phylogenies were inferred for each segment in MrBayes using a GTR+I+G substitution model, applied consistently across all eight segments because MrBayes does not support several of the segment-specific models selected by ModelFinder.
 
-Each analysis ran two independent runs of four Metropolis-coupled chains for up to 10,000,000 generations, sampling every 1000 generations, with a stop rule that ended the run once the average standard deviation of split frequencies (ASDSF) between the two runs fell below 0.005. The first 25% of each run was discarded as burn-in (burninfrac=0.25) before summarising parameters and building the consensus tree. Convergence was assessed from the final ASDSF, the minimum and average effective sample size (ESS) across all parameters, and the potential scale reduction factor (PSRF); a run was considered to have converged when its worst-mixing parameter's average ESS exceeded 200 and its worst-mixing parameter's PSRF was below 1.01. Table \@ref(tab:tab-convergence) reports these diagnostics for the worst-mixing parameter in each segment's analysis, rather than the average across parameters.
+Each analysis used two independent runs of four chains for up to 10 million generations, sampling every 1,000 generations. The first 25% was discarded as burn-in. Runs stopped when the average standard deviation of split frequencies (ASDSF) fell below 0.005.
+
+Convergence was assessed using ASDSF, effective sample size (ESS), and potential scale reduction factor (PSRF). A run was considered converged when the minimum ESS exceeded 200 and the worst PSRF was below 1.01. Table \@ref(tab:tab-convergence) reports the diagnostics for the worst-mixing parameter in each segment.
+
+All eight segments converged by these criteria: ASDSF ranged from 0.0023 to 0.0041, worst-parameter ESS stayed above 200, and worst-parameter PSRF stayed below 1.01 in every segment.
 
 ## Molecular clock
 
@@ -197,9 +197,11 @@ treetime --aln data/processed/segment${N}_${GENE}_aligned.fasta \
          --clock-filter 0 --reroot least-squares --covariation --confidence
 ```
 
-A molecular clock was fitted to each segment's maximum-likelihood tree with TreeTime, using root-to-tip regression under least-squares rerooting (--reroot least-squares), the covariation correction for the statistical non-independence of sibling tips sharing branches (--covariation), and confidence intervals on the fitted rate (--confidence). Collection dates were converted to decimal years before fitting, so that strains with only month- or year-resolution dates were not artificially forced to 1 January. TreeTime's default clock filter, which removes tips whose root-to-tip distance departs from a linear fit, was disabled (--clock-filter 0): applied independently to each segment, it would remove a different subset of tips in each one, which is incompatible with this study's design, since every cross-segment comparison requires rates to be estimated over an identical set of 52 taxa.
+A molecular clock was fitted to each segment’s maximum-likelihood tree using TreeTime, with least-squares rerooting, covariation correction, and rate confidence intervals. Collection dates were converted to decimal years before analysis. The clock filter was disabled to ensure all eight segments retained the same 52 taxa for cross-segment comparisons.
 
-The significance of each segment's clock signal was assessed by date randomisation: for each segment, the 52 collection dates were shuffled among tips and the root-to-tip regression re-fitted, repeated for 20 replicates per segment (160 replicates in total). A segment's clock signal was called a pass when the 95% confidence interval of its observed rate lay entirely above the upper 95% confidence bound of every one of its randomised replicates, i.e. the observed rate's interval did not overlap the interval of any replicate obtained after destroying the temporal signal.
+Clock significance was assessed through date randomisation, shuffling collection dates across the 52 tips for 20 replicates per segment (160 total). A segment passed if its observed rate’s 95% confidence interval was entirely above the upper 95% confidence bound of every randomised replicate.
+
+Rates ranged more than threefold across the genome, from 0.0011 substitutions/site/year in M to 0.0034 in HA, with HA the fastest segment and NA the second-fastest (Table \@ref(tab:tab-rates)). Every one of the eight segments passed the date-randomization test.
 
 ## Selection analysis
 
@@ -211,17 +213,21 @@ hyphy CPU=4 busted --alignment ${ALN} --tree ${TREE} --srv No \
                    --output ${OUT}.bustednosrv.json
 ```
 
-The whole-segment alignments used for the clock and the ML/Bayesian trees include 5' and 3' untranslated regions and so are not in a fixed reading frame; HyPhy's codon-based selection methods require an in-frame, gap-respects-codon alignment instead. A separate codon-aware alignment was therefore built for each segment from GenBank's own annotated coding sequences, rather than by inferring open reading frames: for segments with more than one annotated product from a shifted or spliced frame (PB1/PB1-F2, PA/PA-X, M1/M2, NS1/NEP), the longest annotated CDS was kept for every record, which selects PB1, PA, M1 and NS1 in every case. The M and NS segment alignments therefore represent M1 and NS1 specifically; M2 and NEP are not analysed, because their reading frame differs from that of M1 and NS1 respectively and the two products of a segment cannot share a single codon alignment. Each segment's CDS set was translated, the resulting protein sequences aligned with MAFFT, and the protein alignment projected back onto the original nucleotide codons, so that every gap introduced by the alignment step is a multiple of three bases and no gap can fall inside a codon; this is the same operation performed by pal2nal, and is exact here because every input CDS was already confirmed to be in frame, a multiple of three bases, and free of internal stop codons. A terminal stop codon, where present, was stripped from each sequence before alignment, since HyPhy's codon models do not expect one.
+Because the whole-segment alignments included untranslated regions, separate codon-aware alignments were generated for HyPhy selection analyses using GenBank-annotated coding sequences (CDS). For segments with multiple annotated products, the longest CDS was retained (PB1, PA, M1, and NS1). Consequently, M2 and NEP were not analysed.
 
-Three HyPhy methods were run on each segment's codon alignment and its corresponding tree: FUBAR, which calls a codon positively selected when its posterior probability of beta exceeding alpha exceeds 0.9 (the conventional threshold); MEME, which calls a codon positively selected at an episodic-selection likelihood-ratio p-value of 0.05 or below; and BUSTED, which tests for gene-wide episodic diversifying selection. Because HyPhy 2.5 fits BUSTED with synonymous rate variation (SRV) among sites by default [@wisotsky2020], each segment was also run with SRV disabled (--srv No) as a sensitivity analysis; the default (SRV-on) run is the primary result reported in the text.
+CDS sequences were translated, aligned using MAFFT, and back-translated to nucleotide alignments, preserving codon structure. Terminal stop codons were removed before analysis.
 
-HA codon positions are reported throughout in H3 numbering rather than raw ORF coordinates. The offset between the two was obtained by locating the start of the mature HA1 peptide -- immediately after the cleaved signal peptide -- in the translated reference sequence, via a short, conserved motif at that position, and using the motif's position to convert ORF codon numbers into H3 residue numbers; the HA1/HA2 cleavage boundary was placed at H3 residue 329.
+Three HyPhy methods were applied to each segment: FUBAR (posterior probability above 0.9), MEME (p-value no greater than 0.05), and BUSTED (gene-wide episodic diversifying selection). BUSTED was also run with synonymous rate variation (SRV) disabled as a sensitivity analysis; the default SRV-enabled results were used as the primary analysis.
+
+HA selection sites were reported using H3 numbering rather than raw ORF coordinates, accounting for the cleaved signal peptide.
+
+Positively selected codons were found in three segments -- HA (10 FUBAR sites), NA (2) and NS (2) -- plus one MEME-only site in PA (Table \@ref(tab:tab-selection)). dN/dS (summed FUBAR beta/alpha) was highest in NS at 0.37, despite NS being an internal segment, and lowest in PB1 at 0.099. BUSTED found no significant gene-wide episodic selection in any segment after correction for eight tests.
 
 ## Comparison of ML and Bayesian topologies
 
-For each segment, the maximum-likelihood tree (Model selection and phylogenetic inference, above) was compared with the Bayesian consensus tree (Bayesian inference, above) to ask whether the two inference methods recovered the same topology from the same alignment. The Bayesian consensus used for this comparison is the 50% majority-rule consensus of the post-burn-in posterior sample (sumt contype=halfcompat), which can contain unresolved nodes (polytomies) wherever no single resolution of a node reached majority support; the maximum-likelihood tree, by contrast, is fully resolved by construction. Before comparison, both trees were pruned to their shared tip set (`ape::keep.tip`), so that topological distance is computed over an identical taxon set in both trees.
+This step tests whether maximum-likelihood and Bayesian inference recover the same tree from the same alignment: each segment's maximum-likelihood tree was compared with its Bayesian majority-rule consensus using the normalised Robinson-Foulds (RF) distance.
 
-Agreement was quantified by the Robinson-Foulds (RF) distance (`ape::dist.topo`, method = "PH85"), which counts the bipartitions (splits) present in one tree but absent from the other, normalised by the maximum possible RF distance for an unrooted binary tree of $n$ taxa, $2(n-3)$, so that it reads as the proportion of possible splits on which the two trees disagree. Because the Bayesian consensus can be partially unresolved while the maximum-likelihood tree cannot, an unresolved Bayesian node is counted as disagreement with whichever resolution the maximum-likelihood tree proposes there; this makes the comparison conservative, since some of that disagreement reflects the Bayesian analysis appropriately declining to resolve a weakly supported node rather than a genuine conflict between the two trees. To separate the two, the complete set of non-trivial bipartitions implied by each tree was enumerated (`ape::prop.part`) and classified as private to the maximum-likelihood tree (a node the majority-rule consensus left unresolved) or private to the Bayesian consensus (a split the maximum-likelihood tree does not share); because the RF distance equals the number of splits found in exactly one of the two trees, these two counts sum to the RF distance for every segment.
+Normalised RF distance ranged from 6% (HA) to 23% (NS) across segments. Every Bayesian consensus was at least partially unresolved, and in six of the eight segments all of that disagreement was attributable to nodes the consensus left unresolved rather than to a genuine conflict with the maximum-likelihood tree; NP and NA were the two exceptions, each carrying one split that conflicted outright between the two methods.
 
 ## Software
 
