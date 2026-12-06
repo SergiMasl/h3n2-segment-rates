@@ -1,0 +1,75 @@
+
+Reading data/raw/metadata.csv ...
+
+FILTERING
+  0. raw download                              878,452 records        - strains
+  1. subtype H3N2 (from Genotype)              489,892 records        - strains
+  2. host Homo sapiens                         489,892 records        - strains
+  3. segment parseable, 1-8                    489,775 records        - strains
+  4. usable collection date in range           489,775 records        - strains
+
+  date precision:
+    day    456,342
+    month  25,036
+    year   8,397
+  5. length within segment bounds              473,640 records        - strains
+  6. has a strain name                         459,455 records   68,525 strains
+  6b. after 3 QC exclusions                    459,431 records   68,522 strains
+  7. one record per strain x segment           398,658 records   68,522 strains
+  8. strains with all 8 segments               333,480 records   41,685 strains
+
+COMPLETE STRAINS PER YEAR (before subsampling)
+  2000       6
+  2001      18
+  2002      10
+  2003     144
+  2004      51
+  2005      92
+  2006      71
+  2007     147
+  2008      90
+  2009     315
+  2010     346
+  2011     410
+  2012     801
+  2013     892
+  2014     824
+  2015   1,717
+  2016   1,684
+  2017   3,444
+  2018   2,003
+  2019   4,006
+  2020     239
+  2021   1,529
+  2022   6,913
+  2023   1,630
+  2024   6,222
+  2025   8,081
+  9. after temporal subsample                      416 records       52 strains
+
+======================================================================
+RESULT
+======================================================================
+  strains selected : 52  (target 52)
+  sequences        : 416  (= 52 x 8)
+  years covered    : 26 of 26
+
+  per-segment sequence counts (should all equal n strains):
+    1 PB2    52
+    2 PB1    52
+    3 PA     52
+    4 HA     52
+    5 NP     52
+    6 NA     52
+    7 M      52
+    8 NS     52
+
+  wrote:
+    data/processed/metadata.csv
+    data/processed/accessions_final.txt
+    data/processed/sampling_summary.csv
+    data/processed/attrition.csv
+
+  Next: fetch sequences for these accessions, then align.
+  See DATA.md, 'Fetching the sequences'.
+
