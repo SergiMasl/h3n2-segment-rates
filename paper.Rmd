@@ -90,11 +90,11 @@ Here we tested this directly using 52 strain-matched human seasonal H3N2 genomes
 
 Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] on 23 November 2026, using Influenza A virus (taxid:11320), restricted to human host (taxid:9606) and collection dates from 2000-2025. The query returned 878,452 nucleotide records.
 
-Subtype was assigned using the `Genotype` field rather than `Organism_Name`, which lacked subtype information for most records. `Genotype` was available for 98.4% of records and identified 489,892 H3N2 sequences.
+Subtype was assigned using the `Genotype` field rather than `Organism_Name`, which lacked subtype information for most records. `Genotype` was available for 98.3% of records and identified 489,892 H3N2 sequences.
 
-Because NCBI's Completeness flag was unreliable (present in only 2,523 records), full-length segments were identified using segment-specific sequence-length ranges based on A/Hong Kong/1/1968 reference lengths. Records were grouped by strain after normalising strain names. Only strains with at least one qualifying sequence for all eight segments were retained, selecting the record with the finest date precision, then the longest sequence, with the alphabetically first accession as a final tiebreak.
+Full-length segments were identified using segment-specific sequence-length ranges based on A/Hong Kong/1/1968 reference lengths. Records were grouped by strain after normalising strain names. Only strains with at least one qualifying sequence for all eight segments were retained, selecting the record with the finest date precision, then the longest sequence, with the alphabetically first accession as a final tiebreak.
 
-This filtering produced 41,685 complete strains. Two strains per year were selected across 2000-2025, yielding 52 strains (416 sequences). Selection favoured different countries within each year and collection dates with day-level precision. At least two complete strains were available for every year, although availability varied substantially, from 6 strains in 2000 to 8,082 in 2025.
+This filtering produced 41,685 complete strains. Two strains per year were selected across 2000-2025, yielding 52 strains (416 sequences). Selection favoured different countries within each year and collection dates with day-level precision. At least two complete strains were available for every year, although availability varied substantially, from 6 strains in 2000 to 8,081 in 2025.
 
 <!-- Facts available:
      - NCBI Virus, retrieved 2026-11-23 [@ncbivirus]
@@ -114,15 +114,11 @@ if (!is.null(attr_t)) kable(attr_t, booktabs = TRUE,
 
 ### Sequence-level quality control
 
-Metadata-based filtering cannot guarantee that a record's annotated subtype matches its sequence: neither `Organism_Name` nor `Genotype` is checked by NCBI against the segment itself, so a record annotated H3N2 can still carry a different subtype's genome, a reassortant mixture, or a chimeric, mis-assembled sequence. Such records pass every filter described above, including the length bounds, so they can only be found by inspecting the sequences directly. Four such records were identified during development despite having passed all metadata-based filters.
+Metadata-based filtering cannot detect incorrect subtype annotations, reassortment, or chimeric sequences. Therefore, two sequence-based screens were applied to the aligned segments of the 52-strain panel, flagging candidates for manual review.
 
-One was caught by the segment length bounds themselves: a record annotated as NP (segment 5) was 1778 bp, far outside the accepted 1450-1620 bp range for that segment and matching instead the expected length of HA. It proved to be a chimera of the 5' end of NP fused to the 3' end of an H3 HA sequence, and the maximum-length bound was set, in part, to catch exactly this case.
+Four problematic records were identified. One was a chimeric NP record (1,778 bp) containing NP and HA regions, detected through sequence-length filtering. Two others were identified by whole-sequence divergence analysis: one was an H1N1pdm09 genome mislabeled as H3N2, and the other showed high divergence across six internal segments, suggesting reassortment or mixed submission.
 
-The remaining three were caught by two complementary sequence-based screens applied to the aligned segments of the 52-strain panel, implemented as reporting tools that flag candidates for manual review rather than dropping sequences automatically. The first computed, for every sequence in a segment alignment, its median uncorrected p-distance to the other 51 sequences, expressed as a ratio to that segment's median value; a genuine strain from either end of the 2000-2025 window scores near 1, while a wrong-subtype or admixed genome scores several-fold higher. This flagged two strains: one annotated H3N2 but translating, at HA, to the H1 HA1 N-terminal peptide DTLCIGYHANNS, with HA and NA p-distances near 0.48 (ratios of 13.2x and 16.1x) and all six internal segments at 3.7-9.4x — an H1N1pdm09 genome under an H3N2 label; and a second whose HA and NA sat at an unremarkable 1.7x while its six internal segments were 4.2-7.4x divergent, consistent with a reassortant or mixed submission that does not share the seasonal H3N2 history this design assumes.
-
-The second screen slid a window along each alignment, compared each sequence to the segment consensus, and flagged sequences carrying a contiguous run of high-divergence windows — the signature of a localised recombination or mis-assembly event that whole-sequence averaging dilutes away. It caught a PB2 record with divergence of 0.01-0.06 across the first 1800 aligned columns, consistent with the rest of the panel, followed by a contiguous ~500 bp block (columns 1801-2300) at 0.15-0.21 divergence, 8-15-fold higher than the other 51 sequences across that same stretch; averaged over the full sequence this raised its overall p-distance ratio to only 2.2x, below the threshold that the first screen alone would flag.
-
-After these three strains were excluded, the highest ratio among retained sequences in the first screen was 2.2x, indicating a clear separation between genuine divergence and the anomalies identified above.
+The fourth record was detected using sliding-window divergence analysis, which identified a localized 500-bp region in PB2 with 8–15-fold higher divergence than other strains, despite an overall divergence ratio of only 2.2-fold.
 
 <!-- This subsection is a genuine contribution; do not undersell it.
      Three records passed every metadata filter and were removed only after
