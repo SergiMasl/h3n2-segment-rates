@@ -92,7 +92,7 @@ Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] on 23 Novembe
 
 Subtype was assigned using the `Genotype` field rather than `Organism_Name`, which lacked subtype information for most records. `Genotype` was available for 98.4% of records and identified 489,892 H3N2 sequences.
 
-Because NCBI's Completeness flag was unreliable (present in only 2,523 records), full-length segments were identified using segment-specific sequence-length ranges based on A/Hong Kong/1/1968 reference lengths. Records were grouped by strain after normalising strain names. Only strains with at least one qualifying sequence for all eight segments were retained, selecting the longest sequence per segment and using the fewest ambiguous bases to break ties.
+Because NCBI's Completeness flag was unreliable (present in only 2,523 records), full-length segments were identified using segment-specific sequence-length ranges based on A/Hong Kong/1/1968 reference lengths. Records were grouped by strain after normalising strain names. Only strains with at least one qualifying sequence for all eight segments were retained, selecting the record with the finest date precision, then the longest sequence, with the alphabetically first accession as a final tiebreak.
 
 This filtering produced 41,685 complete strains. Two strains per year were selected across 2000-2025, yielding 52 strains (416 sequences). Selection favoured different countries within each year and collection dates with day-level precision. At least two complete strains were available for every year, although availability varied substantially, from 6 strains in 2000 to 8,082 in 2025.
 

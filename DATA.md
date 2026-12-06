@@ -172,7 +172,8 @@ genuine fragments.
 
 Group by strain name. Keep only strains with at least one passing record for
 **all eight** segments. Where a strain has multiple records for a segment,
-prefer the longest, then the fewest ambiguous bases.
+prefer the finest date precision, then the longest sequence, then the
+alphabetically first accession (deterministic tie-break).
 
 This is the design constraint the whole project rests on: the eight per-segment
 rate estimates are only comparable if they are computed over identical taxa.
