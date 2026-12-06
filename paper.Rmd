@@ -90,7 +90,7 @@ Here we tested this directly using 52 strain-matched human seasonal H3N2 genomes
 
 This step builds a panel of H3N2 genomes complete across all eight segments and evenly spread across 2000-2025, so that the eight per-segment rate estimates are directly comparable.
 
-Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] (878,452 records); 489,892 were H3N2 by the `Genotype` field. Segment-length and strain-completeness filtering left 41,685 strains with all eight segments, and subsampling two strains per year produced the final panel: 52 strains (416 sequences) spanning 2000-2025, with 2020 the thinnest year. Table \@ref(tab:tab-attrition) gives the counts retained at each step.
+Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] (878,452 records); 489,892 were H3N2 by the `Genotype` field. Segment-length and strain-completeness filtering left 41,685 strains with all eight segments, and subsampling two strains per year produced the final panel: 52 strains (416 sequences) spanning 2000-2025, with 2020 the thinnest recent year. Table \@ref(tab:tab-attrition) gives the counts retained at each step.
 
 <!-- Facts available:
      - NCBI Virus, retrieved 2026-11-23 [@ncbivirus]
@@ -135,7 +135,7 @@ mafft --localpair --maxiterate 1000 --thread 4 --preservecase \
     > data/processed/segment${N}_${GENE}_aligned.fasta
 ```
 
-Each of the eight genome segments was aligned independently using MAFFT’s L-INS-i strategy, which provides high alignment accuracy through iterative refinement. Given the modest dataset size (52 strains per segment; 890–2,341 bp), accuracy was prioritised over computational speed.
+Each of the eight genome segments was aligned independently using MAFFT’s L-INS-i strategy, which provides high alignment accuracy through iterative refinement. Given the modest dataset size (52 strains per segment; alignment lengths 891–2,388 bp), accuracy was prioritised over computational speed.
 
 All alignments were verified to contain the same 52 identically named taxa, ensuring consistent comparisons across segments and subsequent concatenated analyses. Alignment lengths and gap proportions are reported in Table 2.
 
@@ -175,14 +175,14 @@ if (!is.null(models) && !is.null(aln)) {
 # lset nst=6 rates=invgamma;   GTR+I+G contains every model ModelFinder
 #                              selected as a special case; MrBayes offers
 #                              only nst = 1, 2 or 6.
-# mcmcp ngen=10000000 samplefreq=1000 nruns=2 nchains=4
-#       stoprule=yes stopval=0.005;
+# mcmcp ngen=3000000 samplefreq=500 nruns=2 nchains=4
+#       stoprule=yes stopval=0.000001;
 # sump burninfrac=0.25; sumt burninfrac=0.25 contype=halfcompat;
 ```
 
 Bayesian phylogenies were inferred for each segment in MrBayes using a GTR+I+G substitution model, applied consistently across all eight segments because MrBayes does not support several of the segment-specific models selected by ModelFinder.
 
-Each analysis used two independent runs of four chains for up to 10 million generations, sampling every 1,000 generations. The first 25% was discarded as burn-in. Runs stopped when the average standard deviation of split frequencies (ASDSF) fell below 0.005.
+Each analysis used two independent runs of four chains for 3 million generations, sampling every 500 generations. The first 25% was discarded as burn-in. The stop threshold (ASDSF below 0.000001) was set low enough that no run reached it, so every chain ran the full 3 million generations.
 
 Convergence was assessed using ASDSF, effective sample size (ESS), and potential scale reduction factor (PSRF). A run was considered converged when the minimum ESS exceeded 200 and the worst PSRF was below 1.01. Table \@ref(tab:tab-convergence) reports the diagnostics for the worst-mixing parameter in each segment.
 
@@ -199,7 +199,7 @@ treetime --aln data/processed/segment${N}_${GENE}_aligned.fasta \
 
 A molecular clock was fitted to each segment’s maximum-likelihood tree using TreeTime, with least-squares rerooting, covariation correction, and rate confidence intervals. Collection dates were converted to decimal years before analysis. The clock filter was disabled to ensure all eight segments retained the same 52 taxa for cross-segment comparisons.
 
-Clock significance was assessed through date randomisation, shuffling collection dates across the 52 tips for 20 replicates per segment (160 total). A segment passed if its observed rate’s 95% confidence interval was entirely above the upper 95% confidence bound of every randomised replicate.
+Clock significance was assessed through date randomisation [@duchene2015daterand], shuffling collection dates across the 52 tips for 20 replicates per segment (160 total). A segment passed if its observed rate’s 95% confidence interval was entirely above the upper 95% confidence bound of every randomised replicate.
 
 Rates ranged more than threefold across the genome, from 0.0011 substitutions/site/year in M to 0.0034 in HA, with HA the fastest segment and NA the second-fastest (Table \@ref(tab:tab-rates)). Every one of the eight segments passed the date-randomization test.
 
@@ -231,7 +231,7 @@ Normalised RF distance ranged from 6% (HA) to 23% (NS) across segments. Every Ba
 
 ## Software
 
-Alignments were built with MAFFT 7.526 [@katoh2013]. Maximum-likelihood trees and model selection used IQ-TREE 3.1.4 [@wong2026], with ModelFinder [@kalyaanamoorthy2017] for model selection and the ultrafast bootstrap, UFBoot2 [@hoang2018], for branch support. Bayesian phylogenetic inference used MrBayes 3.2.10 [@ronquist2012]. The molecular clock was fitted with TreeTime 0.12.1 [@sagulenko2018]. Selection analyses used HyPhy 2.5.104, running FUBAR [@murrell2013], MEME [@murrell2012] and BUSTED [@murrell2015]. All other processing, summary statistics and figures used R, with ape [@paradis2019] and ggtree [@yu2017].
+Alignments were built with MAFFT 7.526 [@katoh2013]. Maximum-likelihood trees and model selection used IQ-TREE 3.1.4 [@wong2026], with ModelFinder [@kalyaanamoorthy2017] for model selection and the ultrafast bootstrap, UFBoot2 [@hoang2018], for branch support. Bayesian phylogenetic inference used MrBayes 3.2.10 [@ronquist2012]. The molecular clock was fitted with TreeTime 0.12.1 [@sagulenko2018]. Selection analyses used HyPhy 2.5.104, running FUBAR [@murrell2013], MEME [@murrell2012] and BUSTED [@murrell2015]. All other processing, summary statistics and figures used R 4.6.1, with ape [@paradis2019] and ggtree [@yu2017].
 
 # Results
 
@@ -298,7 +298,7 @@ if (!is.null(rates)) {
 }
 ```
 
-Figure \@ref(fig:fig-rates) shows HA as the fastest-evolving segment, followed by NA, with the six internal segments clustered at lower rates.
+Figure \@ref(fig:fig-rates) shows HA as the fastest-evolving segment at 0.0034 substitutions/site/year, followed by NA at 0.0023, with the six internal segments clustered at lower rates spanning 0.0021 (PB2) down to 0.0011 (M).
 
 ```{r tab-daterand}
 if (!is.null(drand)) {
@@ -337,7 +337,7 @@ if (!is.null(dr) && !is.null(drand)) {
 }
 ```
 
-Figure \@ref(fig:fig-daterand) shows every segment's observed rate falling well above its date-randomized replicates, confirming a genuine clock signal in all eight segments.
+Figure \@ref(fig:fig-daterand) shows every segment's observed rate falling well above its date-randomized replicates, 34- to 60-fold above the randomized mean depending on segment, confirming a genuine clock signal in all eight segments.
 
 ## Selection
 
@@ -384,7 +384,7 @@ if (!is.null(rates) && !is.null(sel)) {
 }
 ```
 
-Figure \@ref(fig:fig-rate-dnds) shows substitution rate and dN/dS are not aligned: HA pairs a high rate with elevated dN/dS, while NS has the highest dN/dS in the genome despite one of the lowest rates.
+Figure \@ref(fig:fig-rate-dnds) shows substitution rate and dN/dS are not aligned: HA pairs a high rate (0.0034) with elevated dN/dS (0.34), while NS has the highest dN/dS in the genome (0.373) despite a rate of only 0.0014, one of the lowest among the eight segments.
 
 ```{r fig-ha-sites, fig.cap="Positively selected codons in HA, numbered in H3 convention. Triangles mark positions among the seven residues near the receptor binding site that drive major antigenic change.", fig.width=6.8, fig.height=3.4}
 if (!is.null(sites) && !is.null(sel)) {
@@ -458,13 +458,13 @@ if (!is.null(topo)) {
 }
 ```
 
-Figure \@ref(fig:fig-rf) shows normalised Robinson-Foulds distance ranging from 6% in HA to 23% in NS, with no segment showing full agreement between the two inference methods.
+Figure \@ref(fig:fig-rf) shows normalised Robinson-Foulds distance ranging from 6% in HA to 23% in NS; in six of the eight segments that entire distance is attributable to nodes the Bayesian consensus left unresolved rather than to genuine conflict with the maximum-likelihood tree, while NP and NA each carry one split that conflicts outright between the two methods.
 
 # Discussion
 
-HA was the fastest-evolving segment and separated from all six internal segments on 95% confidence intervals; NA, the other surface glycoprotein, overlapped four of the six, so the surface/internal split explains less of the rate variation than expected. dN/dS split the genome into two non-overlapping groups, but the boundary was not surface/internal: NS, an internal segment, had the highest dN/dS in the genome and was the only internal segment carrying positively selected sites. Two of HA's ten selected codons sit at positions known to drive major antigenic change [@koel2013]. Rate and dN/dS diverge because they measure different things: nucleotide substitution rate is dominated by synonymous change accumulating everywhere, while dN/dS reflects selection on specific residues in specific proteins.
+HA was the fastest-evolving segment and separated from all six internal segments on 95% confidence intervals; NA, the other surface glycoprotein, overlapped four of the six, so the surface/internal split explains less of the rate variation than expected. dN/dS split the genome into two non-overlapping groups, but the boundary was not surface/internal: NS, an internal segment, had the highest dN/dS in the genome, and of the six internal segments only NS (two FUBAR sites) and PA (one MEME-only site) carried any positively selected codons at all. NS's high dN/dS is consistent with its product NS1 acting as the virus's principal antagonist of the host interferon response, a function that puts it in direct and continuous contact with innate immune selection pressure despite NS itself being a nonstructural, non-surface segment [@hale2008ns1]. Two of HA's ten selected codons sit at positions known to drive major antigenic change [@koel2013]. Rate and dN/dS diverge because they measure different things: nucleotide substitution rate is dominated by synonymous change accumulating everywhere, while dN/dS reflects selection on specific residues in specific proteins.
 
-Several limitations qualify these results. With two surface segments and six internal segments, the exact Wilcoxon floor is p = 0.0714, so even perfect separation cannot reach p < 0.05; effect sizes and confidence intervals, not p-values, carry this design. BUSTED found no significant gene-wide episodic selection under either synonymous-rate-variation specification after correction for eight tests. The concatenated tree assumes one shared genome-wide history, which reassortment violates. Passage history is largely unrecorded in GenBank, and egg-adapted isolates can carry artifactual HA mutations at antigenic sites. Some MrBayes nuisance parameters did not reach the ESS target. Fifty-two taxa also give wider confidence intervals than a larger panel would.
+Several limitations qualify these results. With two surface segments and six internal segments, the exact Wilcoxon floor is p = 0.0714, so even perfect separation cannot reach p < 0.05; effect sizes and confidence intervals, not p-values, carry this design. BUSTED found no significant gene-wide episodic selection under either synonymous-rate-variation specification after correction for eight tests. The concatenated tree assumes one shared genome-wide history, which reassortment violates. Passage history is largely unrecorded in GenBank, and egg-adapted isolates can carry artifactual HA mutations at antigenic sites. Fifty-two taxa also give wider confidence intervals than a larger panel would.
 
 # Conclusions
 
