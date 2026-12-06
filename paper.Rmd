@@ -1,6 +1,6 @@
 ---
 title: "Segment-specific evolutionary rates in human seasonal H3N2 influenza A: molecular clock heterogeneity and positive selection that cuts across the surface-internal divide"
-author: "Sergi Maslinikov"
+author: "Sergey Maslinikov"
 date: "`r format(Sys.Date(), '%d %B %Y')`"
 output:
   bookdown::pdf_document2:
