@@ -103,6 +103,8 @@ Sequences and metadata were retrieved from NCBI Virus [@ncbivirus] (878,452 reco
      - 2020 was the thinnest year (239 complete strains) owing to reduced
        influenza circulation during COVID-19 distancing measures -->
 
+The data pipeline below retrieves and curates the sequence panel from NCBI Virus; the full scripts (validation, subsampling, and sequence retrieval) are reproduced in Appendix \@ref(app-data-acquisition). The input data files themselves are not included, but every step that produced the panel is.
+
 ```{r tab-attrition}
 if (!is.null(attr_t)) kable(attr_t, booktabs = TRUE,
   caption = "Records and strains retained at each filtering step.")
@@ -127,13 +129,17 @@ Two sequence-based screens flagged four such records: a chimeric NP/HA record ca
           -> caught by a sliding-window screen; overall distance only 2.2x
      State that neither Organism_Name nor Genotype reliably gives subtype. -->
 
+Two sequence-based screens were used: a per-strain distance screen and a sliding-window chimera scan, both reporting candidates only (nothing is dropped automatically). The full scripts are reproduced in Appendix \@ref(app-qc).
+
 ## Alignment
 
-```{bash mafft-cmd, eval=FALSE, echo=TRUE}
+```{bash 03-align, eval=FALSE, echo=TRUE}
 mafft --localpair --maxiterate 1000 --thread 4 --preservecase \
       data/processed/segment${N}_${GENE}.fasta \
     > data/processed/segment${N}_${GENE}_aligned.fasta
 ```
+
+(Full script, including per-segment logging and the rectangularity/tip-label checks that produced Table 2: Appendix \@ref(app-align).)
 
 Each of the eight genome segments was aligned independently using MAFFT’s L-INS-i strategy, which provides high alignment accuracy through iterative refinement. Given the modest dataset size (52 strains per segment; alignment lengths 891–2,388 bp), accuracy was prioritised over computational speed.
 
@@ -141,7 +147,7 @@ All alignments were verified to contain the same 52 identically named taxa, ensu
 
 ## Model selection and phylogenetic inference
 
-```{bash iqtree-cmd, eval=FALSE, echo=TRUE}
+```{bash 04-modelfinder-trees, eval=FALSE, echo=TRUE}
 iqtree3 -s data/processed/segment${N}_${GENE}_aligned.fasta \
         -m MFP -B 1000 --alrt 1000 -T AUTO --seed 20261203 \
         --prefix results/segment${N}_${GENE}
@@ -149,6 +155,8 @@ iqtree3 -s data/processed/segment${N}_${GENE}_aligned.fasta \
 iqtree3 -p results/concat_input -m MFP -B 1000 --alrt 1000 \
         -T AUTO --seed 20261203 --prefix results/concat_partitioned
 ```
+
+(Full script, including the concatenated-partition setup and the tree-summary pass behind Table 3: Appendix \@ref(app-modelfinder).)
 
 For each segment, the best-fit substitution model was selected using ModelFinder under the Bayesian information criterion (BIC). Maximum-likelihood trees were inferred using 1,000 ultrafast bootstrap and 1,000 SH-aLRT replicates. A fixed random seed (20261203) ensured reproducibility.
 
@@ -171,13 +179,21 @@ if (!is.null(models) && !is.null(aln)) {
 
 ## Bayesian inference
 
-```{bash mrbayes-cmd, eval=FALSE, echo=TRUE}
+```{bash 05-mrbayes, eval=FALSE, echo=TRUE}
 # lset nst=6 rates=invgamma;   GTR+I+G contains every model ModelFinder
 #                              selected as a special case; MrBayes offers
 #                              only nst = 1, 2 or 6.
-# mcmcp ngen=3000000 samplefreq=500 nruns=2 nchains=4
-#       stoprule=yes stopval=0.000001;
+# mcmcp ngen=10000000 samplefreq=1000 nruns=2 nchains=4
+#       stoprule=yes stopval=0.01;
 # sump burninfrac=0.25; sumt burninfrac=0.25 contype=halfcompat;
+```
+
+(Full automation script, including FASTA-to-NEXUS conversion and convergence reporting: Appendix \@ref(app-mrbayes).)
+
+The defaults above (`NGEN=10000000`, `SAMPLEFREQ=1000`, `STOPVAL=0.01`) are conservative starting points for a first attempt. The runs that produced the results in this paper used a longer sampling interval relative to chain length and a stop threshold set deliberately out of reach, so that every chain ran to its generation cap rather than stopping early:
+
+```{bash 05-mrbayes-invocation, eval=FALSE, echo=TRUE}
+NGEN=3000000 SAMPLEFREQ=500 STOPVAL=0.000001 bash scripts/05_mrbayes.sh
 ```
 
 Bayesian phylogenies were inferred for each segment in MrBayes using a GTR+I+G substitution model, applied consistently across all eight segments because MrBayes does not support several of the segment-specific models selected by ModelFinder.
@@ -190,14 +206,18 @@ All eight segments converged by these criteria: ASDSF ranged from 0.0023 to 0.00
 
 ## Molecular clock
 
-```{bash treetime-cmd, eval=FALSE, echo=TRUE}
+```{bash 06-dating, eval=FALSE, echo=TRUE}
 treetime --aln data/processed/segment${N}_${GENE}_aligned.fasta \
          --tree results/segment${N}_${GENE}.treefile \
          --dates results/dates.csv --outdir results/treetime/segment${N}_${GENE} \
          --clock-filter 0 --reroot least-squares --covariation --confidence
 ```
 
+(Full script, including decimal-year date conversion: Appendix \@ref(app-dating).) Rates and confidence intervals were then parsed from TreeTime's output into a per-segment table by a short summary script (Appendix \@ref(app-clock-summary)).
+
 A molecular clock was fitted to each segment’s maximum-likelihood tree using TreeTime, with least-squares rerooting, covariation correction, and rate confidence intervals. Collection dates were converted to decimal years before analysis. The clock filter was disabled to ensure all eight segments retained the same 52 taxa for cross-segment comparisons.
+
+(Full date-randomization and summary-parsing scripts: Appendix \@ref(app-daterand).)
 
 Clock significance was assessed through date randomisation [@duchene2015daterand], shuffling collection dates across the 52 tips for 20 replicates per segment (160 total). A segment passed if its observed rate’s 95% confidence interval was entirely above the upper 95% confidence bound of every randomised replicate.
 
@@ -205,13 +225,27 @@ Rates ranged more than threefold across the genome, from 0.0011 substitutions/si
 
 ## Selection analysis
 
-```{bash hyphy-cmd, eval=FALSE, echo=TRUE}
+(Full CDS-extraction and codon-aware alignment scripts: Appendix \@ref(app-extract-cds) and Appendix \@ref(app-align-cds).)
+
+```{bash 07c-selection, eval=FALSE, echo=TRUE}
 hyphy CPU=4 fubar  --alignment ${ALN} --tree ${TREE} --output ${OUT}.fubar.json
 hyphy CPU=4 meme   --alignment ${ALN} --tree ${TREE} --output ${OUT}.meme.json
 hyphy CPU=4 busted --alignment ${ALN} --tree ${TREE} --output ${OUT}.busted.json
-hyphy CPU=4 busted --alignment ${ALN} --tree ${TREE} --srv No \
-                   --output ${OUT}.bustednosrv.json
 ```
+
+(Full automation script, including label sanitisation against the ML trees: Appendix \@ref(app-hyphy).)
+
+As a sensitivity analysis, BUSTED was additionally run per segment with synonymous rate variation disabled (`--srv No`), one-off rather than looped into `07c_selection.sh`'s default `METHODS`:
+
+```{bash 07c-busted-nosrv, eval=FALSE, echo=TRUE}
+hyphy CPU=4 busted \
+  --alignment results/hyphy/input/${BASE}.fasta \
+  --tree results/hyphy/input/${BASE}.nwk \
+  --srv No \
+  --output results/hyphy/${BASE}.bustednosrv.json
+```
+
+(Full JSON-parsing script behind Tables 5 and the selected-site figure: Appendix \@ref(app-selection-summary).)
 
 Because the whole-segment alignments included untranslated regions, separate codon-aware alignments were generated for HyPhy selection analyses using GenBank-annotated coding sequences (CDS). For segments with multiple annotated products, the longest CDS was retained (PB1, PA, M1, and NS1). Consequently, M2 and NEP were not analysed.
 
@@ -226,6 +260,8 @@ Positively selected codons were found in three segments -- HA (10 FUBAR sites), 
 ## Comparison of ML and Bayesian topologies
 
 This step tests whether maximum-likelihood and Bayesian inference recover the same tree from the same alignment: each segment's maximum-likelihood tree was compared with its Bayesian majority-rule consensus using the normalised Robinson-Foulds (RF) distance.
+
+(Full script, including the convergence table and the split-set partition of RF distance into unresolved-vs-conflicting: Appendix \@ref(app-compare-topologies).)
 
 Normalised RF distance ranged from 6% (HA) to 23% (NS) across segments. Every Bayesian consensus was at least partially unresolved, and in six of the eight segments all of that disagreement was attributable to nodes the consensus left unresolved rather than to a genuine conflict with the maximum-likelihood tree; NP and NA were the two exceptions, each carrying one split that conflicted outright between the two methods.
 
@@ -473,3 +509,3289 @@ Segment-specific rate heterogeneity in human seasonal H3N2 is real, but it does 
 A larger and less tightly subsampled panel, passage-history-annotated sequences, and an explicit reassortment-aware phylogenetic model would each relax a limitation of the present design and are natural next steps.
 
 # References
+
+<div id="refs"></div>
+
+# Appendix: Full Pipeline Code
+
+Every script below is reproduced in full, exactly as run from the project root; only the input data files are omitted (see Methods for how to obtain them). Scripts are grouped to mirror the Methods subsections.
+
+## Data acquisition scripts {#app-data-acquisition}
+
+```{r 00-validate-download, eval=FALSE, echo=TRUE}
+## 00_validate_download.R ---------------------------------------------------
+## Gate between the NCBI Virus download and everything downstream.
+##
+## The first download attempt looked fine and was unusable: the subtype filter
+## had not applied (half the records were H1N1), the date filter had not
+## applied (nothing after 2017), and the result set was the curated RefSeq
+## subset rather than the real search. This script catches all three before
+## any expensive step runs.
+##
+## Usage:  Rscript scripts/00_validate_download.R
+## Exits non-zero on FAIL so it can gate a Makefile or shell pipeline.
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages({
+  library(readr)
+  library(dplyr)
+  library(stringr)
+  library(Biostrings)
+})
+
+## ---- Config ---------------------------------------------------------------
+
+FASTA_PATH <- "data/raw/sequences.fasta"
+META_PATH  <- "data/raw/metadata.csv"
+
+EXPECTED_SUBTYPE <- "H3N2"
+EXPECTED_HOST    <- "Homo sapiens"
+YEAR_MIN         <- 2000
+YEAR_MAX         <- 2025
+MIN_RECORDS      <- 10000   # a real filtered pull is far larger than this
+MAX_GAP_YEARS    <- 2       # tolerated consecutive years with zero records
+
+## ---- Reporting helpers ----------------------------------------------------
+
+results <- list()
+
+check <- function(name, passed, detail = "") {
+  status <- if (isTRUE(passed)) "PASS" else "FAIL"
+  results[[length(results) + 1]] <<- list(name = name, status = status,
+                                          detail = detail)
+  cat(sprintf("  [%s] %-34s %s\n", status, name, detail))
+  invisible(passed)
+}
+
+warn <- function(name, detail = "") {
+  results[[length(results) + 1]] <<- list(name = name, status = "WARN",
+                                          detail = detail)
+  cat(sprintf("  [WARN] %-34s %s\n", name, detail))
+}
+
+hr <- function(title = NULL) {
+  cat("\n", strrep("-", 72), "\n", sep = "")
+  if (!is.null(title)) cat(title, "\n", strrep("-", 72), "\n", sep = "")
+}
+
+## ---- Load -----------------------------------------------------------------
+
+hr("FILES")
+
+if (!file.exists(META_PATH))  stop("Missing: ", META_PATH,
+                                   "\nPut the NCBI Virus CSV there first.")
+if (!file.exists(FASTA_PATH)) stop("Missing: ", FASTA_PATH,
+                                   "\nPut the NCBI Virus FASTA there first.")
+
+cat(sprintf("  metadata : %s (%.1f MB)\n", META_PATH,
+            file.size(META_PATH) / 1024^2))
+cat(sprintf("  sequences: %s (%.1f MB)\n", FASTA_PATH,
+            file.size(FASTA_PATH) / 1024^2))
+
+meta <- read_csv(META_PATH, show_col_types = FALSE,
+                 progress = FALSE, guess_max = 50000)
+
+## NCBI Virus column names shift between releases; normalise the ones we need.
+pick <- function(df, ...) {
+  for (nm in c(...)) if (nm %in% names(df)) return(nm)
+  NA_character_
+}
+col_acc  <- pick(meta, "Accession")
+col_sub  <- pick(meta, "Genotype", "Serotype", "Subtype")
+col_host <- pick(meta, "Host")
+col_date <- pick(meta, "Collection_Date", "Collection Date")
+col_comp <- pick(meta, "Nuc_Completeness", "Completeness")
+col_iso  <- pick(meta, "Isolate", "Strain", "Isolate_Name")
+col_geo  <- pick(meta, "Geo_Location", "Country", "Geographic Location")
+
+hr("COLUMN MAPPING")
+for (p in list(c("accession", col_acc), c("subtype", col_sub),
+               c("host", col_host), c("collection date", col_date),
+               c("completeness", col_comp), c("isolate/strain", col_iso),
+               c("geo location", col_geo))) {
+  cat(sprintf("  %-16s -> %s\n", p[1],
+              if (is.na(p[2])) "** NOT FOUND **" else p[2]))
+}
+
+## ---- Check 1: record count ------------------------------------------------
+
+hr("CHECKS")
+
+n <- nrow(meta)
+check("record count",
+      n >= MIN_RECORDS,
+      sprintf("%s records%s", format(n, big.mark = ","),
+              if (n < MIN_RECORDS)
+                sprintf(" -- expected >= %s; filters likely did not apply",
+                        format(MIN_RECORDS, big.mark = ",")) else ""))
+
+## ---- Check 2: subtype purity ----------------------------------------------
+
+if (!is.na(col_sub)) {
+  sub_tab <- sort(table(meta[[col_sub]]), decreasing = TRUE)
+  n_target <- sum(meta[[col_sub]] == EXPECTED_SUBTYPE, na.rm = TRUE)
+  frac <- n_target / n
+  check("subtype purity",
+        frac >= 0.99,
+        sprintf("%.1f%% %s (%s of %s)", 100 * frac, EXPECTED_SUBTYPE,
+                format(n_target, big.mark = ","), format(n, big.mark = ",")))
+  if (frac < 0.99) {
+    cat("         contaminating subtypes:\n")
+    other <- sub_tab[names(sub_tab) != EXPECTED_SUBTYPE]
+    for (i in seq_len(min(6, length(other)))) {
+      cat(sprintf("           %-10s %s\n", names(other)[i],
+                  format(other[i], big.mark = ",")))
+    }
+  }
+} else {
+  warn("subtype purity", "no subtype column found -- check manually")
+}
+
+## ---- Check 3: host purity -------------------------------------------------
+
+if (!is.na(col_host)) {
+  n_host <- sum(meta[[col_host]] == EXPECTED_HOST, na.rm = TRUE)
+  check("host purity",
+        n_host / n >= 0.99,
+        sprintf("%.1f%% %s", 100 * n_host / n, EXPECTED_HOST))
+} else {
+  warn("host purity", "no host column found")
+}
+
+## ---- Check 4: completeness ------------------------------------------------
+
+if (!is.na(col_comp)) {
+  n_comp <- sum(tolower(meta[[col_comp]]) == "complete", na.rm = TRUE)
+  check("nucleotide completeness",
+        n_comp / n >= 0.99,
+        sprintf("%.1f%% complete", 100 * n_comp / n))
+} else {
+  warn("nucleotide completeness", "no completeness column found")
+}
+
+## ---- Check 5: date coverage -----------------------------------------------
+
+if (!is.na(col_date)) {
+  yr <- suppressWarnings(as.integer(str_extract(meta[[col_date]], "^\\d{4}")))
+  n_missing <- sum(is.na(yr))
+  in_range  <- yr >= YEAR_MIN & yr <= YEAR_MAX
+
+  check("date range",
+        sum(in_range, na.rm = TRUE) / n >= 0.95,
+        sprintf("observed %s-%s; %.1f%% inside %d-%d",
+                min(yr, na.rm = TRUE), max(yr, na.rm = TRUE),
+                100 * sum(in_range, na.rm = TRUE) / n, YEAR_MIN, YEAR_MAX))
+
+  ## Recent years are the ones a mis-set date filter silently drops.
+  recent <- sum(yr >= 2018, na.rm = TRUE)
+  check("recent years present (2018+)",
+        recent > 0,
+        sprintf("%s records from 2018 or later", format(recent, big.mark = ",")))
+
+  ## Per-year coverage: every year needs enough records to subsample 6 strains.
+  yr_tab <- table(factor(yr[in_range], levels = YEAR_MIN:YEAR_MAX))
+  empty  <- names(yr_tab)[yr_tab == 0]
+  thin   <- names(yr_tab)[yr_tab > 0 & yr_tab < 50]
+
+  check("no year gaps",
+        length(empty) <= MAX_GAP_YEARS,
+        if (length(empty)) paste("empty:", paste(empty, collapse = ", "))
+        else "all years represented")
+
+  if (length(thin)) {
+    warn("thin years (<50 records)", paste(thin, collapse = ", "))
+  }
+
+  if (n_missing > 0) {
+    warn("missing collection dates",
+         sprintf("%s records (%.1f%%) -- these get dropped in stage 1",
+                 format(n_missing, big.mark = ","), 100 * n_missing / n))
+  }
+
+  cat("\n  records per year:\n")
+  for (y in YEAR_MIN:YEAR_MAX) {
+    cnt <- as.integer(yr_tab[as.character(y)])
+    bar <- strrep("#", min(40, ceiling(cnt / max(1, max(yr_tab)) * 40)))
+    cat(sprintf("    %d  %7s  %s\n", y, format(cnt, big.mark = ","), bar))
+  }
+} else {
+  warn("date coverage", "no collection date column found")
+}
+
+## ---- Check 6: FASTA headers parse ------------------------------------------
+
+hr("FASTA")
+
+hdr <- readLines(FASTA_PATH, n = 5000)
+hdr <- hdr[startsWith(hdr, ">")]
+
+cat("  first 3 headers:\n")
+for (h in head(hdr, 3)) cat("    ", substr(h, 1, 100), "\n", sep = "")
+
+## Segment number: either a pipe-delimited field from the custom defline, or
+## "segment N" in the free-text definition.
+seg_from_header <- function(x) {
+  s <- suppressWarnings(as.integer(str_match(x, "segment[ _]?(\\d)")[, 2]))
+  s
+}
+segs <- seg_from_header(hdr)
+check("segment parseable from header",
+      mean(!is.na(segs)) >= 0.95,
+      sprintf("%.1f%% of sampled headers", 100 * mean(!is.na(segs))))
+
+if (any(!is.na(segs))) {
+  st <- table(segs)
+  cat("  segment distribution in sample:\n")
+  for (s in names(st)) cat(sprintf("    segment %s: %s\n", s,
+                                   format(st[s], big.mark = ",")))
+  check("all 8 segments present",
+        length(unique(na.omit(segs))) == 8,
+        sprintf("%d distinct segments seen", length(unique(na.omit(segs)))))
+}
+
+date_in_header <- mean(str_detect(hdr, "\\d{4}-\\d{2}-\\d{2}"))
+if (date_in_header < 0.5) {
+  warn("collection date in header",
+       sprintf("only %.0f%% -- stage 1 will join dates from the CSV instead",
+               100 * date_in_header))
+}
+
+## ---- Check 7: strain completeness potential --------------------------------
+
+if (!is.na(col_iso) && !is.na(col_date)) {
+  hr("STRAIN COMPLETENESS (estimate)")
+
+  per_strain <- meta |>
+    filter(!is.na(.data[[col_iso]]), .data[[col_iso]] != "") |>
+    count(strain = .data[[col_iso]], name = "n_records")
+
+  full8 <- sum(per_strain$n_records >= 8)
+  cat(sprintf("  distinct strains           : %s\n",
+              format(nrow(per_strain), big.mark = ",")))
+  cat(sprintf("  strains with >= 8 records  : %s\n",
+              format(full8, big.mark = ",")))
+
+  check("enough complete strains",
+        full8 >= 200,
+        sprintf("%s strains with 8+ records (need ~150 after filtering)",
+                format(full8, big.mark = ",")))
+}
+
+## ---- Verdict ---------------------------------------------------------------
+
+hr("VERDICT")
+
+statuses <- vapply(results, function(r) r$status, character(1))
+n_fail <- sum(statuses == "FAIL")
+n_warn <- sum(statuses == "WARN")
+
+cat(sprintf("  %d passed, %d warnings, %d failures\n",
+            sum(statuses == "PASS"), n_warn, n_fail))
+
+if (n_fail > 0) {
+  cat("\n  FAILED CHECKS:\n")
+  for (r in results) {
+    if (r$status == "FAIL") cat(sprintf("    - %s: %s\n", r$name, r$detail))
+  }
+  cat("\n  Do not proceed. Re-pull from NCBI Virus following README Step 2-3.\n")
+  cat("  The record count on the results page is the quickest tell: if it\n")
+  cat("  reads a few thousand rather than hundreds of thousands, the filters\n")
+  cat("  have not applied.\n\n")
+  quit(status = 1)
+}
+
+if (n_warn > 0) {
+  cat("\n  Warnings are not blocking, but read them -- they shape stage 1.\n")
+}
+
+cat("\n  Download looks good. Next: scripts/01_match_subsample.R\n\n")
+```
+
+```{r 01-match-subsample, eval=FALSE, echo=TRUE}
+## 01_match_subsample.R -----------------------------------------------------
+## Reduce the full NCBI Virus metadata table (~878k records) to a strain-matched
+## panel of ~52 H3N2 strains with all eight genome segments present.
+##
+## Written against the real column names in data/raw/metadata.csv:
+##   Accession, Organism_Name, Isolate_Strain, Segment, Length,
+##   Nuc_Completeness, Geo_Location, Host, Collection_Date, Release_Date
+##
+## Outputs:
+##   data/processed/metadata.csv            final panel, one row per seq
+##   data/processed/accessions_final.txt    accession list for exact repro
+##   data/processed/sampling_summary.csv    realised strains per year
+##   data/processed/attrition.csv           record counts at each filter step
+##
+## Reads data/exclude_strains.txt if present (QC exclusions, see 03b).
+##
+## Usage:  Rscript scripts/01_match_subsample.R
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages({
+  library(readr); library(dplyr); library(stringr); library(tidyr)
+  library(purrr); library(tibble)
+})
+
+## Defined up here because it is used inside summarise() below.
+`%||%` <- function(a, b) if (length(a) == 0 || is.na(a[1])) b else a[1]
+
+## ---- Config ---------------------------------------------------------------
+
+IN_CSV       <- "data/raw/metadata.csv"
+OUT_DIR      <- "data/processed"
+
+YEAR_MIN     <- 2000
+YEAR_MAX     <- 2025
+PER_YEAR     <- 2        # PI guidance: ~50 strains total is plenty
+SEED         <- 20261123
+
+## Full-length thresholds. NCBI's Nuc_Completeness flag is unusable for
+## segmented viruses (it is judged against the whole genome), so completeness
+## is enforced by length. Reference lengths are A/Hong Kong/1/1968-like;
+## minimums allow terminal truncation but exclude genuine fragments.
+SEGMENTS <- tibble::tribble(
+  ~segment, ~gene, ~class,      ~ref_len, ~min_len, ~max_len,
+  1L, "PB2", "internal", 2341L, 2250L, 2400L,
+  2L, "PB1", "internal", 2341L, 2250L, 2400L,
+  3L, "PA",  "internal", 2233L, 2150L, 2290L,
+  4L, "HA",  "surface",  1778L, 1650L, 1830L,
+  5L, "NP",  "internal", 1565L, 1450L, 1620L,
+  6L, "NA",  "surface",  1413L, 1350L, 1480L,
+  7L, "M",   "internal", 1027L,  950L, 1080L,
+  8L, "NS",  "internal",  890L,  820L,  940L
+)
+
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+set.seed(SEED)
+
+attrition <- tibble(step = character(), records = integer(), strains = integer())
+note <- function(step, df) {
+  n_s <- if ("strain" %in% names(df)) n_distinct(df$strain) else NA_integer_
+  attrition <<- add_row(attrition, step = step,
+                        records = nrow(df), strains = n_s)
+  cat(sprintf("  %-42s %9s records  %7s strains\n", step,
+              format(nrow(df), big.mark = ","),
+              if (is.na(n_s)) "-" else format(n_s, big.mark = ",")))
+  invisible(df)
+}
+
+## ---- Load -----------------------------------------------------------------
+
+cat("\nReading ", IN_CSV, " ...\n", sep = "")
+if (!file.exists(IN_CSV)) stop("Missing ", IN_CSV, " -- see DATA.md")
+
+raw <- read_csv(
+  IN_CSV,
+  col_types = cols(.default = col_character(), Length = col_double()),
+  progress = FALSE
+)
+
+## Nuc_Completeness is optional -- we do not use it (see DATA.md), but older
+## downloads include it. Genotype IS required.
+if (!"Genotype" %in% names(raw)) {
+  stop("No 'Genotype' column in ", IN_CSV, ".\n",
+       "Re-download from NCBI Virus with Genotype included -- subtype cannot ",
+       "be recovered from Organism_Name, which is a bare 'Influenza A virus' ",
+       "for almost every record. See DATA.md.")
+}
+
+cat("\nFILTERING\n")
+note("0. raw download", raw)
+
+## ---- Filter 1: subtype --------------------------------------------------
+## Use the Genotype column, NOT Organism_Name. Organism_Name is a bare
+## "Influenza A virus" for the overwhelming majority of records -- only a
+## handful of (mostly RefSeq) entries carry the "(A/.../(H3N2))" parenthetical,
+## and those skew to older deposits. Matching on it silently truncates the
+## series around 2017. Genotype is well populated: ~490k H3N2 records spanning
+## 2000-2025 in the November 2026 download.
+
+dat <- raw |> filter(!is.na(Genotype), Genotype == "H3N2")
+note("1. subtype H3N2 (from Genotype)", dat)
+
+## ---- Filter 2: host --------------------------------------------------------
+
+dat <- dat |> filter(Host == "Homo sapiens")
+note("2. host Homo sapiens", dat)
+
+## ---- Filter 3: segment is 1-8 ----------------------------------------------
+
+dat <- dat |>
+  mutate(segment = suppressWarnings(as.integer(Segment))) |>
+  filter(!is.na(segment), segment %in% 1:8)
+note("3. segment parseable, 1-8", dat)
+
+## ---- Filter 4: usable collection date --------------------------------------
+## Dates appear as YYYY-MM-DD, YYYY-MM, or YYYY. Tip dating wants precision,
+## so record how precise each one is and prefer full dates when choosing
+## between records for the same strain.
+
+dat <- dat |>
+  mutate(
+    date_precision = case_when(
+      str_detect(Collection_Date, "^\\d{4}-\\d{2}-\\d{2}$") ~ "day",
+      str_detect(Collection_Date, "^\\d{4}-\\d{2}$")        ~ "month",
+      str_detect(Collection_Date, "^\\d{4}$")               ~ "year",
+      TRUE                                                  ~ NA_character_
+    ),
+    year = suppressWarnings(as.integer(str_sub(Collection_Date, 1, 4)))
+  ) |>
+  filter(!is.na(date_precision), !is.na(year),
+         year >= YEAR_MIN, year <= YEAR_MAX)
+note("4. usable collection date in range", dat)
+
+cat("\n  date precision:\n")
+dat |> count(date_precision) |> arrange(desc(n)) |>
+  pwalk(function(date_precision, n)
+    cat(sprintf("    %-6s %s\n", date_precision, format(n, big.mark = ","))))
+
+## ---- Filter 5: full-length by segment --------------------------------------
+
+dat <- dat |>
+  left_join(SEGMENTS, by = "segment") |>
+  filter(Length >= min_len, Length <= max_len)
+note("5. length within segment bounds", dat)
+
+## ---- Normalise strain names ------------------------------------------------
+## The same isolate can appear with differing whitespace, case and punctuation
+## across its eight records. Normalise before grouping. Imperfect
+## normalisation drops a strain as incomplete rather than merging two
+## different strains -- the safe failure direction.
+
+norm_strain <- function(x) {
+  x |>
+    str_trim() |>
+    str_replace_all("\\s+", " ") |>
+    str_remove("\\s*\\(H3N2\\)\\s*$") |>
+    str_to_upper()
+}
+
+dat <- dat |>
+  filter(!is.na(Isolate_Strain), Isolate_Strain != "") |>
+  mutate(strain = norm_strain(Isolate_Strain))
+note("6. has a strain name", dat)
+
+## ---- Filter 6b: explicit QC exclusions -------------------------------------
+## Strains removed after sequence-level QC (scripts/03b_qc_outliers.R).
+## Neither Organism_Name nor Genotype reliably gives subtype, so wrong-subtype
+## and chimeric records pass every metadata filter and can only be caught by
+## looking at the sequences themselves. One name per line; '#' comments allowed.
+##
+## Placement matters: this must run after norm_strain() is defined and after
+## dat$strain exists, i.e. here and nowhere earlier.
+
+EXCLUDE_FILE <- "data/exclude_strains.txt"
+if (file.exists(EXCLUDE_FILE)) {
+  raw_excl <- trimws(readLines(EXCLUDE_FILE))
+  raw_excl <- raw_excl[nzchar(raw_excl) & !startsWith(raw_excl, "#")]
+  if (length(raw_excl)) {
+    excl <- norm_strain(raw_excl)
+    hit  <- excl %in% dat$strain
+    if (any(!hit)) {
+      cat("  !! exclusion entries matching no strain:\n")
+      for (nm in excl[!hit]) cat("       ", nm, "\n", sep = "")
+    }
+    dat <- dat |> filter(!(strain %in% excl))
+    note(sprintf("6b. after %d QC exclusions", sum(hit)), dat)
+  }
+}
+
+## ---- Pick one record per strain x segment ----------------------------------
+## Preference order: finer date precision, then longer sequence, then the
+## alphabetically first accession (deterministic tie-break).
+
+best <- dat |>
+  mutate(prec_rank = match(date_precision, c("day", "month", "year"))) |>
+  arrange(strain, segment, prec_rank, desc(Length), Accession) |>
+  group_by(strain, segment) |>
+  slice(1) |>
+  ungroup()
+note("7. one record per strain x segment", best)
+
+## ---- Keep strains with all 8 segments --------------------------------------
+
+complete_strains <- best |>
+  count(strain, name = "n_seg") |>
+  filter(n_seg == 8) |>
+  pull(strain)
+
+panel <- best |> filter(strain %in% complete_strains)
+note("8. strains with all 8 segments", panel)
+
+if (length(complete_strains) == 0) {
+  stop("No strains have all 8 segments. Check the length thresholds in ",
+       "SEGMENTS -- lowering them is the usual fix.")
+}
+
+## ---- Per-strain summary for subsampling ------------------------------------
+## One row per strain: its year, its most common country, and how precise its
+## dates are. Prefer strains whose dates are day-resolution, since tip dating
+## is only as good as the dates.
+
+strain_tbl <- panel |>
+  group_by(strain) |>
+  summarise(
+    year       = first(year),
+    date       = first(Collection_Date[date_precision == "day"]) %||% first(Collection_Date),
+    n_day      = sum(date_precision == "day"),
+    country    = {
+      g <- str_trim(str_remove(Geo_Location, ":.*$"))
+      names(sort(table(g[g != ""]), decreasing = TRUE))[1] %||% NA_character_
+    },
+    total_len  = sum(Length),
+    .groups    = "drop"
+  )
+
+cat("\nCOMPLETE STRAINS PER YEAR (before subsampling)\n")
+yr_avail <- strain_tbl |> count(year, name = "available")
+for (y in YEAR_MIN:YEAR_MAX) {
+  n <- yr_avail$available[yr_avail$year == y]
+  n <- if (length(n) == 0) 0L else n
+  flag <- if (n < PER_YEAR) "  <-- short" else ""
+  cat(sprintf("  %d  %6s%s\n", y, format(n, big.mark = ","), flag))
+}
+
+## ---- Temporal subsample ----------------------------------------------------
+## PER_YEAR strains per year. Within a year, spread across countries: take at
+## most one strain per country until countries run out, then fill. Prefer
+## strains with day-resolution dates.
+
+pick_year <- function(df, k) {
+  df <- df |> arrange(desc(n_day), desc(total_len))
+  chosen <- character(0)
+  used_countries <- character(0)
+  ## first pass: one per country
+  for (i in seq_len(nrow(df))) {
+    if (length(chosen) >= k) break
+    ctry <- df$country[i]
+    if (is.na(ctry) || !(ctry %in% used_countries)) {
+      chosen <- c(chosen, df$strain[i])
+      if (!is.na(ctry)) used_countries <- c(used_countries, ctry)
+    }
+  }
+  ## second pass: fill from whatever is left
+  if (length(chosen) < k) {
+    rest <- setdiff(df$strain, chosen)
+    chosen <- c(chosen, head(rest, k - length(chosen)))
+  }
+  chosen
+}
+
+selected <- strain_tbl |>
+  group_split(year) |>
+  map(~ pick_year(.x, PER_YEAR)) |>
+  unlist()
+
+final <- panel |> filter(strain %in% selected)
+note("9. after temporal subsample", final)
+
+## ---- Outputs ---------------------------------------------------------------
+
+final_out <- final |>
+  select(accession = Accession, strain, segment, gene, class,
+         collection_date = Collection_Date, date_precision,
+         country = Geo_Location, length = Length,
+         genotype = Genotype) |>
+  arrange(segment, strain)
+
+write_csv(final_out, file.path(OUT_DIR, "metadata.csv"))
+writeLines(sort(unique(final_out$accession)),
+           file.path(OUT_DIR, "accessions_final.txt"))
+
+sampling <- final |>
+  distinct(strain, year, country = str_trim(str_remove(Geo_Location, ":.*$"))) |>
+  count(year, name = "strains_selected") |>
+  right_join(tibble(year = YEAR_MIN:YEAR_MAX), by = "year") |>
+  mutate(strains_selected = coalesce(strains_selected, 0L),
+         target = PER_YEAR,
+         shortfall = pmax(0L, target - strains_selected)) |>
+  arrange(year)
+write_csv(sampling, file.path(OUT_DIR, "sampling_summary.csv"))
+write_csv(attrition, file.path(OUT_DIR, "attrition.csv"))
+
+## ---- Report ----------------------------------------------------------------
+
+n_strains <- n_distinct(final_out$strain)
+
+cat("\n", strrep("=", 70), "\n", sep = "")
+cat("RESULT\n")
+cat(strrep("=", 70), "\n", sep = "")
+cat(sprintf("  strains selected : %d  (target %d)\n",
+            n_strains, PER_YEAR * (YEAR_MAX - YEAR_MIN + 1)))
+cat(sprintf("  sequences        : %d  (= %d x 8)\n", nrow(final_out), n_strains))
+cat(sprintf("  years covered    : %d of %d\n",
+            sum(sampling$strains_selected > 0), nrow(sampling)))
+
+short <- sampling |> filter(shortfall > 0)
+if (nrow(short)) {
+  cat("\n  Years below target:\n")
+  pwalk(short, function(year, strains_selected, target, shortfall)
+    cat(sprintf("    %d  got %d of %d\n", year, strains_selected, target)))
+  cat("\n  Options: accept and document, lower YEAR_MIN, or relax the\n")
+  cat("  length thresholds in SEGMENTS for the affected segments.\n")
+}
+
+cat("\n  per-segment sequence counts (should all equal n strains):\n")
+final_out |> count(segment, gene) |>
+  pwalk(function(segment, gene, n)
+    cat(sprintf("    %d %-4s %4d\n", segment, gene, n)))
+
+cat("\n  wrote:\n")
+for (f in c("metadata.csv", "accessions_final.txt",
+            "sampling_summary.csv", "attrition.csv")) {
+  cat("    ", file.path(OUT_DIR, f), "\n", sep = "")
+}
+
+cat("\n  Next: fetch sequences for these accessions, then align.\n")
+cat("  See DATA.md, 'Fetching the sequences'.\n\n")
+```
+
+```{r 02-fetch-sequences, eval=FALSE, echo=TRUE}
+## 02_fetch_sequences.R -----------------------------------------------------
+## Fetch nucleotide sequences for the 416 accessions selected by
+## 01_match_subsample.R and write one unaligned FASTA per segment.
+##
+## Only the final panel is downloaded (~416 sequences, a few hundred KB),
+## not the full GenBank holdings.
+##
+## Headers are written as:   STRAIN|YYYY-MM-DD
+## so IQ-TREE, TreeTime and MrBayes can all parse tip dates from the name.
+##
+## Outputs:
+##   data/raw/sequences_raw.fasta                 everything as fetched
+##   data/processed/segment{1..8}_{GENE}.fasta    per segment, renamed headers
+##
+## Usage:  Rscript scripts/02_fetch_sequences.R
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages({
+  library(rentrez); library(readr); library(dplyr); library(stringr); library(purrr)
+})
+
+ACC_FILE   <- "data/processed/accessions_final.txt"
+META_FILE  <- "data/processed/metadata.csv"
+RAW_FASTA  <- "data/raw/sequences_raw.fasta"
+OUT_DIR    <- "data/processed"
+BATCH      <- 100
+
+## NCBI API key raises 3 -> 10 requests/sec. Optional at this size.
+key <- Sys.getenv("NCBI_API_KEY", unset = "")
+if (nzchar(key)) { set_entrez_key(key); delay <- 0.11 } else { delay <- 0.34 }
+
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+
+## ---- Load the panel -------------------------------------------------------
+
+if (!file.exists(ACC_FILE)) stop("Missing ", ACC_FILE,
+                                 " -- run 01_match_subsample.R first.")
+
+accs <- readLines(ACC_FILE)
+meta <- read_csv(META_FILE, show_col_types = FALSE)
+
+cat("Accessions to fetch:", length(accs), "\n")
+cat("Strains:", n_distinct(meta$strain), "\n\n")
+
+## ---- Fetch ----------------------------------------------------------------
+## Cached: if the raw FASTA already holds every accession, skip the download.
+
+need_fetch <- TRUE
+if (file.exists(RAW_FASTA)) {
+  have <- readLines(RAW_FASTA)
+  have <- str_match(have[startsWith(have, ">")], "^>(\\S+)")[, 2]
+  if (all(accs %in% have)) {
+    cat("All accessions already present in ", RAW_FASTA, " -- skipping fetch.\n",
+        sep = "")
+    need_fetch <- FALSE
+  }
+}
+
+if (need_fetch) {
+  batches <- split(accs, ceiling(seq_along(accs) / BATCH))
+  cat("Fetching in", length(batches), "batches of up to", BATCH, "...\n")
+
+  out <- character(0)
+  for (i in seq_along(batches)) {
+    cat("  batch ", i, "/", length(batches), "\n", sep = "")
+    txt <- NULL
+    for (attempt in 1:4) {
+      txt <- try(entrez_fetch(db = "nuccore", id = batches[[i]],
+                              rettype = "fasta", retmode = "text"),
+                 silent = TRUE)
+      Sys.sleep(delay)
+      if (!inherits(txt, "try-error")) break
+      cat("    retry ", attempt, "\n", sep = "")
+      Sys.sleep(2 * attempt)
+    }
+    if (inherits(txt, "try-error") || is.null(txt)) {
+      stop("Fetch failed for batch ", i, ". Re-run; completed batches are kept.")
+    }
+    out <- c(out, txt)
+  }
+
+  writeLines(paste(out, collapse = ""), RAW_FASTA)
+  cat("\nWrote ", RAW_FASTA, "\n", sep = "")
+}
+
+## ---- Parse the FASTA ------------------------------------------------------
+
+lines <- readLines(RAW_FASTA)
+lines <- lines[nzchar(lines)]
+idx   <- which(startsWith(lines, ">"))
+
+seqs <- tibble(
+  header = lines[idx],
+  seq = map_chr(seq_along(idx), function(i) {
+    from <- idx[i] + 1
+    to   <- if (i < length(idx)) idx[i + 1] - 1 else length(lines)
+    if (from > to) "" else paste(lines[from:to], collapse = "")
+  })
+) |>
+  mutate(
+    accession = str_match(header, "^>(\\S+)")[, 2],
+    ## join key without the version suffix, in case of version drift
+    acc_stem  = str_remove(accession, "\\.\\d+$"),
+    length    = nchar(seq)
+  )
+
+cat("\nParsed ", nrow(seqs), " sequences from FASTA.\n", sep = "")
+
+## ---- Join to the panel metadata -------------------------------------------
+
+joined <- meta |>
+  mutate(acc_stem = str_remove(accession, "\\.\\d+$")) |>
+  left_join(select(seqs, acc_stem, seq, fetched_length = length),
+            by = "acc_stem")
+
+missing <- filter(joined, is.na(seq))
+if (nrow(missing) > 0) {
+  cat("\nWARNING: ", nrow(missing), " accessions returned no sequence:\n", sep = "")
+  print(as.data.frame(head(select(missing, accession, strain, gene), 10)))
+  cat("Affected strains will be incomplete. Consider dropping them.\n")
+}
+
+## Length sanity: fetched length should match the metadata length.
+mismatch <- joined |>
+  filter(!is.na(seq), abs(fetched_length - length) > 0)
+if (nrow(mismatch) > 0) {
+  cat("\nNote: ", nrow(mismatch),
+      " sequences differ in length from the metadata record ",
+      "(usually trailing-N trimming; harmless).\n", sep = "")
+}
+
+## ---- Write per-segment FASTA ----------------------------------------------
+## Header = STRAIN|DATE. Strain names are sanitised: Newick forbids
+## ( ) : ; , and whitespace, and several tools dislike '/' in tip labels.
+
+sanitise <- function(x) {
+  x |>
+    str_replace_all("[ /]", "_") |>
+    str_replace_all("[(),:;'\"\\[\\]]", "") |>
+    str_replace_all("_+", "_")
+}
+
+cat("\nWriting per-segment FASTA:\n")
+
+written <- joined |>
+  filter(!is.na(seq)) |>
+  group_by(segment, gene) |>
+  group_map(function(d, k) {
+    hdr <- sprintf(">%s|%s", sanitise(d$strain), d$collection_date)
+    path <- file.path(OUT_DIR, sprintf("segment%d_%s.fasta", k$segment, k$gene))
+    writeLines(as.vector(rbind(hdr, d$seq)), path)
+    cat(sprintf("  %-28s %3d sequences   mean length %6.0f bp\n",
+                basename(path), nrow(d), mean(nchar(d$seq))))
+    tibble(segment = k$segment, gene = k$gene, n = nrow(d), path = path)
+  }, .keep = TRUE) |>
+  bind_rows()
+
+## ---- Checks ---------------------------------------------------------------
+
+cat("\nCHECKS\n")
+
+n_expected <- n_distinct(meta$strain)
+ok_counts <- all(written$n == n_expected)
+cat(sprintf("  [%s] every segment has %d sequences\n",
+            if (ok_counts) "PASS" else "FAIL", n_expected))
+if (!ok_counts) {
+  print(as.data.frame(filter(written, n != n_expected)))
+}
+
+## Tip labels must be identical across segments, or the per-segment trees
+## are not comparable and the concatenation will fail.
+labels <- map(written$path, function(p) {
+  h <- readLines(p); sort(str_remove(h[startsWith(h, ">")], "^>"))
+})
+ok_labels <- length(unique(map_chr(labels, ~ paste(.x, collapse = "|")))) == 1
+cat(sprintf("  [%s] tip labels identical across all 8 segments\n",
+            if (ok_labels) "PASS" else "FAIL"))
+if (!ok_labels) {
+  cat("    Segments differ in their tip sets -- the design requires identical\n")
+  cat("    taxa. Check for duplicate or inconsistent strain names.\n")
+}
+
+## Ambiguity: heavy N content distorts both rate and selection estimates.
+amb <- joined |>
+  filter(!is.na(seq)) |>
+  mutate(n_frac = str_count(toupper(seq), "[^ACGT]") / nchar(seq)) |>
+  filter(n_frac > 0.01)
+if (nrow(amb) > 0) {
+  cat(sprintf("  [WARN] %d sequences have >1%% ambiguous bases\n", nrow(amb)))
+  print(as.data.frame(head(
+    select(arrange(amb, desc(n_frac)), strain, gene, n_frac), 5)))
+} else {
+  cat("  [PASS] no sequence exceeds 1% ambiguous bases\n")
+}
+
+cat("\n  Next: scripts/03_align.sh\n\n")
+```
+
+## Sequence-level quality control scripts {#app-qc}
+
+```{r 03b-qc-outliers, eval=FALSE, echo=TRUE}
+## 03b_qc_outliers.R --------------------------------------------------------
+## Sequence-level quality screen on the aligned segments.
+##
+## Why this exists: neither Organism_Name nor Genotype in the NCBI Virus
+## metadata reliably identifies subtype. A record annotated H3N2 can be an
+## H1N1pdm09 genome, a chimera, or a lab-adapted construct. Those records are
+## the right length and pass every metadata filter, so they can only be caught
+## by looking at the sequences themselves.
+##
+## Method: within each segment alignment, compute every sequence's median
+## uncorrected p-distance to the other 51. Divide by the segment's median of
+## those values. A genuine strain from either end of the 2000-2025 window
+## scores near 1; a wrong-subtype sequence scores several-fold higher.
+##
+## This script REPORTS ONLY. It drops nothing. Inspect the output, then add
+## the strains you choose to data/exclude_strains.txt.
+##
+## In:   data/processed/segment{1..8}_{GENE}_aligned.fasta
+##       data/processed/metadata.csv        (to map tip labels -> strain names)
+## Out:  results/qc_distance.csv            every sequence, every segment
+##       results/qc_candidates.txt          suggested exclusions, for review
+##
+## Usage:  Rscript scripts/03b_qc_outliers.R
+##         Rscript scripts/03b_qc_outliers.R 5     # use ratio cutoff 5
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages({
+  library(ape)
+})
+
+ALN_DIR  <- "data/processed"
+RES_DIR  <- "results"
+META     <- file.path(ALN_DIR, "metadata.csv")
+OUT_CSV  <- file.path(RES_DIR, "qc_distance.csv")
+OUT_TXT  <- file.path(RES_DIR, "qc_candidates.txt")
+
+args   <- commandArgs(trailingOnly = TRUE)
+CUTOFF <- if (length(args) >= 1) as.numeric(args[1]) else 3
+
+dir.create(RES_DIR, showWarnings = FALSE, recursive = TRUE)
+
+## ---- Same sanitisation 02_fetch_sequences.R applies to tip labels ---------
+
+sanitise <- function(x) {
+  x <- gsub("[ /]", "_", x)
+  x <- gsub("[(),:;'\"\\[\\]]", "", x)
+  gsub("_+", "_", x)
+}
+
+files <- sort(list.files(ALN_DIR, pattern = "^segment[1-8]_.*_aligned\\.fasta$",
+                         full.names = TRUE))
+if (length(files) != 8) {
+  stop("Expected 8 aligned FASTA in ", ALN_DIR, ", found ", length(files),
+       ". Run 03_align.sh first.")
+}
+
+## ---- Per-segment distance screen ------------------------------------------
+
+cat("\nPER-SEGMENT DISTANCE SCREEN\n")
+cat("  median p-distance of each sequence to the other 51,\n")
+cat("  as a ratio to that segment's median.\n\n")
+
+all_rows <- list()
+
+for (f in files) {
+  base <- sub("_aligned\\.fasta$", "", basename(f))
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+
+  aln <- read.dna(f, format = "fasta", as.matrix = TRUE)
+  d   <- dist.dna(aln, model = "raw", pairwise.deletion = TRUE,
+                  as.matrix = TRUE)
+  diag(d) <- NA_real_
+
+  med_each <- apply(d, 1, median, na.rm = TRUE)
+  max_each <- apply(d, 1, max,    na.rm = TRUE)
+  seg_med  <- median(med_each, na.rm = TRUE)
+  ratio    <- med_each / seg_med
+
+  rows <- data.frame(
+    segment      = seg,
+    gene         = gene,
+    label        = names(med_each),
+    median_dist  = round(as.numeric(med_each), 5),
+    max_dist     = round(as.numeric(max_each), 5),
+    segment_med  = round(seg_med, 5),
+    ratio        = round(as.numeric(ratio), 2),
+    stringsAsFactors = FALSE
+  )
+  all_rows[[base]] <- rows
+
+  top <- rows[order(-rows$ratio), ][1:5, ]
+  cat(sprintf("%-8s segment median %.5f\n", gene, seg_med))
+  for (k in seq_len(nrow(top))) {
+    flag <- if (top$ratio[k] >= CUTOFF) "  <-- flag" else ""
+    cat(sprintf("   %6.2fx  %.5f  %s%s\n",
+                top$ratio[k], top$median_dist[k], top$label[k], flag))
+  }
+  cat("\n")
+}
+
+qc <- do.call(rbind, all_rows)
+rownames(qc) <- NULL
+
+## ---- Map tip labels back to the original strain names ---------------------
+## 01_match_subsample.R filters on metadata strain names, which still contain
+## slashes; the FASTA labels are the sanitised form. Join them so the
+## exclusion list can be written in the form 01 will actually match.
+
+strain_of <- rep(NA_character_, nrow(qc))
+if (file.exists(META)) {
+  meta <- utils::read.csv(META, stringsAsFactors = FALSE)
+  key  <- paste0(sanitise(meta$strain), "|", meta$collection_date)
+  lut  <- meta$strain[!duplicated(key)]
+  names(lut) <- key[!duplicated(key)]
+  strain_of <- unname(lut[qc$label])
+} else {
+  warning("No ", META, " -- candidate list will use sanitised labels.")
+}
+qc$strain <- ifelse(is.na(strain_of), qc$label, strain_of)
+
+qc <- qc[, c("segment", "gene", "strain", "label", "median_dist",
+             "max_dist", "segment_med", "ratio")]
+utils::write.csv(qc, OUT_CSV, row.names = FALSE)
+
+## ---- Cross-segment summary ------------------------------------------------
+## A wrong-subtype genome is flagged in several segments at once. A single
+## odd segment is more likely a chimera or a one-off bad record. Both are
+## worth excluding, but the distinction is informative, so report it.
+
+flagged <- qc[qc$ratio >= CUTOFF, ]
+
+cat(strrep("=", 72), "\n", sep = "")
+cat(sprintf("CANDIDATES  (ratio >= %g in at least one segment)\n", CUTOFF))
+cat(strrep("=", 72), "\n", sep = "")
+
+if (nrow(flagged) == 0) {
+  cat("\n  None. No sequence exceeds the cutoff in any segment.\n\n")
+} else {
+  by_strain <- split(flagged, flagged$strain)
+  summ <- data.frame(
+    strain     = names(by_strain),
+    n_segments = vapply(by_strain, nrow, integer(1)),
+    max_ratio  = vapply(by_strain, function(x) max(x$ratio), numeric(1)),
+    segments   = vapply(by_strain,
+                        function(x) paste(x$gene[order(-x$ratio)],
+                                          collapse = " "), character(1)),
+    stringsAsFactors = FALSE
+  )
+  summ <- summ[order(-summ$max_ratio), ]
+
+  cat("\n")
+  for (k in seq_len(nrow(summ))) {
+    cat(sprintf("  %-38s  %d/8 segments  max %6.2fx   %s\n",
+                summ$strain[k], summ$n_segments[k],
+                summ$max_ratio[k], summ$segments[k]))
+  }
+
+  writeLines(summ$strain, OUT_TXT)
+  cat("\n  Candidate strain names written to ", OUT_TXT, "\n", sep = "")
+  cat("  NOTHING HAS BEEN DROPPED. To act on these, copy the lines you\n")
+  cat("  accept into data/exclude_strains.txt and re-run 01 -> 02 -> 03.\n")
+}
+
+cat("\n  full table: ", OUT_CSV, "\n\n", sep = "")
+```
+
+```{r 03c-chimera-scan, eval=FALSE, echo=TRUE}
+## 03c_chimera_scan.R -------------------------------------------------------
+## Systematic recombination / chimera screen across all eight alignments.
+##
+## 03b catches sequences that are divergent OVERALL. It cannot catch a
+## sequence whose divergence is concentrated in one block, because averaging
+## over the full length dilutes it: a 500 bp block at 20% divergence inside a
+## 2400 bp sequence raises the overall p-distance by only ~0.04.
+##
+## This screen slides a window along each sequence, compares it to the
+## consensus of the alignment, and flags sequences carrying a CONTIGUOUS RUN
+## of high-divergence windows. That is the signature of a chimeric or
+## mis-assembled record. Uniformly diverged sequences -- the oldest strains in
+## a long time series -- produce scattered flags, not runs, and are not
+## reported.
+##
+## Found this way during development:
+##   A/FREDERICO_WESTPHALEN/LACENRS-2130/2012  PB2, ~500 bp block at 15-21%
+##
+## In:   data/processed/segment{1..8}_{GENE}_aligned.fasta
+## Out:  results/qc_chimera.csv       every sequence, every segment
+##       prints candidates
+##
+## Usage:  Rscript scripts/03c_chimera_scan.R
+##         Rscript scripts/03c_chimera_scan.R 100 0.08 3
+##           window(bp)  min absolute divergence  min consecutive windows
+##
+## REPORTS ONLY. Drops nothing.
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages(library(ape))
+
+args    <- commandArgs(trailingOnly = TRUE)
+W       <- if (length(args) >= 1) as.integer(args[1]) else 100
+MIN_ABS <- if (length(args) >= 2) as.numeric(args[2]) else 0.08
+MIN_RUN <- if (length(args) >= 3) as.integer(args[3]) else 3
+
+ALN_DIR <- "data/processed"
+RES_DIR <- "results"
+META    <- file.path(ALN_DIR, "metadata.csv")
+OUT_CSV <- file.path(RES_DIR, "qc_chimera.csv")
+
+dir.create(RES_DIR, showWarnings = FALSE, recursive = TRUE)
+
+sanitise <- function(x) {
+  x <- gsub("[ /]", "_", x)
+  x <- gsub("[(),:;'\"\\[\\]]", "", x)
+  gsub("_+", "_", x)
+}
+
+bases <- c("a", "c", "g", "t")
+
+files <- sort(list.files(ALN_DIR, pattern = "^segment[1-8]_.*_aligned\\.fasta$",
+                         full.names = TRUE))
+if (length(files) != 8) {
+  stop("Expected 8 aligned FASTA in ", ALN_DIR, ", found ", length(files))
+}
+
+cat("\nCHIMERA / RECOMBINATION SCREEN\n")
+cat(sprintf("  window %d bp | flag a window at divergence >= %.3f |\n", W, MIN_ABS))
+cat(sprintf("  report a sequence at >= %d consecutive flagged windows\n\n", MIN_RUN))
+
+longest_run <- function(v) {
+  if (!any(v)) return(list(len = 0L, from = NA_integer_, to = NA_integer_))
+  r <- rle(v)
+  i <- which(r$values)
+  best <- i[which.max(r$lengths[i])]
+  ends <- cumsum(r$lengths)
+  list(len  = r$lengths[best],
+       from = ends[best] - r$lengths[best] + 1L,
+       to   = ends[best])
+}
+
+rows <- list()
+
+for (f in files) {
+  base <- sub("_aligned\\.fasta$", "", basename(f))
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+
+  m <- tolower(as.character(read.dna(f, format = "fasta", as.matrix = TRUE)))
+  n <- nrow(m); L <- ncol(m)
+
+  ## One consensus per alignment. At n = 52 the self-inclusion bias from not
+  ## excluding each sequence in turn is negligible, and it keeps this fast.
+  cons <- apply(m, 2, function(col) {
+    tb <- table(col[col %in% bases])
+    if (length(tb)) names(which.max(tb)) else NA_character_
+  })
+
+  consmat <- matrix(rep(cons, each = n), nrow = n)
+  ok      <- matrix(m %in% bases, nrow = n) & !is.na(consmat)
+  mism    <- ok & (m != consmat)
+
+  starts <- seq(1, L, by = W)
+  dw <- vapply(starts, function(p) {
+    idx <- p:min(p + W - 1, L)
+    num <- rowSums(mism[, idx, drop = FALSE])
+    den <- rowSums(ok[,   idx, drop = FALSE])
+    ifelse(den < W / 4, NA_real_, num / den)
+  }, numeric(n))
+  if (is.null(dim(dw))) dw <- matrix(dw, nrow = n)
+
+  win_med <- apply(dw, 2, median, na.rm = TRUE)
+
+  for (i in seq_len(n)) {
+    d    <- dw[i, ]
+    flag <- !is.na(d) & d >= MIN_ABS & d >= 3 * pmax(win_med, 1e-6)
+    run  <- longest_run(flag)
+    rows[[length(rows) + 1]] <- data.frame(
+      segment      = seg,
+      gene         = gene,
+      label        = rownames(m)[i],
+      max_window_d = round(max(d, na.rm = TRUE), 4),
+      overall_d    = round(mean(d, na.rm = TRUE), 4),
+      n_flagged    = sum(flag),
+      longest_run  = as.integer(run$len),
+      block_from   = if (is.na(run$from)) NA_integer_ else starts[run$from],
+      block_to     = if (is.na(run$to)) NA_integer_ else
+                       min(starts[run$to] + W - 1L, L),
+      stringsAsFactors = FALSE
+    )
+  }
+  cat(sprintf("  %-5s scanned  (%d sequences, %d windows)\n", gene, n, length(starts)))
+}
+
+qc <- do.call(rbind, rows)
+
+## Map sanitised tip labels back to strain names for the exclusion list.
+if (file.exists(META)) {
+  meta <- utils::read.csv(META, stringsAsFactors = FALSE)
+  key  <- paste0(sanitise(meta$strain), "|", meta$collection_date)
+  lut  <- meta$strain[!duplicated(key)]
+  names(lut) <- key[!duplicated(key)]
+  qc$strain <- unname(lut[qc$label])
+  qc$strain[is.na(qc$strain)] <- qc$label[is.na(qc$strain)]
+} else {
+  qc$strain <- qc$label
+}
+
+qc <- qc[, c("segment", "gene", "strain", "label", "overall_d",
+             "max_window_d", "n_flagged", "longest_run",
+             "block_from", "block_to")]
+utils::write.csv(qc, OUT_CSV, row.names = FALSE)
+
+hits <- qc[qc$longest_run >= MIN_RUN, ]
+hits <- hits[order(-hits$longest_run, -hits$max_window_d), ]
+
+cat("\n", strrep("=", 76), "\n", sep = "")
+cat(sprintf("CANDIDATES  (>= %d consecutive windows at >= %.3f divergence)\n",
+            MIN_RUN, MIN_ABS))
+cat(strrep("=", 76), "\n", sep = "")
+
+if (nrow(hits) == 0) {
+  cat("\n  None. No sequence carries a contiguous high-divergence block.\n\n")
+} else {
+  cat("\n")
+  for (k in seq_len(nrow(hits))) {
+    cat(sprintf("  %-36s  %-4s  %d windows  %d-%d bp  max %.3f  overall %.3f\n",
+                hits$strain[k], hits$gene[k], hits$longest_run[k],
+                hits$block_from[k], hits$block_to[k],
+                hits$max_window_d[k], hits$overall_d[k]))
+  }
+  cat("\n  Inspect any of these with:\n")
+  cat("    Rscript scripts/qc_window_scan.R \\\n")
+  cat("      data/processed/segment<N>_<GENE>_aligned.fasta <PATTERN> 100\n")
+  cat("\n  NOTHING HAS BEEN DROPPED.\n")
+}
+
+cat("\n  full table: ", OUT_CSV, "\n\n", sep = "")
+```
+
+```{r qc-window-scan, eval=FALSE, echo=TRUE}
+## qc_window_scan.R ---------------------------------------------------------
+## Is a suspect sequence uniformly divergent, or divergent in a block?
+##
+## Uniform divergence along the length  -> a real, more-diverged lineage.
+## Divergence concentrated in a window  -> recombinant / chimeric / misassembled.
+##
+## For the target sequence and for every other sequence, computes p-distance
+## to the consensus of the remaining taxa in sliding windows, then reports the
+## target against the distribution of its peers window by window.
+##
+## Usage:
+##   Rscript scripts/qc_window_scan.R <aligned.fasta> <strain_regex> [window]
+##
+## Example:
+##   Rscript scripts/qc_window_scan.R \
+##     data/processed/segment1_PB2_aligned.fasta FREDERICO 100
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages(library(ape))
+
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) < 2) stop("Usage: qc_window_scan.R <aligned.fasta> <regex> [window]")
+aln_file <- args[1]
+pattern  <- args[2]
+W        <- if (length(args) >= 3) as.integer(args[3]) else 100
+
+aln <- read.dna(aln_file, format = "fasta", as.matrix = TRUE)
+m   <- tolower(as.character(aln))
+labs <- rownames(m)
+
+tgt <- grep(pattern, labs)
+if (length(tgt) != 1) {
+  stop("Pattern '", pattern, "' matched ", length(tgt), " sequences:\n  ",
+       paste(labs[tgt], collapse = "\n  "))
+}
+
+cat("\n  alignment : ", basename(aln_file), "  (", ncol(m), " columns)\n", sep = "")
+cat("  target    : ", labs[tgt], "\n", sep = "")
+cat("  window    : ", W, " bp\n\n", sep = "")
+
+bases <- c("a", "c", "g", "t")
+
+## Consensus of everything except the sequence being scored, recomputed per
+## sequence so the target is not compared against a consensus it helped define.
+consensus_excluding <- function(i) {
+  sub <- m[-i, , drop = FALSE]
+  apply(sub, 2, function(col) {
+    tb <- table(col[col %in% bases])
+    if (length(tb)) names(which.max(tb)) else NA_character_
+  })
+}
+
+win_dist <- function(i) {
+  cons <- consensus_excluding(i)
+  s    <- m[i, ]
+  starts <- seq(1, ncol(m), by = W)
+  vapply(starts, function(p) {
+    idx <- p:min(p + W - 1, ncol(m))
+    ok  <- s[idx] %in% bases & !is.na(cons[idx])
+    if (sum(ok) < W / 4) NA_real_ else mean(s[idx][ok] != cons[idx][ok])
+  }, numeric(1))
+}
+
+starts <- seq(1, ncol(m), by = W)
+tgt_d  <- win_dist(tgt)
+others <- vapply(setdiff(seq_len(nrow(m)), tgt), win_dist, numeric(length(starts)))
+
+oth_med <- apply(others, 1, median, na.rm = TRUE)
+oth_p95 <- apply(others, 1, quantile, probs = 0.95, na.rm = TRUE)
+
+cat(sprintf("  %-12s %9s %9s %9s %7s\n",
+            "window", "target", "median", "p95", "ratio"))
+for (k in seq_along(starts)) {
+  to  <- min(starts[k] + W - 1, ncol(m))
+  rat <- if (!is.na(oth_med[k]) && oth_med[k] > 0) tgt_d[k] / oth_med[k] else NA_real_
+  flag <- if (!is.na(tgt_d[k]) && !is.na(oth_p95[k]) && tgt_d[k] > oth_p95[k]) " *" else ""
+  cat(sprintf("  %5d-%-6d %9.4f %9.4f %9.4f %7.2f%s\n",
+              starts[k], to, tgt_d[k], oth_med[k], oth_p95[k], rat, flag))
+}
+
+n_flag <- sum(tgt_d > oth_p95, na.rm = TRUE)
+n_win  <- sum(!is.na(tgt_d))
+cat(sprintf("\n  above the 95th percentile of other sequences in %d of %d windows\n",
+            n_flag, n_win))
+cat("  (* marks those windows)\n\n")
+cat("  Scattered flags across the length  -> genuinely diverged, keep it.\n")
+cat("  Flags clustered in a contiguous block -> chimeric, exclude it.\n\n")
+```
+
+## Alignment script {#app-align}
+
+```{bash app-03-align, eval=FALSE, echo=TRUE}
+#!/usr/bin/env bash
+## 03_align.sh --------------------------------------------------------------
+## Per-segment nucleotide alignment with MAFFT.
+##
+## These whole-segment alignments (coding region plus 5'/3' UTR) are the input
+## for the trees (stage 4), the Bayesian run (stage 5) and the tip-dated clock
+## (stage 6). They are NOT suitable for HyPhy: the codon methods in stage 7
+## need in-frame CDS, which is built separately.
+##
+## In:   data/processed/segment{1..8}_{GENE}.fasta
+## Out:  data/processed/segment{1..8}_{GENE}_aligned.fasta
+##       results/03_align.log
+##       results/alignment_stats.csv
+##
+## Usage:   conda activate h3n2
+##          bash scripts/03_align.sh
+##          STRATEGY=auto bash scripts/03_align.sh     # faster, less accurate
+## ---------------------------------------------------------------------------
+
+set -euo pipefail
+
+IN_DIR="data/processed"
+OUT_DIR="data/processed"
+RES_DIR="results"
+LOG="${RES_DIR}/03_align.log"
+STATS="${RES_DIR}/alignment_stats.csv"
+
+THREADS="${THREADS:-4}"
+STRATEGY="${STRATEGY:-linsi}"   # linsi = L-INS-i (accurate); auto = MAFFT --auto
+EXPECTED_N=52
+
+mkdir -p "$RES_DIR"
+
+## ---- Preflight ------------------------------------------------------------
+
+for tool in mafft seqkit; do
+  command -v "$tool" >/dev/null 2>&1 || {
+    echo "ERROR: $tool not on PATH. Did you 'conda activate h3n2'?" >&2
+    exit 1
+  }
+done
+
+case "$STRATEGY" in
+  linsi) MAFFT_ARGS=(--localpair --maxiterate 1000) ;;
+  auto)  MAFFT_ARGS=(--auto) ;;
+  *)     echo "ERROR: STRATEGY must be 'linsi' or 'auto', got '$STRATEGY'" >&2
+         exit 1 ;;
+esac
+
+{
+  echo "03_align.sh"
+  echo "date      : $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "mafft     : $(mafft --version 2>&1 | head -1)"
+  echo "seqkit    : $(seqkit version 2>&1 | head -1)"
+  echo "strategy  : $STRATEGY  (${MAFFT_ARGS[*]})"
+  echo "threads   : $THREADS"
+  echo
+} > "$LOG"
+
+## ---- Collect inputs -------------------------------------------------------
+## Match segment1..8 but skip anything already aligned, so re-running is safe.
+
+shopt -s nullglob
+inputs=()
+for f in "$IN_DIR"/segment[1-8]_*.fasta; do
+  case "$f" in *_aligned.fasta) continue ;; esac
+  inputs+=("$f")
+done
+
+if [ "${#inputs[@]}" -ne 8 ]; then
+  echo "ERROR: expected 8 input FASTA files in $IN_DIR, found ${#inputs[@]}" >&2
+  printf '  %s\n' "${inputs[@]}" >&2
+  exit 1
+fi
+
+## ---- Align ----------------------------------------------------------------
+
+echo "ALIGNING"
+for f in "${inputs[@]}"; do
+  base="$(basename "$f" .fasta)"
+  out="${OUT_DIR}/${base}_aligned.fasta"
+
+  printf '  %-24s ' "$base"
+  echo "=== $base ===" >> "$LOG"
+
+  start=$SECONDS
+  mafft "${MAFFT_ARGS[@]}" --thread "$THREADS" --preservecase "$f" \
+    > "$out" 2>> "$LOG"
+  elapsed=$(( SECONDS - start ))
+
+  len=$(seqkit fx2tab -nl "$out" | head -1 | awk '{print $NF}')
+  printf '%6s bp   %3ds\n' "$len" "$elapsed"
+done
+
+## ---- Checks ---------------------------------------------------------------
+
+echo
+echo "CHECKS"
+fail=0
+
+echo "segment,gene,n_seqs,aln_length,multiple_of_3,gap_fraction" > "$STATS"
+
+for f in "${inputs[@]}"; do
+  base="$(basename "$f" .fasta)"
+  out="${OUT_DIR}/${base}_aligned.fasta"
+  seg="${base%%_*}"; seg="${seg#segment}"
+  gene="${base#*_}"
+
+  read -r n min max <<< "$(seqkit stats -T "$out" | awk 'NR==2 {print $4, $6, $8}')"
+
+  # An alignment must be rectangular: every sequence the same length.
+  if [ "$min" != "$max" ]; then
+    echo "  [FAIL] $base: ragged alignment ($min..$max bp)"
+    fail=1
+  fi
+
+  if [ "$n" -ne "$EXPECTED_N" ]; then
+    echo "  [FAIL] $base: $n sequences, expected $EXPECTED_N"
+    fail=1
+  fi
+
+  if [ $(( max % 3 )) -eq 0 ]; then mod3="yes"; else mod3="no"; fi
+
+  gapfrac=$(awk '/^>/ {next}
+                 {t += length($0); g += gsub(/-/, "-")}
+                 END {if (t > 0) printf "%.4f", g/t; else printf "NA"}' "$out")
+
+  echo "$seg,$gene,$n,$max,$mod3,$gapfrac" >> "$STATS"
+done
+
+## Tip labels must be identical across all eight alignments, or the
+## per-segment rate estimates are not comparable and concatenation will fail.
+ref_labels=""
+ref_name=""
+for f in "${inputs[@]}"; do
+  base="$(basename "$f" .fasta)"
+  out="${OUT_DIR}/${base}_aligned.fasta"
+  labels="$(grep '^>' "$out" | sed 's/^>//' | sort)"
+  if [ -z "$ref_labels" ]; then
+    ref_labels="$labels"
+    ref_name="$base"
+  elif [ "$labels" != "$ref_labels" ]; then
+    echo "  [FAIL] $base: tip labels differ from $ref_name"
+    diff <(printf '%s\n' "$ref_labels") <(printf '%s\n' "$labels") | head -6
+    fail=1
+  fi
+done
+
+if [ "$fail" -eq 0 ]; then
+  echo "  [PASS] 8 alignments, $EXPECTED_N sequences each, identical tip labels"
+fi
+
+echo
+if command -v column >/dev/null 2>&1; then
+  column -s, -t "$STATS"
+else
+  awk -F, '{printf "%-8s %-5s %-7s %-11s %-14s %s\n", $1,$2,$3,$4,$5,$6}' "$STATS"
+fi
+echo
+echo "  log   : $LOG"
+echo "  stats : $STATS"
+echo
+echo "  Next: eyeball one alignment before trusting all eight, e.g."
+echo "    seqkit head -n 3 ${OUT_DIR}/segment4_HA_aligned.fasta | less -S"
+
+exit "$fail"
+```
+
+## Model selection and phylogenetic inference script {#app-modelfinder}
+
+```{bash app-04-modelfinder-trees, eval=FALSE, echo=TRUE}
+#!/usr/bin/env bash
+## 04_modelfinder_trees.sh --------------------------------------------------
+## Model selection and maximum-likelihood trees, per segment and concatenated.
+##
+## For each of the eight segments:
+##   ModelFinder (-m MFP)        best-fit substitution model by BIC
+##   ML tree                     1000 ultrafast bootstraps + 1000 SH-aLRT
+##
+## Then one concatenated analysis partitioned by segment (-p), which assumes a
+## single shared history. Reassortment violates that assumption, so this tree
+## is the null the per-segment trees are compared against, not "the" phylogeny.
+##
+## In:   data/processed/segment{1..8}_{GENE}_aligned.fasta
+## Out:  results/segment{N}_{GENE}.treefile  .iqtree  .log  .contree
+##       results/concat_partitioned.*
+##       results/model_selection.csv
+##       results/tree_summary.csv
+##
+## Usage:   conda activate h3n2
+##          bash scripts/04_modelfinder_trees.sh
+##          FORCE=1 bash scripts/04_modelfinder_trees.sh    # redo everything
+##          BOOT=100 bash scripts/04_modelfinder_trees.sh   # quick test run
+## ---------------------------------------------------------------------------
+
+set -euo pipefail
+
+ALN_DIR="data/processed"
+RES_DIR="results"
+CONCAT_DIR="${RES_DIR}/concat_input"
+MODELS_CSV="${RES_DIR}/model_selection.csv"
+TREES_CSV="${RES_DIR}/tree_summary.csv"
+
+IQ="${IQTREE:-iqtree3}"
+BOOT="${BOOT:-1000}"
+THREADS="${THREADS:-AUTO}"
+SEED="${SEED:-20261203}"
+FORCE="${FORCE:-0}"
+
+## Plain string, not an array: macOS still ships bash 3.2, where an empty
+## "${arr[@]}" trips `set -u`. Unquoted $REDO expands to nothing when empty.
+REDO=""
+if [ "$FORCE" = "1" ]; then REDO="--redo"; fi
+
+mkdir -p "$RES_DIR"
+
+## ---- Preflight ------------------------------------------------------------
+
+command -v "$IQ" >/dev/null 2>&1 || {
+  echo "ERROR: '$IQ' not on PATH. Did you 'conda activate h3n2'?" >&2
+  echo "       If your binary is named differently: IQTREE=iqtree bash $0" >&2
+  exit 1
+}
+command -v Rscript >/dev/null 2>&1 || {
+  echo "ERROR: Rscript not on PATH (needed for the tree summary)." >&2; exit 1; }
+
+echo "IQ-TREE : $("$IQ" --version 2>&1 | head -1)"
+echo "boot    : $BOOT ultrafast + $BOOT SH-aLRT"
+echo "seed    : $SEED"
+echo
+
+shopt -s nullglob
+alns=( "$ALN_DIR"/segment[1-8]_*_aligned.fasta )
+if [ "${#alns[@]}" -ne 8 ]; then
+  echo "ERROR: expected 8 aligned FASTA, found ${#alns[@]}. Run 03_align.sh first." >&2
+  exit 1
+fi
+
+## ---- Per-segment trees ----------------------------------------------------
+
+echo "PER-SEGMENT TREES"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"      # segment4_HA
+  prefix="${RES_DIR}/${base}"
+
+  if [ -s "${prefix}.treefile" ] && [ "$FORCE" != "1" ]; then
+    echo "  $base  (exists, skipping -- FORCE=1 to redo)"
+    continue
+  fi
+
+  printf '  %-16s ' "$base"
+  start=$SECONDS
+  "$IQ" -s "$aln" \
+        -m MFP \
+        -B "$BOOT" --alrt "$BOOT" \
+        -T "$THREADS" \
+        --seed "$SEED" \
+        --prefix "$prefix" \
+        --quiet $REDO \
+    || { echo "FAILED -- see ${prefix}.log"; exit 1; }
+  printf 'done  %3ds\n' $(( SECONDS - start ))
+done
+
+## ---- Concatenated, partitioned by segment ---------------------------------
+## -p gives an edge-linked proportional partition model: one set of branch
+## lengths, each partition free to scale. ModelFinder picks a model per
+## partition.
+
+echo
+echo "CONCATENATED (partitioned by segment)"
+rm -rf "$CONCAT_DIR"; mkdir -p "$CONCAT_DIR"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  gene="${base#*_}"
+  cp "$aln" "${CONCAT_DIR}/${gene}.fasta"
+done
+
+concat_prefix="${RES_DIR}/concat_partitioned"
+if [ -s "${concat_prefix}.treefile" ] && [ "$FORCE" != "1" ]; then
+  echo "  (exists, skipping -- FORCE=1 to redo)"
+else
+  printf '  running  '
+  start=$SECONDS
+  "$IQ" -p "$CONCAT_DIR" \
+        -m MFP \
+        -B "$BOOT" --alrt "$BOOT" \
+        -T "$THREADS" \
+        --seed "$SEED" \
+        --prefix "$concat_prefix" \
+        --quiet $REDO \
+    || { echo "FAILED -- see ${concat_prefix}.log"; exit 1; }
+  printf 'done  %3ds\n' $(( SECONDS - start ))
+fi
+
+## ---- Collect model selection ----------------------------------------------
+
+echo
+echo "MODEL SELECTION"
+echo "segment,gene,aln_length,best_model_BIC,log_likelihood,n_identical_seqs" > "$MODELS_CSV"
+
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  seg="${base%%_*}"; seg="${seg#segment}"
+  gene="${base#*_}"
+  iqfile="${RES_DIR}/${base}.iqtree"
+
+  model=$(grep -m1 'Best-fit model according to BIC' "$iqfile" 2>/dev/null \
+          | sed 's/.*: *//' | tr -d '\r' || true)
+  logl=$(grep -m1 'Log-likelihood of the tree' "$iqfile" 2>/dev/null \
+          | sed 's/.*: *//' | awk '{print $1}' || true)
+  alnlen=$(grep -m1 'Input data:' "$iqfile" 2>/dev/null \
+          | sed 's/.*with *//' | awk '{print $1}' || true)
+  ident=$(grep -c 'is identical to' "${RES_DIR}/${base}.log" 2>/dev/null || true)
+
+  echo "$seg,$gene,${alnlen:-NA},${model:-NA},${logl:-NA},${ident:-0}" >> "$MODELS_CSV"
+done
+
+## ---- Tree summary: polytomies and zero-length branches --------------------
+## Conserved segments contain sequences identical between strains collected
+## years apart. Those give zero-length branches. The asymmetry between the
+## conserved internal segments and HA/NA is a result in its own right, and it
+## also matters for stage 6: TreeTime wants a binary tree.
+
+SUMMARY_R="$(mktemp -t treesummary.XXXXXX).R"
+trap 'rm -f "$SUMMARY_R"' EXIT
+cat > "$SUMMARY_R" <<'RSCRIPT'
+suppressPackageStartupMessages(library(ape))
+args    <- commandArgs(trailingOnly = TRUE)
+res_dir <- args[1]; out_csv <- args[2]
+
+files <- list.files(res_dir, pattern = "^segment[1-8]_.*\\.treefile$",
+                    full.names = TRUE)
+files <- sort(files)
+
+rows <- lapply(files, function(f) {
+  base <- sub("\\.treefile$", "", basename(f))
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+  tr   <- read.tree(f)
+  el   <- tr$edge.length
+  tol  <- 1e-8
+  data.frame(
+    segment          = seg,
+    gene             = gene,
+    n_tips           = length(tr$tip.label),
+    n_branches       = length(el),
+    n_zero_branches  = sum(el < tol),
+    pct_zero         = round(100 * sum(el < tol) / length(el), 1),
+    total_tree_length = round(sum(el), 5),
+    is_binary        = is.binary(tr)
+  )
+})
+
+df <- do.call(rbind, rows)
+df <- df[order(df$segment), ]
+write.csv(df, out_csv, row.names = FALSE)
+print(df, row.names = FALSE)
+RSCRIPT
+
+Rscript --vanilla "$SUMMARY_R" "$RES_DIR" "$TREES_CSV"
+
+## ---- Report ---------------------------------------------------------------
+
+echo
+echo "MODELS"
+if command -v column >/dev/null 2>&1; then
+  column -s, -t "$MODELS_CSV"
+else
+  awk -F, '{printf "%-8s %-5s %-11s %-22s %-16s %s\n", $1,$2,$3,$4,$5,$6}' "$MODELS_CSV"
+fi
+
+echo
+echo "  models : $MODELS_CSV"
+echo "  trees  : $TREES_CSV"
+echo "  per-segment treefiles: ${RES_DIR}/segment{1..8}_*.treefile"
+echo "  concatenated         : ${concat_prefix}.treefile"
+echo
+echo "  Next: stage 5 (MrBayes) or stage 6 (tip-dated clock)."
+```
+
+## Bayesian inference script {#app-mrbayes}
+
+```{bash app-05-mrbayes, eval=FALSE, echo=TRUE}
+#!/usr/bin/env bash
+## 05_mrbayes.sh ------------------------------------------------------------
+## Bayesian phylogeny per segment, as a method comparison against the
+## maximum-likelihood trees from stage 4.
+##
+## Full 52-taxon set: at this size MrBayes is tractable, so both methods see
+## identical data and the comparison is clean.
+##
+## Substitution model. ModelFinder selected restricted models per segment
+## (K3Pu, TIM, TVM, TPM2, HKY). MrBayes cannot parameterise those directly --
+## it offers nst=1, 2, or 6 -- so every segment is run under GTR+I+G
+## (nst=6, rates=invgamma), which contains all of them as special cases. The
+## cost is a few extra free parameters, which at 52 taxa and 900-2400 sites
+## is not a practical concern. Set MIXED=1 to use nst=mixed instead, which
+## averages over substitution models within the MCMC.
+##
+## Convergence. Rather than a fixed chain length, the runs use a stop rule and
+## halt when the average standard deviation of split frequencies falls below
+## 0.01, capped at NGEN generations. Report ASDSF, PSRF and ESS.
+##
+## Taxon labels. NEXUS treats '-' as punctuation and MrBayes is unhappy with
+## '|', so labels are rewritten STRAIN_YYYY_MM_DD. The mapping back to the
+## original tip labels is written to results/mrbayes/label_map.csv.
+##
+## In:   data/processed/segment{1..8}_{GENE}_aligned.fasta
+## Out:  results/mrbayes/<base>.con.tre  .pstat  .tstat  .lstat  .mcmc  .log
+##       results/mrbayes/label_map.csv
+##
+## Usage:  conda activate h3n2
+##         bash scripts/05_mrbayes.sh
+##         nohup bash scripts/05_mrbayes.sh > mb.out 2>&1 &   # long runs
+##         NGEN=2000000 bash scripts/05_mrbayes.sh
+##         ONLY=segment4_HA bash scripts/05_mrbayes.sh
+## ---------------------------------------------------------------------------
+
+set -euo pipefail
+
+ALN_DIR="data/processed"
+MB_DIR="results/mrbayes"
+
+NGEN="${NGEN:-10000000}"
+SAMPLEFREQ="${SAMPLEFREQ:-1000}"
+DIAGNFREQ="${DIAGNFREQ:-5000}"
+STOPVAL="${STOPVAL:-0.01}"
+NRUNS="${NRUNS:-2}"
+NCHAINS="${NCHAINS:-4}"
+BURNIN="${BURNIN:-0.25}"
+SEED="${SEED:-20261203}"
+MIXED="${MIXED:-0}"
+FORCE="${FORCE:-0}"
+ONLY="${ONLY:-}"
+
+command -v mb >/dev/null 2>&1 || { echo "ERROR: mb not on PATH. conda activate h3n2" >&2; exit 1; }
+command -v Rscript >/dev/null 2>&1 || { echo "ERROR: Rscript not on PATH." >&2; exit 1; }
+
+mkdir -p "$MB_DIR"
+
+if [ "$MIXED" = "1" ]; then LSET="lset nst=mixed rates=invgamma;"
+else                        LSET="lset nst=6 rates=invgamma;"; fi
+
+echo "MrBayes  : $(mb -v 2>&1 | grep -i -m1 version || echo 'version unknown')"
+echo "model    : ${LSET}"
+echo "chains   : $NRUNS runs x $NCHAINS chains"
+echo "stop     : ASDSF < $STOPVAL, cap $NGEN generations"
+echo
+
+shopt -s nullglob
+alns=( "$ALN_DIR"/segment[1-8]_*_aligned.fasta )
+[ "${#alns[@]}" -eq 8 ] || { echo "ERROR: need 8 alignments, found ${#alns[@]}" >&2; exit 1; }
+
+## ---- FASTA -> NEXUS, with a MrBayes block ---------------------------------
+
+NEX_R="$(mktemp -t mknexus.XXXXXX).R"
+trap 'rm -f "$NEX_R"' EXIT
+cat > "$NEX_R" <<'RSCRIPT'
+suppressPackageStartupMessages(library(ape))
+a <- commandArgs(trailingOnly = TRUE)
+aln_file <- a[1]; out_nex <- a[2]; base <- a[3]
+lset <- a[4]; ngen <- a[5]; samplefreq <- a[6]; diagnfreq <- a[7]
+stopval <- a[8]; nruns <- a[9]; nchains <- a[10]; burnin <- a[11]; seed <- a[12]
+map_file <- a[13]
+
+aln  <- read.dna(aln_file, format = "fasta", as.matrix = TRUE)
+orig <- rownames(aln)
+safe <- gsub("[^A-Za-z0-9_]", "_", orig)
+safe <- gsub("_+", "_", safe)
+if (anyDuplicated(safe)) stop("Label sanitisation produced duplicates.")
+rownames(aln) <- safe
+
+if (!file.exists(map_file)) {
+  utils::write.csv(data.frame(original = orig, mrbayes = safe),
+                   map_file, row.names = FALSE)
+}
+
+write.nexus.data(aln, file = out_nex, format = "dna", interleaved = FALSE)
+
+block <- c(
+  "",
+  "begin mrbayes;",
+  "  set autoclose=yes nowarn=yes;",
+  sprintf("  set seed=%s swapseed=%s;", seed, seed),
+  sprintf("  %s", lset),
+  "  prset statefreqpr=dirichlet(1,1,1,1);",
+  sprintf("  mcmcp ngen=%s samplefreq=%s printfreq=10000 diagnfreq=%s",
+          ngen, samplefreq, diagnfreq),
+  sprintf("        nruns=%s nchains=%s savebrlens=yes", nruns, nchains),
+  sprintf("        stoprule=yes stopval=%s", stopval),
+  sprintf("        filename=%s;", base),
+  "  mcmc;",
+  sprintf("  sump burninfrac=%s;", burnin),
+  sprintf("  sumt burninfrac=%s contype=halfcompat;", burnin),
+  "end;",
+  ""
+)
+cat(paste(block, collapse = "\n"), file = out_nex, append = TRUE)
+RSCRIPT
+
+echo "PREPARING NEXUS"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  Rscript --vanilla "$NEX_R" "$aln" "${MB_DIR}/${base}.nex" "$base" \
+          "$LSET" "$NGEN" "$SAMPLEFREQ" "$DIAGNFREQ" "$STOPVAL" \
+          "$NRUNS" "$NCHAINS" "$BURNIN" "$SEED" "${MB_DIR}/label_map.csv"
+  printf '  %s\n' "${base}.nex"
+done
+echo
+
+## ---- Run -------------------------------------------------------------------
+
+echo "RUNNING  (this is the slow stage)"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  [ -n "$ONLY" ] && [ "$ONLY" != "$base" ] && continue
+
+  if [ -s "${MB_DIR}/${base}.con.tre" ] && [ "$FORCE" != "1" ]; then
+    echo "  $base  (exists, skipping -- FORCE=1 to redo)"
+    continue
+  fi
+
+  printf '  %-16s %s  ' "$base" "$(date +%H:%M)"
+  start=$SECONDS
+  if ( cd "$MB_DIR" && mb "${base}.nex" > "${base}.log" 2>&1 ); then
+    gens=$(grep -oE 'Average standard deviation of split frequencies: [0-9.]+' \
+           "${MB_DIR}/${base}.log" | tail -1 | grep -oE '[0-9.]+$' || echo "?")
+    printf 'done %5ds   final ASDSF %s\n' $(( SECONDS - start )) "${gens:-?}"
+  else
+    printf 'FAILED  see %s\n' "${MB_DIR}/${base}.log"
+  fi
+done
+
+## ---- What came out ---------------------------------------------------------
+
+echo
+echo "================================================================"
+echo "CONVERGENCE, VERBATIM"
+echo "================================================================"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  [ -s "${MB_DIR}/${base}.pstat" ] || continue
+  echo
+  echo "--- $base ---"
+  head -20 "${MB_DIR}/${base}.pstat"
+done
+
+echo
+echo "  trees : ${MB_DIR}/<base>.con.tre"
+echo "  labels: ${MB_DIR}/label_map.csv"
+echo
+echo "  Next: compare ML and Bayesian topologies (Robinson-Foulds, tanglegram)."
+echo
+```
+
+The invocation that produced the results in this paper overrode the defaults shown above:
+
+```{bash app-mrbayes-invocation, eval=FALSE, echo=TRUE}
+NGEN=3000000 SAMPLEFREQ=500 STOPVAL=0.000001 bash scripts/05_mrbayes.sh
+```
+
+## Molecular clock scripts {#app-dating}
+
+```{bash app-06-dating, eval=FALSE, echo=TRUE}
+#!/usr/bin/env bash
+## 06_dating.sh -------------------------------------------------------------
+## Tip-dated molecular clock, per segment, with TreeTime.
+##
+## This is the core analysis. Tree length (stage 4) shows relative divergence;
+## this converts it into a substitution rate per site per year with a
+## confidence interval, and reports how much temporal signal each segment
+## actually carries.
+##
+## Design note -- the clock filter is DISABLED on purpose. TreeTime's default
+## drops tips that sit too far from the root-to-tip regression, but it would
+## drop different tips in different segments, and the whole comparison rests
+## on all eight segments having identical taxa. Outliers are reported instead
+## of removed; see results/clock_summary.csv.
+##
+## In:   data/processed/segment{1..8}_{GENE}_aligned.fasta
+##       results/segment{1..8}_{GENE}.treefile
+## Out:  results/dates.csv                    tip -> decimal year
+##       results/treetime/<segment>/          full TreeTime output per segment
+##       results/clock_raw/<segment>.txt      molecular_clock.txt, verbatim
+##
+## Usage:  conda activate h3n2
+##         bash scripts/06_dating.sh
+##         FORCE=1 bash scripts/06_dating.sh
+## ---------------------------------------------------------------------------
+
+set -euo pipefail
+
+ALN_DIR="data/processed"
+RES_DIR="results"
+TT_DIR="${RES_DIR}/treetime"
+RAW_DIR="${RES_DIR}/clock_raw"
+DATES="${RES_DIR}/dates.csv"
+
+FORCE="${FORCE:-0}"
+REROOT="${REROOT:-least-squares}"
+
+mkdir -p "$TT_DIR" "$RAW_DIR"
+
+for tool in treetime Rscript; do
+  command -v "$tool" >/dev/null 2>&1 || {
+    echo "ERROR: $tool not on PATH. Did you 'conda activate h3n2'?" >&2
+    exit 1
+  }
+done
+
+echo "TreeTime : $(treetime --version 2>&1 | head -1)"
+echo "reroot   : $REROOT"
+echo "clock    : filter disabled (identical taxa across segments)"
+echo
+
+shopt -s nullglob
+alns=( "$ALN_DIR"/segment[1-8]_*_aligned.fasta )
+[ "${#alns[@]}" -eq 8 ] || { echo "ERROR: need 8 alignments, found ${#alns[@]}" >&2; exit 1; }
+
+## ---- Tip dates -------------------------------------------------------------
+## Labels are STRAIN|YYYY-MM-DD, but a few records carry YYYY-MM or YYYY only.
+## Convert everything to decimal year so TreeTime treats them consistently, and
+## so partial dates land mid-period rather than on 1 January.
+
+DATES_R="$(mktemp -t mkdates.XXXXXX).R"
+trap 'rm -f "$DATES_R"' EXIT
+cat > "$DATES_R" <<'RSCRIPT'
+args <- commandArgs(trailingOnly = TRUE)
+aln <- args[1]; out <- args[2]
+
+labs <- sub("^>", "", grep("^>", readLines(aln), value = TRUE))
+dt   <- sub("^.*\\|", "", labs)
+
+dec <- vapply(dt, function(s) {
+  p <- strsplit(s, "-")[[1]]
+  y <- as.numeric(p[1])
+  if (length(p) == 3) {
+    d0 <- as.Date(s)
+    y + (as.numeric(format(d0, "%j")) - 0.5) /
+        (365 + as.integer(format(as.Date(paste0(y, "-12-31")), "%j") == "366"))
+  } else if (length(p) == 2) {
+    y + (as.numeric(p[2]) - 0.5) / 12
+  } else {
+    y + 0.5
+  }
+}, numeric(1))
+
+write.csv(data.frame(name = labs, date = round(dec, 4)),
+          out, row.names = FALSE, quote = FALSE)
+cat(sprintf("  %d tips, %.3f to %.3f\n", length(dec), min(dec), max(dec)))
+RSCRIPT
+
+echo "TIP DATES"
+Rscript --vanilla "$DATES_R" "${alns[0]}" "$DATES"
+echo "  wrote $DATES"
+echo
+
+## ---- TreeTime per segment --------------------------------------------------
+
+echo "CLOCK"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  tree="${RES_DIR}/${base}.treefile"
+  out="${TT_DIR}/${base}"
+
+  [ -s "$tree" ] || { echo "ERROR: missing $tree -- run 04 first." >&2; exit 1; }
+
+  if [ -s "${out}/molecular_clock.txt" ] && [ "$FORCE" != "1" ]; then
+    echo "  $base  (exists, skipping -- FORCE=1 to redo)"
+    continue
+  fi
+
+  printf '  %-16s ' "$base"
+  rm -rf "$out"; mkdir -p "$out"
+  start=$SECONDS
+
+  if treetime --aln "$aln" --tree "$tree" --dates "$DATES" \
+              --outdir "$out" \
+              --clock-filter 0 \
+              --reroot "$REROOT" \
+              --covariation \
+              --confidence \
+      > "${out}/treetime.stdout.log" 2>&1
+  then
+    printf 'done  %3ds\n' $(( SECONDS - start ))
+  else
+    printf 'FAILED  see %s\n' "${out}/treetime.stdout.log"
+  fi
+
+  if [ -s "${out}/molecular_clock.txt" ]; then
+    cp "${out}/molecular_clock.txt" "${RAW_DIR}/${base}.txt"
+  fi
+done
+
+## ---- Dump what TreeTime reported ------------------------------------------
+## Output formats differ between TreeTime versions, so print the clock files
+## verbatim rather than guessing at a parser. We build the summary table once
+## we have seen the real format.
+
+echo
+echo "================================================================"
+echo "MOLECULAR CLOCK OUTPUT, VERBATIM"
+echo "================================================================"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _aligned.fasta)"
+  echo
+  echo "--- $base ---"
+  if [ -s "${RAW_DIR}/${base}.txt" ]; then
+    cat "${RAW_DIR}/${base}.txt"
+  else
+    echo "  (no molecular_clock.txt -- check ${TT_DIR}/${base}/treetime.stdout.log)"
+    tail -15 "${TT_DIR}/${base}/treetime.stdout.log" 2>/dev/null | sed 's/^/    /'
+  fi
+done
+
+echo
+echo "  per-segment output : ${TT_DIR}/<segment>/"
+echo "  clock files        : ${RAW_DIR}/"
+echo
+```
+
+### Clock summary {#app-clock-summary}
+
+```{r 06b-clock-summary, eval=FALSE, echo=TRUE}
+## 06b_clock_summary.R ------------------------------------------------------
+## Parse TreeTime's clock output into the table the paper reads.
+##
+## In:   results/clock_raw/segment{1..8}_{GENE}.txt   (from 06_dating.sh)
+##       results/alignment_stats.csv                  (from 03_align.sh)
+## Out:  results/rates_per_segment.csv
+##
+## Usage:  Rscript scripts/06b_clock_summary.R
+## ---------------------------------------------------------------------------
+
+RAW_DIR <- "results/clock_raw"
+ALN_CSV <- "results/alignment_stats.csv"
+OUT_CSV <- "results/rates_per_segment.csv"
+
+SURFACE <- c("HA", "NA")
+
+files <- sort(list.files(RAW_DIR, pattern = "\\.txt$", full.names = TRUE))
+if (!length(files)) stop("No clock files in ", RAW_DIR, " -- run 06_dating.sh first.")
+
+num <- function(txt, pat) {
+  m <- regmatches(txt, regexpr(pat, txt, perl = TRUE))
+  if (!length(m)) return(NA_real_)
+  as.numeric(sub(pat, "\\1", m, perl = TRUE))
+}
+
+rows <- lapply(files, function(f) {
+  base <- sub("\\.txt$", "", basename(f))
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+  txt  <- paste(readLines(f, warn = FALSE), collapse = "\n")
+
+  rate <- num(txt, "--rate:\\s*([0-9.eE+-]+)")
+  se   <- num(txt, "--rate:\\s*[0-9.eE+-]+\\s*\\+/-\\s*([0-9.eE+-]+)")
+  chi2 <- num(txt, "--chi\\^2:\\s*([0-9.eE+-]+)")
+  r2   <- num(txt, "--r\\^2:\\s*([0-9.eE+-]+)")
+
+  data.frame(segment = seg, gene = gene,
+             class = ifelse(gene %in% SURFACE, "surface", "internal"),
+             rate = rate, se = se,
+             ci_low  = rate - 1.96 * se,
+             ci_high = rate + 1.96 * se,
+             r2 = r2, chi2 = chi2,
+             stringsAsFactors = FALSE)
+})
+
+df <- do.call(rbind, rows)
+
+if (file.exists(ALN_CSV)) {
+  aln <- utils::read.csv(ALN_CSV, stringsAsFactors = FALSE)
+  df  <- merge(df, aln[, c("segment", "aln_length")], by = "segment", all.x = TRUE)
+}
+
+df <- df[order(-df$rate), ]
+utils::write.csv(df, OUT_CSV, row.names = FALSE)
+
+## ---- Report ---------------------------------------------------------------
+
+cat("\nPER-SEGMENT SUBSTITUTION RATES  (per site per year)\n\n")
+cat(sprintf("  %-5s %-9s %10s %10s %21s %6s\n",
+            "gene", "class", "rate", "se", "95% CI", "r2"))
+for (k in seq_len(nrow(df))) {
+  cat(sprintf("  %-5s %-9s %10.3e %10.2e  [%8.3e, %8.3e] %6.2f\n",
+              df$gene[k], df$class[k], df$rate[k], df$se[k],
+              df$ci_low[k], df$ci_high[k], df$r2[k]))
+}
+
+surf <- df$rate[df$class == "surface"]
+int  <- df$rate[df$class == "internal"]
+
+cat("\nSURFACE vs INTERNAL\n")
+cat(sprintf("  surface  n=%d  mean %.3e  (%s)\n", length(surf), mean(surf),
+            paste(df$gene[df$class == "surface"], collapse = ", ")))
+cat(sprintf("  internal n=%d  mean %.3e\n", length(int), mean(int)))
+cat(sprintf("  ratio of means: %.2fx\n", mean(surf) / mean(int)))
+
+## Rank position of the surface segments among all eight.
+rk <- rank(-df$rate)
+cat(sprintf("  surface ranks: %s of %d\n",
+            paste(sort(rk[df$class == "surface"]), collapse = " and "), nrow(df)))
+
+## Exact Wilcoxon. Reported with its floor, because at n=2 vs n=6 the design
+## cannot produce a two-sided p below 2/choose(8,2) = 0.071 even under perfect
+## separation -- so a non-significant result here is a statement about power,
+## not about the data.
+wt <- suppressWarnings(stats::wilcox.test(surf, int, exact = TRUE))
+floor_two <- 2 / choose(nrow(df), length(surf))
+cat(sprintf("\n  exact Wilcoxon rank-sum: W = %g, p = %.4f (two-sided)\n",
+            unname(wt$statistic), wt$p.value))
+cat(sprintf("  minimum attainable two-sided p at n=%d vs n=%d: %.4f\n",
+            length(surf), length(int), floor_two))
+cat("  -> report effect size and intervals; p-values cannot carry this design.\n")
+
+## Which internal segments does each surface segment actually separate from?
+cat("\nINTERVAL OVERLAP (95% CI)\n")
+for (s in which(df$class == "surface")) {
+  ov <- df[df$class == "internal" &
+             df$ci_high > df$ci_low[s] & df$ci_low < df$ci_high[s], "gene"]
+  if (!length(ov)) {
+    cat(sprintf("  %-4s separates from all internal segments\n", df$gene[s]))
+  } else {
+    cat(sprintf("  %-4s overlaps: %s\n", df$gene[s], paste(ov, collapse = ", ")))
+  }
+}
+
+cat("\n  wrote ", OUT_CSV, "\n\n", sep = "")
+```
+
+### Date-randomization test {#app-daterand}
+
+```{bash 06c-date-randomization, eval=FALSE, echo=TRUE}
+#!/usr/bin/env bash
+## 06c_date_randomization.sh ------------------------------------------------
+## Date-randomization test: is the temporal signal real?
+##
+## Root-to-tip regression will return a rate and a tight confidence interval
+## from data with no temporal structure at all, because tips are not
+## independent -- they share ancestry, so the effective sample size is far
+## below 52. The standard check is to shuffle the collection dates among tips
+## and re-estimate. If the real rate sits inside the cloud of randomized
+## rates, that segment's estimate is an artefact.
+##
+## Criterion (Duchene et al. 2015): the observed rate and its CI should fall
+## entirely outside the CIs of the randomized replicates.
+##
+## Uses `treetime clock`, not the full pipeline: it does the root-to-tip
+## regression only, which is all this test needs and runs in a second or two.
+## The script first re-estimates with the TRUE dates by the same route and
+## prints it beside the full-run rate, so you can confirm the shortcut agrees
+## with stage 6 before trusting the comparison.
+##
+## In:   results/segment{1..8}_{GENE}.treefile, results/dates.csv
+##       results/clock_raw/*.txt            (stage 6 rates, for comparison)
+## Out:  results/date_randomization.csv
+##
+## Usage:  conda activate h3n2
+##         bash scripts/06c_date_randomization.sh
+##         NREP=50 bash scripts/06c_date_randomization.sh
+## ---------------------------------------------------------------------------
+
+set -euo pipefail
+
+RES_DIR="results"
+DATES="${RES_DIR}/dates.csv"
+ALN_STATS="${RES_DIR}/alignment_stats.csv"
+OUT_CSV="${RES_DIR}/date_randomization.csv"
+WORK="${RES_DIR}/.daterand"
+
+NREP="${NREP:-20}"
+SEED="${SEED:-20261203}"
+REROOT="${REROOT:-least-squares}"
+
+command -v treetime >/dev/null 2>&1 || { echo "ERROR: treetime not on PATH." >&2; exit 1; }
+command -v Rscript  >/dev/null 2>&1 || { echo "ERROR: Rscript not on PATH." >&2; exit 1; }
+[ -s "$DATES" ] || { echo "ERROR: $DATES missing -- run 06_dating.sh first." >&2; exit 1; }
+
+rm -rf "$WORK"; mkdir -p "$WORK"
+
+echo "Date randomization"
+echo "  replicates : $NREP per segment"
+echo "  seed       : $SEED"
+echo
+
+## ---- Shuffled date files ---------------------------------------------------
+
+SHUF_R="$(mktemp -t shufdates.XXXXXX).R"
+trap 'rm -f "$SHUF_R"' EXIT
+cat > "$SHUF_R" <<'RSCRIPT'
+args <- commandArgs(trailingOnly = TRUE)
+d <- utils::read.csv(args[1], stringsAsFactors = FALSE)
+out <- args[2]; n <- as.integer(args[3]); set.seed(as.integer(args[4]))
+for (i in seq_len(n)) {
+  s <- d
+  s$date <- sample(d$date)
+  utils::write.csv(s, file.path(out, sprintf("dates_%03d.csv", i)),
+                   row.names = FALSE, quote = FALSE)
+}
+cat(sprintf("  %d shuffled date files\n", n))
+RSCRIPT
+Rscript --vanilla "$SHUF_R" "$DATES" "$WORK" "$NREP" "$SEED"
+echo
+
+## ---- Helper: run `treetime clock`, echo the rate and r^2 -------------------
+
+run_clock () {               # $1 tree  $2 dates  $3 outdir  $4 seq length
+  local log="$3/clock.log"
+  mkdir -p "$3"
+  if treetime clock --tree "$1" --dates "$2" --outdir "$3" \
+                    --sequence-length "$4" --reroot "$REROOT" --covariation \
+       > "$log" 2>&1
+  then
+    local rate se r2
+    rate=$(grep -o -- '--rate:[[:space:]]*[0-9.eE+-]*' "$log" | head -1 \
+           | sed 's/.*:[[:space:]]*//')
+    se=$(grep -o -- '+/-[[:space:]]*[0-9.eE+-]*' "$log" | head -1 \
+         | sed 's|^+/-[[:space:]]*||')
+    r2=$(grep -o -- '--r\^2:[[:space:]]*[0-9.eE+-]*' "$log" | head -1 \
+         | sed 's/.*:[[:space:]]*//')
+    echo "${rate:-NA},${se:-NA},${r2:-NA}"
+  else
+    echo "NA,NA,NA"
+  fi
+}
+
+## ---- Loop ------------------------------------------------------------------
+
+echo "segment,gene,replicate,rate,se,r2" > "$OUT_CSV"
+
+shopt -s nullglob
+trees=( "$RES_DIR"/segment[1-8]_*.treefile )
+[ "${#trees[@]}" -eq 8 ] || { echo "ERROR: need 8 treefiles, found ${#trees[@]}" >&2; exit 1; }
+
+for tree in "${trees[@]}"; do
+  base="$(basename "$tree" .treefile)"
+  seg="${base%%_*}"; seg="${seg#segment}"
+  gene="${base#*_}"
+
+  len=$(awk -F, -v s="$seg" 'NR>1 && $1==s {print $4}' "$ALN_STATS" 2>/dev/null)
+  len="${len:-1500}"
+
+  printf '  %-16s ' "$base"
+
+  ## True dates, same route as the replicates.
+  res=$(run_clock "$tree" "$DATES" "$WORK/${base}_true" "$len")
+  echo "$seg,$gene,0,$res" >> "$OUT_CSV"
+  true_rate="${res%%,*}"
+  printf 'true %-10s ' "$true_rate"
+
+  for i in $(seq 1 "$NREP"); do
+    rep=$(printf '%03d' "$i")
+    res=$(run_clock "$tree" "$WORK/dates_${rep}.csv" "$WORK/${base}_${rep}" "$len")
+    echo "$seg,$gene,$i,$res" >> "$OUT_CSV"
+    printf '.'
+  done
+  printf ' done\n'
+done
+
+## ---- Verdict ---------------------------------------------------------------
+
+SUMM_R="$(mktemp -t daterand.XXXXXX).R"
+cat > "$SUMM_R" <<'RSCRIPT'
+args <- commandArgs(trailingOnly = TRUE)
+d <- utils::read.csv(args[1], stringsAsFactors = FALSE)
+raw_dir <- args[2]
+
+d$rate <- suppressWarnings(as.numeric(d$rate))
+d$se   <- suppressWarnings(as.numeric(d$se))
+
+cat("\n", strrep("=", 78), "\n", sep = "")
+cat("DATE-RANDOMIZATION TEST\n")
+cat(strrep("=", 78), "\n\n", sep = "")
+cat(sprintf("  %-5s %12s %12s %12s %12s %10s\n",
+            "gene", "stage6", "clock(true)", "rand mean", "rand max", "verdict"))
+
+for (g in unique(d$gene)) {
+  sub  <- d[d$gene == g, ]
+  tr   <- sub$rate[sub$replicate == 0]
+  tse  <- sub$se[sub$replicate == 0]
+  rnd  <- sub[sub$replicate > 0, ]
+  rnd  <- rnd[!is.na(rnd$rate), ]
+
+  seg <- sub$segment[1]
+  f <- file.path(raw_dir, sprintf("segment%d_%s.txt", seg, g))
+  full <- NA_real_
+  if (file.exists(f)) {
+    txt <- paste(readLines(f, warn = FALSE), collapse = "\n")
+    m <- regmatches(txt, regexpr("--rate:\\s*[0-9.eE+-]+", txt))
+    if (length(m)) full <- as.numeric(sub(".*:\\s*", "", m))
+  }
+
+  ## Pass: the observed CI lies entirely above every randomized CI.
+  obs_lo  <- tr - 1.96 * tse
+  rnd_hi  <- max(rnd$rate + 1.96 * rnd$se, na.rm = TRUE)
+  verdict <- if (is.na(obs_lo) || !nrow(rnd)) "??" else
+               if (obs_lo > rnd_hi) "PASS" else "FAIL"
+
+  cat(sprintf("  %-5s %12.3e %12.3e %12.3e %12.3e %10s\n",
+              g, full, tr, mean(rnd$rate), max(rnd$rate), verdict))
+}
+
+cat("\n  PASS = the observed rate's 95%% CI lies entirely above the CIs of all\n")
+cat("         randomized replicates, i.e. real temporal signal.\n")
+cat("  Compare the stage6 and clock(true) columns: they use the same\n")
+cat("  regression and should agree closely. If they do not, the shortcut\n")
+cat("  is not equivalent and the comparison needs rerunning the full route.\n\n")
+RSCRIPT
+Rscript --vanilla "$SUMM_R" "$OUT_CSV" "${RES_DIR}/clock_raw"
+rm -f "$SUMM_R"
+
+echo "  per-replicate rates: $OUT_CSV"
+echo "  (working files in $WORK -- safe to delete)"
+echo
+```
+
+### Date-randomization summary {#app-daterand-summary}
+
+```{r 06d-randomization-summary, eval=FALSE, echo=TRUE}
+## 06d_randomization_summary.R ----------------------------------------------
+## Summarise the date-randomization test.
+##
+## Reads TreeTime's logs directly from results/.daterand/ when they are still
+## present, and rewrites results/date_randomization.csv from them. The bash
+## parsing in an earlier version of 06c mangled the standard error (a greedy
+## `.*-` ate through the exponent of 2.20e-04 and left 04), so the logs are
+## the authoritative source. Falls back to the CSV if the logs are gone.
+##
+## NOTE on na.strings: segment 6's gene is literally "NA", which read.csv
+## turns into a missing value by default, poisoning any subsetting on gene.
+##
+## In:   results/.daterand/<base>_{true,NNN}/clock.log   (preferred)
+##       results/date_randomization.csv                  (fallback)
+##       results/clock_raw/*.txt                         (stage 6, to compare)
+## Out:  results/date_randomization.csv  (rewritten when logs are available)
+##       results/date_randomization_summary.csv
+##
+## Usage:  Rscript scripts/06d_randomization_summary.R
+## ---------------------------------------------------------------------------
+
+WORK    <- "results/.daterand"
+IN_CSV  <- "results/date_randomization.csv"
+RAW_DIR <- "results/clock_raw"
+OUT_CSV <- "results/date_randomization_summary.csv"
+
+grab <- function(txt, pat) {
+  m <- regmatches(txt, regexpr(pat, txt, perl = TRUE))
+  if (!length(m)) return(NA_real_)
+  as.numeric(sub(pat, "\\1", m, perl = TRUE))
+}
+
+P_RATE <- "--rate:[[:space:]]*([0-9.eE+-]+)"
+P_SE   <- "\\+/-[[:space:]]*([0-9.eE+-]+)"
+P_R2   <- "--r\\^2:[[:space:]]*([0-9.eE+-]+)"
+
+logs <- list.files(WORK, pattern = "^clock\\.log$", recursive = TRUE,
+                   full.names = TRUE)
+
+if (length(logs)) {
+  cat(sprintf("  re-parsing %d TreeTime logs from %s\n", length(logs), WORK))
+  rows <- lapply(logs, function(f) {
+    dirn <- basename(dirname(f))                       # segment4_HA_true / _007
+    tag  <- sub("^.*_", "", dirn)
+    base <- sub("_[^_]+$", "", dirn)                   # segment4_HA
+    seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+    gene <- sub("^segment[0-9]+_", "", base)
+    txt  <- paste(readLines(f, warn = FALSE), collapse = "\n")
+    data.frame(segment   = seg,
+               gene      = gene,
+               replicate = if (tag == "true") 0L else as.integer(tag),
+               rate = grab(txt, P_RATE),
+               se   = grab(txt, P_SE),
+               r2   = grab(txt, P_R2),
+               stringsAsFactors = FALSE)
+  })
+  d <- do.call(rbind, rows)
+  d <- d[order(d$segment, d$replicate), ]
+  utils::write.csv(d, IN_CSV, row.names = FALSE)
+  cat(sprintf("  rewrote %s\n", IN_CSV))
+} else {
+  cat("  no logs under ", WORK, " -- reading ", IN_CSV, "\n", sep = "")
+  d <- utils::read.csv(IN_CSV, stringsAsFactors = FALSE,
+                       na.strings = "", colClasses = "character")
+  d$segment   <- as.integer(d$segment)
+  d$replicate <- as.integer(d$replicate)
+  for (v in c("rate", "se", "r2")) d[[v]] <- suppressWarnings(as.numeric(d[[v]]))
+}
+
+stage6_rate <- function(seg, gene) {
+  f <- file.path(RAW_DIR, sprintf("segment%d_%s.txt", seg, gene))
+  if (!file.exists(f)) return(NA_real_)
+  grab(paste(readLines(f, warn = FALSE), collapse = "\n"), P_RATE)
+}
+
+keys <- unique(d[, c("segment", "gene")])
+keys <- keys[order(keys$segment), ]
+
+rows <- lapply(seq_len(nrow(keys)), function(i) {
+  seg <- keys$segment[i]; gene <- keys$gene[i]
+  sub <- d[d$segment == seg, ]
+  tru <- sub[sub$replicate == 0, ]
+  rnd <- sub[sub$replicate > 0 & !is.na(sub$rate), ]
+
+  obs    <- tru$rate[1]
+  obs_se <- tru$se[1]
+  obs_lo <- obs - 1.96 * obs_se
+  rnd_hi <- if (nrow(rnd)) max(rnd$rate + 1.96 * rnd$se, na.rm = TRUE) else NA_real_
+
+  data.frame(segment = seg, gene = gene,
+             stage6        = stage6_rate(seg, gene),
+             obs_rate      = obs,
+             obs_se        = obs_se,
+             obs_ci_low    = obs_lo,
+             n_replicates  = nrow(rnd),
+             rand_mean     = if (nrow(rnd)) mean(rnd$rate) else NA_real_,
+             rand_max      = if (nrow(rnd)) max(rnd$rate)  else NA_real_,
+             rand_ci_high  = rnd_hi,
+             n_rand_ge_obs = if (nrow(rnd)) sum(rnd$rate >= obs, na.rm = TRUE) else NA_integer_,
+             ratio         = obs / (if (nrow(rnd)) mean(rnd$rate) else NA_real_),
+             verdict       = if (is.na(obs_lo) || is.na(rnd_hi)) "??" else
+                               if (obs_lo > rnd_hi) "PASS" else "FAIL",
+             stringsAsFactors = FALSE)
+})
+
+res <- do.call(rbind, rows)
+utils::write.csv(res, OUT_CSV, row.names = FALSE)
+
+cat("\n", strrep("=", 92), "\n", sep = "")
+cat("DATE-RANDOMIZATION TEST\n")
+cat(strrep("=", 92), "\n\n", sep = "")
+cat(sprintf("  %-5s %11s %11s %11s %11s %11s %7s %6s %8s\n",
+            "gene", "stage6", "observed", "obs CI lo", "rand mean",
+            "rand CI hi", "obs/rand", "n>=obs", "verdict"))
+for (k in seq_len(nrow(res))) {
+  cat(sprintf("  %-5s %11.3e %11.3e %11.3e %11.3e %11.3e %7.1f %6d %8s\n",
+              res$gene[k], res$stage6[k], res$obs_rate[k], res$obs_ci_low[k],
+              res$rand_mean[k], res$rand_ci_high[k], res$ratio[k],
+              res$n_rand_ge_obs[k], res$verdict[k]))
+}
+
+cat("\n  PASS: the observed rate's 95% CI lies entirely above the CIs of every\n")
+cat("        randomized replicate.\n")
+cat("  obs/rand: observed rate as a multiple of the mean randomized rate.\n")
+cat("  n>=obs: randomized replicates reaching the observed rate. Want zero.\n\n")
+
+dev <- 100 * (res$obs_rate - res$stage6) / res$stage6
+cat(sprintf("  stage6 vs observed: mean %+.1f%% (range %+.1f%% to %+.1f%%)\n",
+            mean(dev, na.rm = TRUE), min(dev, na.rm = TRUE), max(dev, na.rm = TRUE)))
+cat("  Same regression by two routes; `treetime clock` is given the alignment\n")
+cat("  length rather than the alignment, so a small offset is expected.\n")
+
+cat("\n  wrote ", OUT_CSV, "\n\n", sep = "")
+```
+
+## Selection analysis scripts {#app-extract-cds}
+
+```{r 07a-extract-cds, eval=FALSE, echo=TRUE}
+## 07a_extract_cds.R --------------------------------------------------------
+## Pull annotated coding sequences from GenBank for the 416 panel accessions.
+##
+## Why this exists. The stage 3 alignments are whole genome segments, 5' and
+## 3' UTRs included. That is correct for the clock -- you want the rate across
+## the segment -- but it is wrong for HyPhy. BUSTED, MEME and FUBAR all model
+## codons, and an alignment whose first column is not a codon position yields
+## confident nonsense rather than an error.
+##
+## Rather than guess ORFs, this takes GenBank's own CDS annotations via
+## rettype=fasta_cds_na.
+##
+## Which CDS. Several segments encode more than one product, usually from a
+## spliced or shifted frame: PB1/PB1-F2, PA/PA-X, M1/M2, NS1/NEP. The second
+## product in each pair is far shorter, so the longest CDS per record is the
+## one wanted in every case (PB1 2274 vs PB1-F2 273; M1 982 vs M2 ~294;
+## NS1 693 vs NEP ~366). Taking the longest also sidesteps inconsistent gene
+## naming across submissions. The gene name actually annotated is recorded so
+## you can verify this held.
+##
+## M and NS therefore represent M1 and NS1 only. The overlapping products are
+## in different reading frames and cannot share a codon alignment -- state
+## this in the methods.
+##
+## In:   data/processed/accessions_final.txt, data/processed/metadata.csv
+## Out:  data/raw/cds_raw.fasta                      everything as fetched
+##       data/processed/cds/segment{N}_{GENE}_cds.fasta   unaligned, per segment
+##       results/cds_summary.csv
+##
+## Usage:  Rscript scripts/07a_extract_cds.R
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages({
+  library(rentrez); library(Biostrings)
+})
+
+ACC_FILE  <- "data/processed/accessions_final.txt"
+META_FILE <- "data/processed/metadata.csv"
+RAW_CDS   <- "data/raw/cds_raw.fasta"
+OUT_DIR   <- "data/processed/cds"
+SUMMARY   <- "results/cds_summary.csv"
+BATCH     <- 100
+
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+dir.create("results", showWarnings = FALSE)
+
+key <- Sys.getenv("NCBI_API_KEY", unset = "")
+delay <- if (nzchar(key)) { set_entrez_key(key); 0.11 } else 0.34
+
+stopifnot(file.exists(ACC_FILE), file.exists(META_FILE))
+accs <- readLines(ACC_FILE)
+meta <- utils::read.csv(META_FILE, stringsAsFactors = FALSE, na.strings = "")
+
+cat("Accessions:", length(accs), "  strains:", length(unique(meta$strain)), "\n\n")
+
+## ---- Fetch (cached) --------------------------------------------------------
+
+need <- TRUE
+if (file.exists(RAW_CDS)) {
+  have <- grep("^>", readLines(RAW_CDS), value = TRUE)
+  stems <- unique(sub("^>lcl\\|(.+?)_cds_.*$", "\\1", have))
+  if (all(sub("\\.\\d+$", "", accs) %in% sub("\\.\\d+$", "", stems))) {
+    cat("All accessions present in ", RAW_CDS, " -- skipping fetch.\n\n", sep = "")
+    need <- FALSE
+  }
+}
+
+if (need) {
+  batches <- split(accs, ceiling(seq_along(accs) / BATCH))
+  cat("Fetching CDS in", length(batches), "batches...\n")
+  out <- character(0)
+  for (i in seq_along(batches)) {
+    cat("  batch ", i, "/", length(batches), "\n", sep = "")
+    txt <- NULL
+    for (attempt in 1:4) {
+      txt <- try(entrez_fetch(db = "nuccore", id = batches[[i]],
+                              rettype = "fasta_cds_na", retmode = "text"),
+                 silent = TRUE)
+      Sys.sleep(delay)
+      if (!inherits(txt, "try-error")) break
+      cat("    retry ", attempt, "\n", sep = "")
+      Sys.sleep(2 * attempt)
+    }
+    if (inherits(txt, "try-error")) stop("Fetch failed at batch ", i)
+    out <- c(out, txt)
+  }
+  writeLines(paste(out, collapse = ""), RAW_CDS)
+  cat("\nWrote ", RAW_CDS, "\n\n", sep = "")
+}
+
+## ---- Parse -----------------------------------------------------------------
+
+lines <- readLines(RAW_CDS); lines <- lines[nzchar(lines)]
+idx <- which(startsWith(lines, ">"))
+if (!length(idx)) stop("No sequences parsed from ", RAW_CDS)
+
+seqs <- vapply(seq_along(idx), function(i) {
+  from <- idx[i] + 1
+  to   <- if (i < length(idx)) idx[i + 1] - 1 else length(lines)
+  if (from > to) "" else paste(lines[from:to], collapse = "")
+}, character(1))
+
+hdr <- lines[idx]
+cds <- data.frame(
+  acc_stem = sub("^>lcl\\|(.+?)_cds_.*$", "\\1", hdr),
+  gene     = ifelse(grepl("\\[gene=", hdr),
+                    sub("^.*\\[gene=([^]]+)\\].*$", "\\1", hdr), NA_character_),
+  seq      = seqs,
+  len      = nchar(seqs),
+  stringsAsFactors = FALSE
+)
+cds$acc_stem <- sub("\\.\\d+$", "", cds$acc_stem)
+cat("Parsed ", nrow(cds), " CDS records for ",
+    length(unique(cds$acc_stem)), " accessions.\n\n", sep = "")
+
+## Longest CDS per record.
+cds <- cds[order(cds$acc_stem, -cds$len), ]
+best <- cds[!duplicated(cds$acc_stem), ]
+
+## ---- Join to the panel -----------------------------------------------------
+
+meta$acc_stem <- sub("\\.\\d+$", "", meta$accession)
+j <- merge(meta, best[, c("acc_stem", "gene", "seq", "len")],
+           by = "acc_stem", all.x = TRUE, suffixes = c("", "_cds"))
+
+miss <- j[is.na(j$seq), ]
+if (nrow(miss)) {
+  cat("WARNING: no CDS returned for", nrow(miss), "accessions:\n")
+  print(utils::head(miss[, c("accession", "strain", "gene")], 10))
+}
+
+sanitise <- function(x) {
+  x <- gsub("[ /]", "_", x); x <- gsub("[(),:;'\"\\[\\]]", "", x)
+  gsub("_+", "_", x)
+}
+
+## ---- Write per segment, with checks ---------------------------------------
+
+cat("WRITING PER-SEGMENT CDS\n")
+rows <- list()
+
+for (s in sort(unique(j$segment))) {
+  d <- j[j$segment == s & !is.na(j$seq), ]
+  if (!nrow(d)) next
+  gene_dir <- d$gene[1]
+  annot <- paste(sort(unique(na.omit(d$gene_cds))), collapse = "/")
+
+  dna  <- Biostrings::DNAStringSet(d$seq)
+  names(dna) <- sprintf("%s|%s", sanitise(d$strain), d$collection_date)
+
+  mod3  <- sum(d$len %% 3 == 0)
+  trimmed <- Biostrings::subseq(dna, 1, width(dna) - (width(dna) %% 3))
+  aa    <- suppressWarnings(Biostrings::translate(trimmed, if.fuzzy.codon = "X"))
+  inner <- vapply(as.character(aa), function(p)
+    grepl("\\*", substr(p, 1, nchar(p) - 1)), logical(1))
+
+  path <- file.path(OUT_DIR, sprintf("segment%d_%s_cds.fasta", s, gene_dir))
+  Biostrings::writeXStringSet(dna, path)
+
+  cat(sprintf("  %-26s %3d seqs  len %4d-%4d  mod3 %2d/%2d  internal stops %d  [%s]\n",
+              basename(path), length(dna), min(d$len), max(d$len),
+              mod3, nrow(d), sum(inner), annot))
+
+  rows[[length(rows) + 1]] <- data.frame(
+    segment = s, gene = gene_dir, annotated_genes = annot,
+    n_seqs = length(dna), min_len = min(d$len), max_len = max(d$len),
+    n_multiple_of_3 = mod3, n_internal_stops = sum(inner),
+    stringsAsFactors = FALSE)
+}
+
+utils::write.csv(do.call(rbind, rows), SUMMARY, row.names = FALSE)
+
+cat("\n  wrote ", SUMMARY, "\n", sep = "")
+cat("\n  Read the checks above before aligning:\n")
+cat("   - every segment should have the same sequence count as the panel\n")
+cat("   - 'internal stops' must be 0; anything else means a frame problem\n")
+cat("   - annotated gene names confirm the longest-CDS rule picked the right\n")
+cat("     product (expect M1 for segment 7 and NS1 for segment 8)\n\n")
+```
+
+### Codon-aware alignment {#app-align-cds}
+
+```{r 07b-align-cds, eval=FALSE, echo=TRUE}
+## 07b_align_cds.R ----------------------------------------------------------
+## Codon-aware alignment of the CDS, for HyPhy.
+##
+## Method: translate, align the proteins with MAFFT, then project the
+## alignment back onto the original codons. Every gap in the protein alignment
+## becomes exactly three nucleotide gaps, so no gap can ever fall inside a
+## codon. This is what pal2nal does, and it is exact here because 07a already
+## established that every sequence is in frame, a multiple of three, and free
+## of internal stops -- there are no frameshifts for MACSE to repair.
+##
+## Terminal stop codons are stripped. HyPhy's codon models do not expect them,
+## and a stop in the alignment is a common cause of its "sequence contains
+## stop codons" refusal.
+##
+## In:   data/processed/cds/segment{N}_{GENE}_cds.fasta
+## Out:  data/processed/cds/segment{N}_{GENE}_codon_aligned.fasta
+##       results/cds_alignment_stats.csv
+##
+## Usage:  conda activate h3n2
+##         Rscript scripts/07b_align_cds.R
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages(library(Biostrings))
+
+CDS_DIR <- "data/processed/cds"
+STATS   <- "results/cds_alignment_stats.csv"
+MAFFT   <- Sys.getenv("MAFFT_BIN", unset = "mafft")
+THREADS <- Sys.getenv("THREADS", unset = "4")
+
+if (Sys.which(MAFFT) == "") stop("mafft not on PATH. conda activate h3n2")
+
+files <- sort(Sys.glob(file.path(CDS_DIR, "segment[1-8]_*_cds.fasta")))
+if (length(files) != 8) stop("Expected 8 CDS files in ", CDS_DIR,
+                             ", found ", length(files))
+
+codons_of <- function(s) substring(s, seq(1, nchar(s) - 2, by = 3),
+                                      seq(3, nchar(s),     by = 3))
+
+backtranslate <- function(aa_aligned, codons) {
+  ch <- strsplit(aa_aligned, "")[[1]]
+  out <- character(length(ch)); i <- 0L
+  for (k in seq_along(ch)) {
+    if (ch[k] == "-") { out[k] <- "---" } else { i <- i + 1L; out[k] <- codons[i] }
+  }
+  if (i != length(codons))
+    stop("Back-translation consumed ", i, " of ", length(codons), " codons")
+  paste(out, collapse = "")
+}
+
+rows <- list()
+cat("\nCODON-AWARE ALIGNMENT\n\n")
+
+for (f in files) {
+  base <- sub("_cds\\.fasta$", "", basename(f))
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+
+  dna <- readDNAStringSet(f)
+
+  ## Strip a terminal stop codon where present.
+  n_stop <- 0L
+  keep <- vapply(seq_along(dna), function(i) {
+    s  <- dna[[i]]
+    aa <- suppressWarnings(as.character(translate(s, if.fuzzy.codon = "X")))
+    if (nchar(aa) > 0 && substr(aa, nchar(aa), nchar(aa)) == "*") {
+      n_stop <<- n_stop + 1L
+      length(s) - 3L
+    } else length(s)
+  }, numeric(1))
+  dna <- subseq(dna, 1, keep)
+
+  aa <- suppressWarnings(translate(dna, if.fuzzy.codon = "X"))
+  bad <- grepl("\\*", as.character(aa))
+  if (any(bad)) stop(base, ": internal stop codons remain in ",
+                     sum(bad), " sequences: ", paste(names(dna)[bad], collapse = ", "))
+
+  aa_in  <- tempfile(fileext = ".faa")
+  aa_out <- tempfile(fileext = ".aln")
+  writeXStringSet(aa, aa_in)
+
+  st <- system2(MAFFT, c("--localpair", "--maxiterate", "1000",
+                         "--amino", "--quiet", "--thread", THREADS,
+                         shQuote(aa_in)), stdout = aa_out, stderr = FALSE)
+  if (st != 0) stop("MAFFT failed on ", base)
+
+  aln_aa <- readAAStringSet(aa_out)
+  aln_aa <- aln_aa[names(dna)]          # restore input order
+  unlink(c(aa_in, aa_out))
+
+  nt <- vapply(seq_along(dna), function(i)
+    backtranslate(as.character(aln_aa[[i]]), codons_of(as.character(dna[[i]]))),
+    character(1))
+
+  out <- DNAStringSet(nt); names(out) <- names(dna)
+  L <- unique(width(out))
+  if (length(L) != 1) stop(base, ": back-translated lengths differ")
+  if (L %% 3 != 0)    stop(base, ": aligned length ", L, " is not a multiple of 3")
+
+  path <- file.path(CDS_DIR, sprintf("%s_codon_aligned.fasta", base))
+  writeXStringSet(out, path)
+
+  gapfrac <- sum(vapply(as.character(out),
+                        function(s) lengths(regmatches(s, gregexpr("-", s))),
+                        numeric(1))) / (length(out) * L)
+
+  cat(sprintf("  %-34s %3d seqs  %4d bp  %4d codons  gaps %.3f  stops stripped %d\n",
+              basename(path), length(out), L, L / 3, gapfrac, n_stop))
+
+  rows[[length(rows) + 1]] <- data.frame(
+    segment = seg, gene = gene, n_seqs = length(out),
+    aln_length_nt = L, n_codons = L / 3,
+    gap_fraction = round(gapfrac, 4), terminal_stops_stripped = n_stop,
+    stringsAsFactors = FALSE)
+}
+
+st <- do.call(rbind, rows)
+utils::write.csv(st, STATS, row.names = FALSE)
+
+cat("\n  wrote ", STATS, "\n", sep = "")
+cat("\n  Every alignment length is a multiple of 3 and no gap can split a\n")
+cat("  codon, because gaps were introduced at the protein level. These are\n")
+cat("  the alignments for BUSTED, MEME and FUBAR.\n\n")
+```
+
+### HyPhy selection tests {#app-hyphy}
+
+```{bash app-07c-selection, eval=FALSE, echo=TRUE}
+#!/usr/bin/env bash
+## 07c_selection.sh ---------------------------------------------------------
+## Tests for positive selection, per segment, with HyPhy.
+##
+##   FUBAR   site-level, Bayesian, fast           -> which codons, overall
+##   MEME    site-level, episodic, slower         -> codons under episodic
+##                                                   selection on a subset of
+##                                                   branches
+##   BUSTED  gene-wide, episodic, slowest         -> does this gene show any
+##                                                   episodic selection at all
+##
+## Run in that order so the cheap results arrive first.
+##
+## Labels. IQ-TREE tip labels carry '|' and '-' from STRAIN|YYYY-MM-DD, which
+## HyPhy can mishandle. Sanitised copies of both the alignment and the tree are
+## written to results/hyphy/input/ with matching labels, via ape so that
+## branch lengths in scientific notation are not mangled.
+##
+## Trees. The stage 4 ML trees are reused; HyPhy re-optimises branch lengths
+## under its codon model, so only the topology is taken from them.
+##
+## In:   data/processed/cds/segment{N}_{GENE}_codon_aligned.fasta
+##       results/segment{N}_{GENE}.treefile
+## Out:  results/hyphy/<base>.<method>.json
+##       results/hyphy/<base>.<method>.log
+##
+## Usage:  conda activate h3n2
+##         bash scripts/07c_selection.sh
+##         nohup bash scripts/07c_selection.sh > hyphy.out 2>&1 &
+##         METHODS="fubar" bash scripts/07c_selection.sh
+##         ONLY=segment4_HA bash scripts/07c_selection.sh
+## ---------------------------------------------------------------------------
+
+set -euo pipefail
+
+CDS_DIR="data/processed/cds"
+RES_DIR="results"
+HY_DIR="${RES_DIR}/hyphy"
+IN_DIR="${HY_DIR}/input"
+
+METHODS="${METHODS:-fubar meme busted}"
+CPU="${CPU:-4}"
+ONLY="${ONLY:-}"
+FORCE="${FORCE:-0}"
+
+command -v hyphy  >/dev/null 2>&1 || { echo "ERROR: hyphy not on PATH. conda activate h3n2" >&2; exit 1; }
+command -v Rscript >/dev/null 2>&1 || { echo "ERROR: Rscript not on PATH." >&2; exit 1; }
+
+mkdir -p "$HY_DIR" "$IN_DIR"
+
+echo "HyPhy   : $(hyphy --version 2>&1 | head -1)"
+echo "methods : $METHODS"
+echo "CPU     : $CPU"
+echo
+
+shopt -s nullglob
+alns=( "$CDS_DIR"/segment[1-8]_*_codon_aligned.fasta )
+[ "${#alns[@]}" -eq 8 ] || { echo "ERROR: need 8 codon alignments, found ${#alns[@]}. Run 07b first." >&2; exit 1; }
+
+## ---- Sanitised inputs ------------------------------------------------------
+
+PREP_R="$(mktemp -t hyprep.XXXXXX).R"
+trap 'rm -f "$PREP_R"' EXIT
+cat > "$PREP_R" <<'RSCRIPT'
+suppressPackageStartupMessages({library(ape); library(Biostrings)})
+a <- commandArgs(trailingOnly = TRUE)
+aln_in <- a[1]; tree_in <- a[2]; aln_out <- a[3]; tree_out <- a[4]
+
+## 02_fetch_sequences.R and 07a_extract_cds.R sanitise strain names by
+## slightly different rules, so labels can disagree on strains carrying
+## parentheses or spaces. Match on a canonical form that discards every
+## non-alphanumeric character, then adopt the tree's labels for both files.
+canon <- function(x) toupper(gsub("[^A-Za-z0-9]", "", x))
+safe  <- function(x) gsub("_+", "_", gsub("[^A-Za-z0-9]", "_", x))
+
+dna <- readDNAStringSet(aln_in)
+tr  <- read.tree(tree_in)
+
+dk <- canon(names(dna))
+tk <- canon(tr$tip.label)
+
+if (anyDuplicated(dk)) stop("Alignment labels collide once canonicalised")
+if (anyDuplicated(tk)) stop("Tree labels collide once canonicalised")
+
+idx <- match(tk, dk)
+if (any(is.na(idx))) {
+  bad <- tr$tip.label[is.na(idx)]
+  stop("Tips with no alignment match: ", paste(head(bad, 5), collapse = ", "),
+       "\n  alignment labels look like: ",
+       paste(head(names(dna), 2), collapse = ", "))
+}
+
+dna <- dna[idx]
+tr$tip.label  <- safe(tr$tip.label)
+names(dna)    <- tr$tip.label
+
+writeXStringSet(dna, aln_out)
+write.tree(tr, tree_out)
+RSCRIPT
+
+echo "PREPARING INPUTS"
+for aln in "${alns[@]}"; do
+  base="$(basename "$aln" _codon_aligned.fasta)"
+  tree="${RES_DIR}/${base}.treefile"
+  [ -s "$tree" ] || { echo "ERROR: missing $tree -- run 04 first." >&2; exit 1; }
+  Rscript --vanilla "$PREP_R" "$aln" "$tree" \
+          "${IN_DIR}/${base}.fasta" "${IN_DIR}/${base}.nwk"
+  printf '  %s\n' "$base"
+done
+echo
+
+## ---- Run -------------------------------------------------------------------
+
+for method in $METHODS; do
+  ## ${method^^} is bash 4; macOS ships bash 3.2.
+  echo "=== $(printf '%s' "$method" | tr '[:lower:]' '[:upper:]') ==="
+  for aln in "${alns[@]}"; do
+    base="$(basename "$aln" _codon_aligned.fasta)"
+    [ -n "$ONLY" ] && [ "$ONLY" != "$base" ] && continue
+
+    json="${HY_DIR}/${base}.${method}.json"
+    log="${HY_DIR}/${base}.${method}.log"
+
+    if [ -s "$json" ] && [ "$FORCE" != "1" ]; then
+      echo "  $base  (exists, skipping)"
+      continue
+    fi
+
+    printf '  %-16s %s  ' "$base" "$(date +%H:%M)"
+    start=$SECONDS
+    if hyphy CPU="$CPU" "$method" \
+         --alignment "${IN_DIR}/${base}.fasta" \
+         --tree "${IN_DIR}/${base}.nwk" \
+         --output "$json" > "$log" 2>&1
+    then
+      printf 'done %6ds\n' $(( SECONDS - start ))
+    else
+      printf 'FAILED after %ds -- see %s\n' $(( SECONDS - start )) "$log"
+      tail -5 "$log" | sed 's/^/      /'
+    fi
+  done
+  echo
+done
+
+echo "  json outputs: ${HY_DIR}/"
+ls -la "$HY_DIR"/*.json 2>/dev/null | awk '{printf "    %8s  %s\n", $5, $9}'
+echo
+echo "  Next: parse the JSON into tables (07d)."
+echo
+```
+
+### Selection summary {#app-selection-summary}
+
+```{r 07d-selection-summary, eval=FALSE, echo=TRUE}
+## 07d_selection_summary.R --------------------------------------------------
+## Parse HyPhy JSON into the tables the paper reads.
+##
+##   FUBAR   posterior probability per codon; a site is called positively
+##           selected at Prob[alpha<beta] > 0.9 (the conventional threshold)
+##   MEME    likelihood-ratio p-value per codon; called at p <= 0.05
+##   BUSTED  one gene-wide p-value per segment
+##
+## Columns are located by header NAME, not by position, because HyPhy's column
+## sets differ between methods and versions.
+##
+## In:   results/hyphy/segment{N}_{GENE}.{fubar,meme,busted}.json
+## Out:  results/selection_summary.csv    one row per segment
+##       results/selected_sites.csv       one row per positively selected codon
+##
+## Usage:  Rscript scripts/07d_selection_summary.R
+##         Rscript scripts/07d_selection_summary.R 0.95 0.01   (pp, p cutoffs)
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages(library(jsonlite))
+
+HY_DIR  <- "results/hyphy"
+SUMMARY <- "results/selection_summary.csv"
+SITES   <- "results/selected_sites.csv"
+
+args   <- commandArgs(trailingOnly = TRUE)
+PP_CUT <- if (length(args) >= 1) as.numeric(args[1]) else 0.90
+P_CUT  <- if (length(args) >= 2) as.numeric(args[2]) else 0.05
+
+SURFACE <- c("HA", "NA")
+
+## ---- Helpers ---------------------------------------------------------------
+
+mle_table <- function(j) {
+  m <- j$MLE
+  if (is.null(m) || is.null(m$content) || is.null(m$headers)) return(NULL)
+  hdr <- vapply(m$headers, function(h) as.character(h[[1]]), character(1))
+  part <- m$content[[1]]
+  mat <- if (is.matrix(part)) part else
+           do.call(rbind, lapply(part, function(r) as.numeric(unlist(r))))
+  if (is.null(mat)) return(NULL)
+  mat <- mat[, seq_len(min(ncol(mat), length(hdr))), drop = FALSE]
+  colnames(mat) <- hdr[seq_len(ncol(mat))]
+  as.data.frame(mat, stringsAsFactors = FALSE)
+}
+
+## HyPhy writes JSON incrementally, so a file belonging to a run still in
+## progress parses as truncated. Skip those rather than failing the summary.
+read_json_safe <- function(f) {
+  j <- try(fromJSON(f, simplifyVector = TRUE), silent = TRUE)
+  if (inherits(j, "try-error")) return(NULL)
+  j
+}
+
+col_like <- function(df, patterns) {
+  for (p in patterns) {
+    j <- which(tolower(names(df)) == tolower(p))
+    if (length(j)) return(names(df)[j[1]])
+  }
+  for (p in patterns) {
+    j <- grep(p, names(df), fixed = TRUE)
+    if (length(j)) return(names(df)[j[1]])
+  }
+  NA_character_
+}
+
+jsons <- Sys.glob(file.path(HY_DIR, "segment[1-8]_*.*.json"))
+if (!length(jsons)) stop("No HyPhy JSON in ", HY_DIR)
+
+bases <- unique(sub("\\.(fubar|meme|busted)\\.json$", "", basename(jsons)))
+bases <- bases[order(as.integer(sub("^segment([0-9]+)_.*$", "\\1", bases)))]
+
+rows <- list(); site_rows <- list()
+
+cat("\nPARSING\n")
+
+for (base in bases) {
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+  cls  <- if (gene %in% SURFACE) "surface" else "internal"
+
+  n_codons <- NA_integer_
+  fub_n <- meme_n <- NA_integer_
+  mean_a <- mean_b <- dnds <- NA_real_
+  busted_p <- busted_lrt <- NA_real_
+
+  ## ---- FUBAR --------------------------------------------------------------
+  f <- file.path(HY_DIR, paste0(base, ".fubar.json"))
+  if (file.exists(f)) {
+    j  <- read_json_safe(f)
+    if (is.null(j)) cat(sprintf("  %-16s fubar  (incomplete, still running)\n", base))
+    tb <- if (is.null(j)) NULL else mle_table(j)
+    if (!is.null(tb)) {
+      ca <- col_like(tb, "alpha")
+      cb <- col_like(tb, "beta")
+      cp <- col_like(tb, c("Prob[alpha<beta]", "alpha<beta"))
+      n_codons <- nrow(tb)
+      if (!is.na(ca)) mean_a <- mean(tb[[ca]], na.rm = TRUE)
+      if (!is.na(cb)) mean_b <- mean(tb[[cb]], na.rm = TRUE)
+      if (!is.na(ca) && !is.na(cb) && sum(tb[[ca]], na.rm = TRUE) > 0)
+        dnds <- sum(tb[[cb]], na.rm = TRUE) / sum(tb[[ca]], na.rm = TRUE)
+      if (!is.na(cp)) {
+        hit <- which(tb[[cp]] > PP_CUT)
+        fub_n <- length(hit)
+        if (length(hit))
+          site_rows[[length(site_rows) + 1]] <- data.frame(
+            segment = seg, gene = gene, class = cls, method = "FUBAR",
+            codon = hit, statistic = round(tb[[cp]][hit], 4),
+            stringsAsFactors = FALSE)
+      }
+    }
+    if (!is.null(tb))
+      cat(sprintf("  %-16s fubar  %4d codons  %3d sites pp>%.2f\n",
+                  base, n_codons, fub_n, PP_CUT))
+  }
+
+  ## ---- MEME ---------------------------------------------------------------
+  f <- file.path(HY_DIR, paste0(base, ".meme.json"))
+  if (file.exists(f)) {
+    j  <- read_json_safe(f)
+    if (is.null(j)) cat(sprintf("  %-16s meme   (incomplete, still running)\n", base))
+    tb <- if (is.null(j)) NULL else mle_table(j)
+    if (!is.null(tb)) {
+      cpv <- col_like(tb, c("p-value", "p value", "pvalue"))
+      if (is.na(n_codons)) n_codons <- nrow(tb)
+      if (!is.na(cpv)) {
+        hit <- which(tb[[cpv]] <= P_CUT)
+        meme_n <- length(hit)
+        if (length(hit))
+          site_rows[[length(site_rows) + 1]] <- data.frame(
+            segment = seg, gene = gene, class = cls, method = "MEME",
+            codon = hit, statistic = signif(tb[[cpv]][hit], 4),
+            stringsAsFactors = FALSE)
+      }
+    }
+    if (!is.null(tb))
+      cat(sprintf("  %-16s meme   %4s codons  %3d sites p<=%.2f\n",
+                  base, n_codons, meme_n, P_CUT))
+  }
+
+  ## ---- BUSTED -------------------------------------------------------------
+  f <- file.path(HY_DIR, paste0(base, ".busted.json"))
+  if (file.exists(f)) {
+    j <- read_json_safe(f)
+    tr <- if (is.null(j)) NULL else j[["test results"]]
+    if (!is.null(tr)) {
+      pv <- tr[["p-value"]]; lr <- tr[["LRT"]]
+      if (!is.null(pv)) busted_p   <- as.numeric(pv)[1]
+      if (!is.null(lr)) busted_lrt <- as.numeric(lr)[1]
+    }
+    cat(sprintf("  %-16s busted p = %s\n", base,
+                ifelse(is.na(busted_p),
+                       if (is.null(j)) "(incomplete)" else "NA",
+                       format.pval(busted_p, digits = 3))))
+  }
+
+  rows[[length(rows) + 1]] <- data.frame(
+    segment = seg, gene = gene, class = cls, n_codons = n_codons,
+    fubar_sites = fub_n, meme_sites = meme_n,
+    busted_p = busted_p, busted_lrt = busted_lrt,
+    mean_alpha = mean_a, mean_beta = mean_b, dnds = dnds,
+    stringsAsFactors = FALSE)
+}
+
+sm <- do.call(rbind, rows)
+sm$fubar_per_100 <- round(100 * sm$fubar_sites / sm$n_codons, 2)
+sm$meme_per_100  <- round(100 * sm$meme_sites  / sm$n_codons, 2)
+utils::write.csv(sm, SUMMARY, row.names = FALSE)
+
+if (length(site_rows)) {
+  st <- do.call(rbind, site_rows)
+  st <- st[order(st$segment, st$method, st$codon), ]
+  utils::write.csv(st, SITES, row.names = FALSE)
+}
+
+## ---- Report ----------------------------------------------------------------
+
+cat("\nSELECTION BY SEGMENT\n\n")
+cat(sprintf("  %-5s %-9s %8s %7s %7s %8s %8s %8s\n",
+            "gene", "class", "codons", "FUBAR", "MEME", "per100", "dN/dS", "BUSTED p"))
+for (k in seq_len(nrow(sm))) {
+  cat(sprintf("  %-5s %-9s %8s %7s %7s %8s %8s %8s\n",
+              sm$gene[k], sm$class[k],
+              ifelse(is.na(sm$n_codons[k]), "-", sm$n_codons[k]),
+              ifelse(is.na(sm$fubar_sites[k]), "-", sm$fubar_sites[k]),
+              ifelse(is.na(sm$meme_sites[k]), "-", sm$meme_sites[k]),
+              ifelse(is.na(sm$fubar_per_100[k]), "-", sprintf("%.2f", sm$fubar_per_100[k])),
+              ifelse(is.na(sm$dnds[k]), "-", sprintf("%.3f", sm$dnds[k])),
+              ifelse(is.na(sm$busted_p[k]), "-", format.pval(sm$busted_p[k], digits = 2))))
+}
+
+sf <- sm[sm$class == "surface", ]; it <- sm[sm$class == "internal", ]
+if (nrow(sf) && nrow(it) && any(!is.na(sm$fubar_per_100))) {
+  cat(sprintf("\n  positively selected sites per 100 codons (FUBAR pp>%.2f)\n", PP_CUT))
+  cat(sprintf("    surface  mean %.2f   internal mean %.2f\n",
+              mean(sf$fubar_per_100, na.rm = TRUE),
+              mean(it$fubar_per_100, na.rm = TRUE)))
+}
+
+cat("\n  wrote ", SUMMARY, "\n", sep = "")
+if (length(site_rows)) cat("  wrote ", SITES, "\n", sep = "")
+cat("\n  Note: dN/dS here is the ratio of summed FUBAR beta to summed alpha\n")
+cat("  across codons -- a descriptive gene-wide summary, not a fitted\n")
+cat("  model parameter. Use BUSTED for the gene-wide test.\n\n")
+```
+
+## Topology comparison script {#app-compare-topologies}
+
+```{r 05b-compare-topologies, eval=FALSE, echo=TRUE}
+## 05b_compare_topologies.R -------------------------------------------------
+## Stage 5 results: MCMC convergence, and ML vs Bayesian topology agreement.
+##
+## Two things the paper needs from the Bayesian run:
+##   1. a convergence table (ASDSF, PSRF, ESS) showing the chains are usable
+##   2. the method comparison itself -- do ML and Bayesian inference recover
+##      the same tree from the same alignment?
+##
+## Robinson-Foulds counts bipartitions present in one tree but not the other.
+## Normalised by its maximum for an unrooted binary tree, 2(n-3), it reads as
+## the fraction of possible splits the methods disagree about. The MrBayes
+## consensus is majority-rule, so it may contain polytomies; unresolved nodes
+## count as disagreement, which makes this a conservative comparison.
+##
+## In:   results/segment{1..8}_{GENE}.treefile          (ML, stage 4)
+##       results/mrbayes/segment{1..8}_{GENE}.con.tre   (Bayesian, stage 5)
+##       results/mrbayes/segment{1..8}_{GENE}.pstat
+##       results/mrbayes/segment{1..8}_{GENE}.log
+##       results/mrbayes/label_map.csv
+## Out:  results/mrbayes_convergence.csv
+##       results/topology_comparison.csv
+##
+## Usage:  Rscript scripts/05b_compare_topologies.R
+## ---------------------------------------------------------------------------
+
+suppressPackageStartupMessages(library(ape))
+
+RES <- "results"
+MB  <- file.path(RES, "mrbayes")
+MAP <- file.path(MB, "label_map.csv")
+
+stopifnot(file.exists(MAP))
+lm <- utils::read.csv(MAP, stringsAsFactors = FALSE, na.strings = "")
+to_orig <- setNames(lm$original, lm$mrbayes)
+
+read_bayes <- function(f) {
+  ## MrBayes consensus trees carry [&prob=...] annotations. treeio handles
+  ## them natively; ape::read.nexus can usually cope once they are stripped.
+  if (requireNamespace("treeio", quietly = TRUE)) {
+    tr <- try(as.phylo(treeio::read.mrbayes(f)), silent = TRUE)
+    if (!inherits(tr, "try-error")) return(tr)
+  }
+  txt <- readLines(f, warn = FALSE)
+  txt <- gsub("\\[[^]]*\\]", "", txt)
+  tmp <- tempfile(fileext = ".tre")
+  writeLines(txt, tmp)
+  on.exit(unlink(tmp), add = TRUE)
+  ape::read.nexus(tmp)
+}
+
+ml_files <- sort(Sys.glob(file.path(RES, "segment[1-8]_*.treefile")))
+if (!length(ml_files)) stop("No ML treefiles in ", RES)
+
+conv <- list(); topo <- list()
+
+for (f in ml_files) {
+  base <- sub("\\.treefile$", "", basename(f))
+  seg  <- as.integer(sub("^segment([0-9]+)_.*$", "\\1", base))
+  gene <- sub("^segment[0-9]+_", "", base)
+
+  con   <- file.path(MB, paste0(base, ".con.tre"))
+  pstat <- file.path(MB, paste0(base, ".pstat"))
+  mblog <- file.path(MB, paste0(base, ".log"))
+  if (!file.exists(con)) { cat("  skip", base, "-- no consensus tree\n"); next }
+
+  ## ---- Convergence --------------------------------------------------------
+  asdsf <- NA_real_
+  if (file.exists(mblog)) {
+    hits <- grep("Average standard deviation of split frequencies",
+                 readLines(mblog, warn = FALSE), value = TRUE)
+    if (length(hits)) {
+      v <- regmatches(hits[length(hits)],
+                      regexpr("[0-9]*\\.?[0-9]+\\s*$", hits[length(hits)]))
+      if (length(v)) asdsf <- as.numeric(trimws(v))
+    }
+  }
+
+  min_ess <- avg_ess <- max_psrf <- NA_real_
+  if (file.exists(pstat)) {
+    p <- try(utils::read.delim(pstat, skip = 1, check.names = FALSE,
+                               stringsAsFactors = FALSE), silent = TRUE)
+    if (!inherits(p, "try-error")) {
+      gi <- function(pat) {
+        j <- grep(pat, names(p), ignore.case = TRUE)
+        if (!length(j)) return(NULL)
+        suppressWarnings(as.numeric(p[[j[1]]]))
+      }
+      me <- gi("^minESS"); ae <- gi("^avgESS"); ps <- gi("PSRF")
+      if (!is.null(me)) min_ess <- min(me, na.rm = TRUE)
+      if (!is.null(ae)) avg_ess <- min(ae, na.rm = TRUE)   # worst parameter
+      if (!is.null(ps)) max_psrf <- max(ps, na.rm = TRUE)
+    }
+  }
+
+  conv[[length(conv) + 1]] <- data.frame(
+    segment = seg, gene = gene, asdsf = asdsf,
+    worst_minESS = min_ess, worst_avgESS = avg_ess, max_PSRF = max_psrf,
+    ess_ok = !is.na(avg_ess) && avg_ess > 200,
+    psrf_ok = !is.na(max_psrf) && max_psrf < 1.01,
+    stringsAsFactors = FALSE)
+
+  ## ---- Topology -----------------------------------------------------------
+  tml <- ape::read.tree(f)
+  tbi <- read_bayes(con)
+  tbi$tip.label <- ifelse(tbi$tip.label %in% names(to_orig),
+                          to_orig[tbi$tip.label], tbi$tip.label)
+
+  shared <- intersect(tml$tip.label, tbi$tip.label)
+  if (length(shared) < length(tml$tip.label)) {
+    cat(sprintf("  %s: only %d of %d tips matched -- check label_map.csv\n",
+                base, length(shared), length(tml$tip.label)))
+  }
+  tml2 <- ape::keep.tip(tml, shared)
+  tbi2 <- ape::keep.tip(tbi, shared)
+
+  rf  <- as.numeric(ape::dist.topo(tml2, tbi2, method = "PH85"))
+  n   <- length(shared)
+  mx  <- 2 * (n - 3)
+
+  ## Split-set comparison. A split present in the Bayesian consensus but
+  ## absent from the ML tree is a genuine conflict; a split present only
+  ## in the ML tree is usually a node the majority-rule consensus left
+  ## unresolved. RF = ml_only + bi_only, so this partitions the distance.
+  bip <- function(tr) {
+    tr   <- ape::unroot(tr)
+    p    <- ape::prop.part(tr)
+    labs <- attr(p, "labels")
+    ref  <- labs[1]
+    out  <- character(0)
+    for (i in seq_along(p)) {
+      s <- labs[p[[i]]]
+      if (ref %in% s) s <- setdiff(labs, s)
+      if (length(s) > 1 && length(s) < length(labs) - 1)
+        out <- c(out, paste(sort(s), collapse = "|"))
+    }
+    unique(out)
+  }
+  sp_ml   <- bip(tml2)
+  sp_bi   <- bip(tbi2)
+  ml_only <- length(setdiff(sp_ml, sp_bi))
+  bi_only <- length(setdiff(sp_bi, sp_ml))
+  if (ml_only + bi_only != rf)
+    cat(sprintf("  %s: split partition %d+%d does not equal RF %d\n",
+                base, ml_only, bi_only, rf))
+
+  topo[[length(topo) + 1]] <- data.frame(
+    segment = seg, gene = gene, n_tips = n,
+    rf = rf, rf_max = mx, rf_norm = round(rf / mx, 4),
+      bayes_polytomies = (n - 2) - ape::Nnode(tbi2), splits_ml_only = ml_only, splits_conflicting = bi_only,
+      bayes_is_binary = ape::is.binary(tbi2),
+    stringsAsFactors = FALSE)
+}
+
+cv <- do.call(rbind, conv); cv <- cv[order(cv$segment), ]
+tp <- do.call(rbind, topo); tp <- tp[order(tp$segment), ]
+
+utils::write.csv(cv, file.path(RES, "mrbayes_convergence.csv"), row.names = FALSE)
+utils::write.csv(tp, file.path(RES, "topology_comparison.csv"), row.names = FALSE)
+
+cat("\nMCMC CONVERGENCE\n\n")
+cat(sprintf("  %-5s %10s %12s %12s %10s %6s\n",
+            "gene", "ASDSF", "worst minESS", "worst avgESS", "max PSRF", "ok"))
+for (k in seq_len(nrow(cv))) {
+  ok <- if (isTRUE(cv$ess_ok[k]) && isTRUE(cv$psrf_ok[k])) "yes" else "no"
+  cat(sprintf("  %-5s %10.5f %12.1f %12.1f %10.4f %6s\n",
+              cv$gene[k], cv$asdsf[k], cv$worst_minESS[k],
+              cv$worst_avgESS[k], cv$max_PSRF[k], ok))
+}
+cat("\n  Thresholds: avgESS > 200 on every parameter, PSRF < 1.01.\n")
+cat("  Columns show the WORST parameter per segment, not the average.\n")
+
+cat("\nML vs BAYESIAN TOPOLOGY\n\n")
+cat(sprintf("  %-5s %7s %8s %9s %10s\n",
+            "gene", "n_tips", "RF", "RF max", "normalised"))
+for (k in seq_len(nrow(tp))) {
+  cat(sprintf("  %-5s %7d %8.0f %9.0f %9.1f%%\n",
+              tp$gene[k], tp$n_tips[k], tp$rf[k], tp$rf_max[k],
+              100 * tp$rf_norm[k]))
+}
+cat(sprintf("\n  mean normalised RF: %.1f%%\n", 100 * mean(tp$rf_norm)))
+cat("  0% = identical topologies. The Bayesian consensus is majority-rule,\n")
+cat("  so unresolved nodes inflate RF -- this is a conservative comparison.\n\n")
+```
+
