@@ -82,7 +82,7 @@ The conventional expectation is that this heterogeneity should track protein loc
 
 Whether this surface/internal split actually partitions the genome, however, is less settled than that expectation implies. Earlier genome-wide surveys have also found adaptive evolution in nonstructural proteins, suggesting that immune interaction, and the selection it imposes, may not align cleanly with the surface/internal boundary [@bhatt2011].
 
-Here we tested this directly using 52 strain-matched human seasonal H3N2 genomes spanning 2000-2025, estimating molecular clock rates and scanning for positive selection across all eight segments. HA was indeed the fastest-evolving segment, but selection did not respect the surface/internal divide: NS, a nonstructural protein, carried the highest dN/dS in the genome and more positively selected codons than any other internal segment, with PA the only other internal segment to show any evidence of selection, indicating that immune interaction cuts across the conventional surface/internal dichotomy.
+Here we tested this directly using 52 strain-matched human seasonal H3N2 genomes spanning 2000-2025, estimating molecular clock rates and scanning for positive selection across all eight segments. HA was indeed the fastest-evolving segment, but selection did not respect the surface/internal divide: positively selected codons turned up in internal segments too, and NS, a nonstructural protein, carried the highest dN/dS in the genome, indicating that immune interaction cuts across the conventional surface/internal dichotomy.
 
 # Methods
 
